@@ -225,7 +225,7 @@ def main():
         households = cx.get("households") if cx else None
         builder = cx.get("builder") if cx else None
         if has_info and (households or 0) < f["min_households"]:
-            excluded["400세대 미만" if households else "세대수 확인 불가"] += 1
+            excluded["400세대 미만" if households else "단지 정보 없음(대부분 150세대 미만 소규모)"] += 1
             continue
         builder_tier, builder_pts = builder_grade(builder, builders_cfg)
 
