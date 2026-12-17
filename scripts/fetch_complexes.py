@@ -172,7 +172,7 @@ def main():
 
     deadline = time.time() + TIME_BUDGET_SEC
     done = 0
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=3) as ex:
         futs = [ex.submit(one, c) for c in todo]
         for fut in as_completed(futs):
             if time.time() > deadline:
