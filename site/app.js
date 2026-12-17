@@ -79,16 +79,19 @@
   const fGu = document.getElementById("fGu"), fSort = document.getElementById("fSort"),
     fDong = document.getElementById("fDong"), fApt = document.getElementById("fApt");
   const uniq = (arr) => [...new Set(arr)].sort((a, b) => a.localeCompare(b, "ko"));
+  // values: [값, 보이는 글자] 쌍 또는 문자열
   const fill = (sel, values) => {
     const keep = sel.value;
-    sel.innerHTML = `<option value="">전체</option>` + values.map((v) => `<option>${esc(v)}</option>`).join("");
-    sel.value = values.includes(keep) ? keep : "";
+    const pairs = values.map((v) => (Array.isArray(v) ? v : [v, v]));
+    sel.innerHTML = `<option value="">전체</option>` + pairs.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("");
+    sel.value = pairs.some(([v]) => v === keep) ? keep : "";
   };
+  const dongKey = (i) => `${i.gu} ${i.umdNm}`;
   // 구 → 동 → 단지 순서로 선택지를 좁힌다 (지금 후보에 있는 것만)
   function refreshOptions() {
     const inGu = items.filter((i) => !fGu.value || i.gu === fGu.value);
-    fill(fDong, uniq(inGu.map((i) => i.umdNm)));
-    const inDong = inGu.filter((i) => !fDong.value || i.umdNm === fDong.value);
+    fill(fDong, uniq(inGu.map(dongKey)));  // "마포구 아현동"처럼 구까지 함께 표시
+    const inDong = inGu.filter((i) => !fDong.value || dongKey(i) === fDong.value);
     fill(fApt, uniq(inDong.map((i) => i.aptNm)));
   }
   Object.keys(data.district).forEach((g) => fGu.insertAdjacentHTML("beforeend", `<option>${g}</option>`));
@@ -105,7 +108,7 @@
 
   function render() {
     const key = fSort.value;
-    let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!fDong.value || i.umdNm === fDong.value) && (!fApt.value || i.aptNm === fApt.value));
+    let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!fDong.value || dongKey(i) === fDong.value) && (!fApt.value || i.aptNm === fApt.value));
     rows = rows.slice().sort((a, b) => key === "total" ? b.total - a.total : key === "age" ? a.age - b.age : a[key] - b[key]);
     listEl.innerHTML = rows.map((i) => `
       <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
