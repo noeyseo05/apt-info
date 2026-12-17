@@ -103,6 +103,7 @@
     if (tr) showDetail(tr.dataset.id);
   });
   render();
+  if (location.hash.length > 1) setTimeout(() => showDetail(decodeURIComponent(location.hash.slice(1))), 0);
 
   const ex = Object.entries(data.excluded || {});
   document.getElementById("excluded").textContent = ex.length
@@ -114,6 +115,7 @@
     const i = items.find((x) => x.id === id);
     if (!i) return;
     selected = id; render();
+    history.replaceState(null, "", "#" + encodeURIComponent(id));
     const sec = document.getElementById("detail");
     sec.hidden = false;
     document.getElementById("dTitle").textContent = `${i.aptNm} · 전용 ${i.area}㎡ (${i.pyeong}평)`;
@@ -125,17 +127,19 @@
       `<span class="chip">총점 <b>${i.total}</b>/100</span>`;
 
     const color = css(GU_COLOR[i.gu]);
-    const labels = [...new Set([...i.monthly.map((r) => r.m + "-15"), ...i.trades.map((t) => t.d)])].sort();
+    const ts = (d) => Date.parse(d + "T00:00:00+09:00");
+    const ym = (v) => { const d = new Date(v); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
     if (detailChart) detailChart.destroy();
     detailChart = new Chart(document.getElementById("detailChart"), {
       type: "line",
       data: {
-        labels,
         datasets: [
-          { label: "월별 중위가", data: i.monthly.map((r) => ({ x: r.m + "-15", y: r.median, n: r.n })),
+          { label: "월별 중위가", data: i.monthly.map((r) => ({ x: ts(r.m + "-15"), y: r.median, n: r.n, m: r.m })),
             borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 3, tension: 0.2, spanGaps: true },
-          { type: "scatter", label: "개별 거래", data: i.trades.map((t) => ({ x: t.d, y: t.p, f: t.f })),
-            backgroundColor: css("--text-secondary") + "66", pointRadius: 4, pointHoverRadius: 6 },
+          { type: "scatter", label: "중개거래", data: i.trades.filter((t) => !t.direct).map((t) => ({ x: ts(t.d), d: t.d, y: t.p, f: t.f, a: t.a })),
+            backgroundColor: css("--text-secondary") + "88", pointRadius: 4, pointHoverRadius: 6 },
+          { type: "scatter", label: "직거래(가격 판단 제외)", data: i.trades.filter((t) => t.direct).map((t) => ({ x: ts(t.d), d: t.d, y: t.p, f: t.f, a: t.a, direct: true })),
+            backgroundColor: "transparent", borderColor: css("--text-secondary"), borderWidth: 1.5, pointStyle: "rectRot", pointRadius: 5, pointHoverRadius: 7 },
         ],
       },
       options: {
@@ -143,15 +147,15 @@
         plugins: {
           legend: { position: "top", align: "start", labels: { usePointStyle: true, boxHeight: 6 } },
           tooltip: { callbacks: { label: (c) => c.dataset.type === "scatter"
-            ? `${c.raw.x} · ${won(c.raw.y)} · ${c.raw.f}층` : `${c.raw.x.slice(0, 7)} 중위 ${won(c.raw.y)} (${c.raw.n}건)` } },
+            ? `${c.raw.d} · ${won(c.raw.y)} · ${c.raw.f}층 · ${c.raw.a}㎡${c.raw.direct ? " · 직거래" : ""}` : `${c.raw.m} 중위 ${won(c.raw.y)} (${c.raw.n}건)` } },
         },
-        scales: { y: yAxis, x: { ticks: { maxTicksLimit: 10, callback: (v, idx) => labels[idx].slice(0, 7) }, grid: { display: false } } },
+        scales: { y: yAxis, x: { type: "linear", ticks: { maxTicksLimit: 10, callback: (v) => ym(v) }, grid: { display: false } } },
       },
     });
 
     document.getElementById("dTrades").innerHTML =
-      `<table><thead><tr><th>계약일</th><th class="r">거래가</th><th class="r">층</th></tr></thead><tbody>` +
-      i.trades.slice().reverse().map((t) => `<tr><td>${t.d}</td><td class="r">${won(t.p)}</td><td class="r">${esc(t.f)}</td></tr>`).join("") +
+      `<table><thead><tr><th>계약일</th><th class="r">거래가</th><th class="r">층</th><th class="r">전용</th><th>구분</th></tr></thead><tbody>` +
+      i.trades.slice().reverse().map((t) => `<tr><td>${t.d}</td><td class="r">${won(t.p)}</td><td class="r">${esc(t.f)}</td><td class="r">${t.a ?? ""}㎡</td><td class="small">${t.direct ? "직거래 · 가격 판단 제외" : "중개거래"}</td></tr>`).join("") +
       "</tbody></table>";
     sec.scrollIntoView({ behavior: "smooth", block: "start" });
   }

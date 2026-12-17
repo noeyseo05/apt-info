@@ -151,6 +151,10 @@ def builder_grade(builder, cfg):
     return cfg["other"]["label"], cfg["other"]["points"]
 
 
+def is_direct(t):
+    return t.get("dealingGbn", "").strip() == "직거래"
+
+
 def monthly(trades):
     by = defaultdict(list)
     for t in trades:
@@ -181,14 +185,14 @@ def main():
     # 구별 추세(59~85㎡)
     district = {}
     for gu in lawd_to_gu.values():
-        sub = [t for t in trades if t["gu"] == gu and f["min_area_m2"] <= t["area"] <= f["max_area_m2"]]
+        sub = [t for t in trades if t["gu"] == gu and f["min_area_m2"] <= t["area"] <= f["max_area_m2"] and not is_direct(t)]
         district[gu] = monthly(sub)
 
     # 단지 x 평형(전용면적 반올림) 그룹
     groups = defaultdict(list)
     for t in trades:
         cid = t.get("aptSeq") or f"{t['gu']}|{t['umdNm']}|{t['aptNm']}"
-        groups[(cid, round(t["area"]))].append(t)
+        groups[(cid, int(t["area"]))].append(t)  # 59.18/59.99 같은 59타입은 한 평형으로
 
     complexes = load_json(ROOT / "data" / "complexes.json", {})
     has_info = any(c.get("households") for c in complexes.values())
@@ -208,7 +212,9 @@ def main():
         area = round(statistics.median(t["area"] for t in ts), 2)
         if not (f["min_area_m2"] <= area <= f["max_area_m2"]):
             continue  # 평형 조건 밖은 집계하지 않음
-        recent = [t for t in ts if t["date"] >= cutoff]
+        # 직거래는 가족 간 거래 등 시세와 동떨어진 경우가 많아 가격 판단에서 뺀다(그래프에는 따로 표시)
+        market = [t for t in ts if not is_direct(t)]
+        recent = [t for t in market if t["date"] >= cutoff]
         if not recent:
             excluded["최근 거래 없음"] += 1
             continue
@@ -296,8 +302,8 @@ def main():
             "far": far,
             "kaptName": cx.get("name") if cx else None,
             "locSource": source,
-            "monthly": monthly(ts),
-            "trades": [{"d": t["date"], "p": t["price"], "f": t["floor"]} for t in ts[-30:]],
+            "monthly": monthly(market),
+            "trades": [{"d": t["date"], "p": t["price"], "f": t["floor"], "a": t["area"], "direct": is_direct(t)} for t in ts[-30:]],
         }
         item["scores"], item["total"] = score(item, cfg)
         items.append(item)
