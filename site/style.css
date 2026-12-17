@@ -33,7 +33,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0; padding: 24px 16px 48px; background: var(--page); color: var(--text-primary);
-  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  font: 15px/1.5 "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
   max-width: 1180px; margin-inline: auto;
 }
 h1 { font-size: 26px; margin: 0 0 4px; }
@@ -102,12 +102,18 @@ a { color: var(--accent); }
 .g-close { border: none; background: transparent; font-size: 20px; line-height: 1; width: 36px; height: 36px; border-radius: 8px; color: var(--text-secondary); }
 .g-close:hover { background: var(--grid); color: var(--text-primary); }
 .g-body { overflow-y: auto; padding: 6px 22px 22px; }
-.g-body .toc a { margin-right: 12px; white-space: nowrap; }
-.gsec { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 14px; }
-.gsec h2 { font-size: 16px; }
-.gsec h3 { font-size: 14px; margin: 14px 0 4px; }
-.gsec p, .gsec li { line-height: 1.7; font-size: 14px; }
-.gsec ul { padding-left: 20px; margin: 4px 0; }
 .callout { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); vertical-align: 2px; }
 .filter-label { display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; color: var(--text-primary); padding-right: 6px; margin-right: 2px; border-right: 1px solid var(--border); }
 .filters { align-items: center; }
+.report-head .kicker { font-size: 13px; letter-spacing: .12em; color: var(--text-secondary); font-weight: 500; }
+.report-head h1 { font-size: 44px; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; margin: 6px 0 14px; }
+.report-head .rule { height: 4px; background: var(--text-primary); margin-bottom: 12px; }
+.report-head .meta-grid { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 32px; justify-content: start; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+.report-head .meta-grid b { display: block; color: var(--text-primary); font-size: 14px; }
+@media (max-width: 760px) { .report-head h1 { font-size: 30px; } .report-head .meta-grid { grid-template-columns: repeat(2, auto); gap: 8px 20px; } }
+#guide { width: min(480px, 94vw); }
+.g-list { list-style: none; margin: 0; padding: 0; }
+.g-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
+.g-list li:last-child { border-bottom: none; }
+.g-list .ic { font-size: 20px; width: 28px; text-align: center; flex: none; }
+.g-list b { display: block; }
