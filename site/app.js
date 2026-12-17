@@ -92,7 +92,8 @@
     const inGu = items.filter((i) => !fGu.value || i.gu === fGu.value);
     fill(fDong, uniq(inGu.map(dongKey)));  // "마포구 아현동"처럼 구까지 함께 표시
     const inDong = inGu.filter((i) => !fDong.value || dongKey(i) === fDong.value);
-    fill(fApt, uniq(inDong.map((i) => i.aptNm)));
+    const apts = new Map(inDong.map((i) => [i.aptNm, `${i.aptNm} (${dongKey(i)})`]));
+    fill(fApt, [...apts.entries()].sort((a, b) => a[0].localeCompare(b[0], "ko")));
   }
   Object.keys(data.district).forEach((g) => fGu.insertAdjacentHTML("beforeend", `<option>${g}</option>`));
   const listEl = document.getElementById("list");
