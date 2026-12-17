@@ -33,6 +33,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 실거래가 수집 (국토교통부 API)
+        continue-on-error: true
         env:
           MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
         timeout-minutes: 20
