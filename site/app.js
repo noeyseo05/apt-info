@@ -224,9 +224,11 @@
     ["연식", `${F.max_age_years}년 이하`, "준공 연도 기준 (20년 내외)", exN("연식")],
     ["지역", "마포·용산·성동·동작구", "", "-"],
   ];
-  document.getElementById("filters").innerHTML = `<div class="scroll"><table><thead><tr><th>조건</th><th>기준</th><th>설명</th><th class="r">현재 제외</th></tr></thead><tbody>` +
+  document.getElementById("filters").innerHTML =
+    `<div class="pills">${filterRows.map(([a, b]) => `<span class="pill"><span>${a}</span><b>${b}</b></span>`).join("")}</div>` +
+    `<details class="more"><summary>필수 조건에 대한 상세정보</summary><div class="scroll"><table><thead><tr><th>조건</th><th>기준</th><th>설명</th><th class="r">현재 제외</th></tr></thead><tbody>` +
     filterRows.map(([a, b, c, d]) => `<tr><td>${a}</td><td><b>${b}</b></td><td class="small">${c}</td><td class="r small">${d}</td></tr>`).join("") +
-    `</tbody></table></div><p class="foot">값을 받지 못한 단지(주차·용적률 "?")는 확인될 때까지 제외하지 않고 남겨 둡니다.</p>`;
+    `</tbody></table></div><p class="foot">값을 받지 못한 단지(주차·용적률 "?")는 확인될 때까지 제외하지 않고 남겨 둡니다.</p></details>`;
   const rowsC = {
     station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}`,
     price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.target_price_manwon)}이면 만점 · 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점) · ${won(F.target_price_manwon)} 초과~${won(F.max_price_manwon)}는 ${W.price.max}점→${W.price.over_target_min_points}점으로 감점`,
@@ -236,8 +238,10 @@
     flat: `동 단위 평지 등급(0~100%) × ${W.flat.max}`,
     size: `${fmtBands(W.size.bands)} · 59㎡ 미만은 1㎡당 ${W.size.below_per_m2}점 감점 (50㎡ ${7 - 9 * W.size.below_per_m2}점) · 85㎡ 초과는 1㎡당 ${W.size.above_per_m2}점 감점 (105㎡ ${10 - 20 * W.size.above_per_m2}점, ${85 + 10 / W.size.above_per_m2}㎡ 이상 0점)`,
   };
-  document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>` +
+  document.getElementById("criteria").innerHTML =
+    `<div class="wbar">${Object.keys(W).map((k) => `<div class="wseg" style="flex:${W[k].max}"><span>${W[k].label}</span><b>${W[k].max}점</b></div>`).join("")}</div>` +
+    `<details class="more"><summary>가산점 기준에 대한 상세정보</summary><div class="scroll"><table><tbody>` +
     Object.keys(W).map((k) => `<tr><td>${W[k].label}</td><td class="r">${W[k].max}점</td><td>${rowsC[k] || ""}</td></tr>`).join("") +
-    `</tbody></table></div>` + (data.complexInfoAvailable ? "" :
+    `</tbody></table></div></details>` + (data.complexInfoAvailable ? "" :
     `<p class="foot">세대수·시공사 정보를 아직 받지 못해 400세대 조건과 시공사 점수가 빠져 있습니다.</p>`);
 })();
