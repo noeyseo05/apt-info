@@ -99,19 +99,24 @@
   let selected = null;
 
   const SHORT = { station: "역", price: "가격", commute: "통근", builder: "시공", age: "연식", flat: "평지", size: "평수" };
-  function breakdown(i) {
-    return `<div class="bd">` + Object.keys(cfg.weights).map((k) => {
-      const v = i.scores[k] ?? 0, m = cfg.weights[k].max;
-      return `<span class="bd-i" title="${esc(cfg.weights[k].label)} ${v}/${m}"><span class="bd-k">${SHORT[k]}</span><span class="bd-bar"><span style="width:${(v / m) * 100}%"></span></span><b>${v}</b><span class="bd-m">/${m}</span></span>`;
-    }).join("") + `</div>`;
+  // 100점 한 줄 막대: 항목별 획득 점수를 이어 붙이고, 남은 칸은 회색
+  const SEG = { station: "#257de0", price: "#f47230", builder: "#00b894", age: "#f2a600", commute: "#8b5cf6", flat: "#e5484d", size: "#6b7280" };
+  function stackBar(i) {
+    const ks = Object.keys(cfg.weights);
+    return `<div class="sbar" role="img" aria-label="점수 구성">` + ks.map((k) => {
+      const v = i.scores[k] ?? 0;
+      return `<span style="width:${v}%;background:${SEG[k]}" title="${esc(cfg.weights[k].label)} ${v}/${cfg.weights[k].max}"></span>`;
+    }).join("") + `</div><div class="sleg">` + ks.map((k) =>
+      `<span title="${esc(cfg.weights[k].label)} ${i.scores[k] ?? 0}/${cfg.weights[k].max}"><i style="background:${SEG[k]}"></i>${SHORT[k]} ${i.scores[k] ?? 0}</span>`).join("") + `</div>`;
   }
+  const shortBuilder = (s) => (s || "").replace(/주식회사|\(주\)|㈜/g, "").trim();
 
   const asOf = Date.parse(data.generatedAt.slice(0, 10));
   // 가장 최근 중개거래 경과일: 6개월(182일) 넘으면 노란 경고, 3개월(91일) 넘으면 회색 경고
   const staleBadge = (i) => {
     const days = (asOf - Date.parse(i.priceDate)) / 86400000;
-    if (days > 182) return ` <span class="stale stale-6">⚠ 실거래 6개월 이상 경과</span>`;
-    if (days > 91) return ` <span class="stale stale-3">⚠ 실거래 3개월 이상 경과</span>`;
+    if (days > 182) return ` <span class="stale stale-6" title="실거래 6개월 이상 경과">⚠ 6개월+</span>`;
+    if (days > 91) return ` <span class="stale stale-3" title="실거래 3개월 이상 경과">⚠ 3개월+</span>`;
     return "";
   };
 
@@ -123,23 +128,24 @@
       <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
         <div class="apt-head">
           <span class="rank">${items.indexOf(i) + 1}</span>
-          <div class="apt-name"><b>${esc(i.aptNm)}${staleBadge(i)}</b><span class="small">${esc(i.gu)} ${esc(i.umdNm)} · 전용 ${i.area}㎡ (${i.pyeong}평)</span></div>
+          <b class="apt-nm">${esc(i.aptNm)}</b>${staleBadge(i)}
           <div class="apt-score"><b>${i.total}</b><span class="small">/100</span></div>
         </div>
+        <div class="apt-loc small">${esc(i.gu)} ${esc(i.umdNm)} · ${i.area}㎡ (${i.pyeong}평)</div>
         <div class="apt-price"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}
-          <span class="small">${i.priceDate} 중개거래</span>
+          <span class="small">${i.priceDate.slice(2).replace(/-/g, ".")} 중개</span>
           ${i.suspiciousCount ? `<div class="small warn">⚠ 직거래 의심 거래 ${i.suspiciousCount}건은 가격 판단에서 뺐어요</div>` : ""}</div>
-        <div class="apt-facts">
-          <span>🚇 ${esc(i.station ?? "-")} 도보 ${i.walk}분</span>
-          <span>양재 ${i.commute}분</span>
-          <span>${i.buildYear}년 (${i.age}년차)</span>
-          <span>${i.households ? i.households.toLocaleString() + "세대" : "세대수 ?"}</span>
-          <span>${esc(i.builder || "시공사 ?")}</span>
-          <span>주차 ${i.parkingPerHousehold ?? "?"}대/세대</span>
-          <span>용적률 ${i.far != null ? i.far + "%" : "?"}</span>
-          <span>평지 ${Math.round(i.flat * 100)}%</span>
-        </div>
-        ${breakdown(i)}
+        <dl class="apt-grid">
+          <div><dt>🚇 ${esc(i.station ?? "-")}</dt><dd>도보 ${i.walk}분</dd></div>
+          <div><dt>양재</dt><dd>${i.commute}분</dd></div>
+          <div><dt>준공</dt><dd>${i.buildYear} (${i.age}년차)</dd></div>
+          <div><dt>세대수</dt><dd>${i.households ? i.households.toLocaleString() : "?"}</dd></div>
+          <div><dt>시공</dt><dd>${esc(shortBuilder(i.builder) || "?")}</dd></div>
+          <div><dt>주차</dt><dd>${i.parkingPerHousehold ?? "?"}대</dd></div>
+          <div><dt>용적률</dt><dd>${i.far != null ? i.far + "%" : "?"}</dd></div>
+          <div><dt>평지</dt><dd>${Math.round(i.flat * 100)}%</dd></div>
+        </dl>
+        ${stackBar(i)}
       </article>`).join("") || `<p class="small">조건에 맞는 단지가 없습니다.</p>`;
   }
   [fGu, fDong, fApt].forEach((el) => el.addEventListener("change", () => { refreshOptions(); render(); }));
