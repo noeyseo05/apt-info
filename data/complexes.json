@@ -7348,7 +7348,9 @@
   "addr": "서울특별시 동작구 상도동 414 상도건영제2 관리사무소",
   "infoDate": "2026-12-17",
   "parking": 133,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 297.6,
+  "farChecked": true
  },
  "A15603004": {
   "kaptCode": "A15603004",
@@ -7433,7 +7435,17 @@
   "dong": "상도동",
   "bjdCode": "1159010200",
   "parking": 165,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 138,
+  "builder": "포스코건설",
+  "developer": "상도동165번지 지역주택조합",
+  "useDate": "20140407",
+  "dongCount": "4",
+  "kind": "아파트",
+  "addr": "서울특별시 동작구 상도동 534 상도더샵2차",
+  "infoDate": "2026-12-17",
+  "far": 190.0,
+  "farChecked": true
  },
  "A15603203": {
   "kaptCode": "A15603203",
@@ -7450,7 +7462,9 @@
   "addr": "서울특별시 동작구 상도동 416 아이파크상도동",
   "infoDate": "2026-12-17",
   "parking": 503,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 299.1,
+  "farChecked": true
  },
  "A15603204": {
   "kaptCode": "A15603204",
@@ -7771,7 +7785,9 @@
   "addr": "서울특별시 동작구 본동 481 본동신동아",
   "infoDate": "2026-12-17",
   "parking": 492,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 238.4,
+  "farChecked": true
  },
  "A15606005": {
   "kaptCode": "A15606005",
@@ -7902,7 +7918,9 @@
   "dongCount": "7",
   "kind": "아파트",
   "addr": "서울특별시 동작구 흑석동 340 흑석롯데캐슬에듀포레",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "far": 239.8,
+  "farChecked": true
  },
  "A15607001": {
   "kaptCode": "A15607001",
@@ -8299,7 +8317,9 @@
   "dongCount": "1",
   "kind": "아파트",
   "addr": "서울특별시 동작구 사당동 1143 남해오네뜨아파트",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "far": 385.1,
+  "farChecked": true
  },
  "A10025013": {
   "kaptCode": "A10025013",
@@ -8335,7 +8355,9 @@
   "addr": "서울특별시 동작구 사당동 1151 사당갑을명가아파트",
   "infoDate": "2026-12-17",
   "parking": 71,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 219.8,
+  "farChecked": true
  },
  "A10026299": {
   "kaptCode": "A10026299",
@@ -8371,7 +8393,9 @@
   "addr": "서울특별시 동작구 사당동 147-29 이수자이 주상복합",
   "infoDate": "2026-12-17",
   "far": 736.3,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 276,
+  "parkingChecked": true
  },
  "A15609001": {
   "kaptCode": "A15609001",
@@ -8407,7 +8431,9 @@
   "addr": "서울특별시 동작구 사당동 1138 사당삼호그린",
   "infoDate": "2026-12-17",
   "parking": 222,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 399.1,
+  "farChecked": true
  },
  "A15609003": {
   "kaptCode": "A15609003",
@@ -8716,7 +8742,19 @@
   "name": "사당극동",
   "gu": "동작구",
   "dong": "사당동",
-  "bjdCode": "1159010700"
+  "bjdCode": "1159010700",
+  "households": 2265,
+  "builder": "극동건설",
+  "developer": "사당4-1구역 재개발조합",
+  "useDate": "19931221",
+  "dongCount": "12",
+  "kind": "아파트",
+  "addr": "서울특별시 동작구 사당동 105 사당극동",
+  "infoDate": "2026-12-17",
+  "parking": 1160,
+  "parkingChecked": true,
+  "far": 248.9,
+  "farChecked": true
  },
  "A15681802": {
   "kaptCode": "A15681802",
@@ -8761,7 +8799,17 @@
   "dong": "대방동",
   "bjdCode": "1159010800",
   "parking": 205,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 200,
+  "builder": "대림산업",
+  "developer": "대림산업",
+  "useDate": "20030627",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 동작구 대방동 507- 대방2차e편한세상아파트",
+  "infoDate": "2026-12-17",
+  "far": 284.5,
+  "farChecked": true
  },
  "A10023859": {
   "kaptCode": "A10023859",
@@ -8869,7 +8917,9 @@
   "dongCount": "5",
   "kind": "아파트",
   "addr": "서울특별시 동작구 대방동 503 대방주공1단지",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "far": 183.8,
+  "farChecked": true
  },
  "A15681103": {
   "kaptCode": "A15681103",
@@ -8886,7 +8936,9 @@
   "addr": "서울특별시 동작구 대방동 505 대방우정",
   "infoDate": "2026-12-17",
   "parking": 207,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 401.6,
+  "farChecked": true
  },
  "A15681104": {
   "kaptCode": "A15681104",
@@ -8941,7 +8993,9 @@
   "addr": "서울특별시 동작구 대방동 502 대방현대1차",
   "infoDate": "2026-12-17",
   "parking": 524,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 351.4,
+  "farChecked": true
  },
  "A15681108": {
   "kaptCode": "A15681108",
@@ -8950,7 +9004,17 @@
   "dong": "대방동",
   "bjdCode": "1159010800",
   "parking": 426,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 1596,
+  "builder": "유원건설",
+  "developer": "대한주택공사",
+  "useDate": "19950427",
+  "dongCount": "10",
+  "kind": "아파트",
+  "addr": "서울특별시 동작구 대방동 503 대방주공2단지",
+  "infoDate": "2026-12-17",
+  "far": 183.8,
+  "farChecked": true
  },
  "A15681110": {
   "kaptCode": "A15681110",
@@ -8959,7 +9023,17 @@
   "dong": "대방동",
   "bjdCode": "1159010800",
   "parking": 1860,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 1628,
+  "builder": "대림산업(주)",
+  "developer": "대림산업(주)",
+  "useDate": "19931120",
+  "dongCount": "14",
+  "kind": "아파트",
+  "addr": "서울특별시 동작구 대방동 501 대방대림",
+  "infoDate": "2026-12-17",
+  "far": 273.0,
+  "farChecked": true
  },
  "A10020786": {
   "kaptCode": "A10020786",
@@ -9048,14 +9122,26 @@
   "dongCount": "5",
   "kind": "주상복합",
   "addr": "서울특별시 동작구 신대방동 686-48 동작협성휴포레시그니처아파트",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "far": 508.6,
+  "farChecked": true
  },
  "A10024098": {
   "kaptCode": "A10024098",
   "name": "보라매자이 더 포레스트",
   "gu": "동작구",
   "dong": "신대방동",
-  "bjdCode": "1159010900"
+  "bjdCode": "1159010900",
+  "households": 959,
+  "builder": "GS건설(주)",
+  "developer": "동작트인시아 지역주택조합",
+  "useDate": "20211029",
+  "dongCount": "8",
+  "kind": "주상복합",
+  "addr": "서울특별시 동작구 신대방동 724 보라매자이 더 포레스트",
+  "infoDate": "2026-12-17",
+  "parking": 1058,
+  "parkingChecked": true
  },
  "A10024188": {
   "kaptCode": "A10024188",
@@ -9110,7 +9196,9 @@
   "addr": "서울특별시 동작구 신대방동 708 해태보라매타워",
   "infoDate": "2026-12-17",
   "parking": 237,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 773.7,
+  "farChecked": true
  },
  "A15601002": {
   "kaptCode": "A15601002",
@@ -9127,7 +9215,9 @@
   "addr": "서울특별시 동작구 신대방동 395-69 보라매아카데미타워아파트",
   "infoDate": "2026-12-17",
   "far": 1094.3,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 253,
+  "parkingChecked": true
  },
  "A15601003": {
   "kaptCode": "A15601003",
@@ -9258,7 +9348,9 @@
   "addr": "서울특별시 동작구 신대방동 360-17 신대방신동아",
   "infoDate": "2026-12-17",
   "parking": 82,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15601202": {
   "kaptCode": "A15601202",
@@ -9275,7 +9367,9 @@
   "addr": "서울특별시 동작구 신대방동 470-8 신대방한성",
   "infoDate": "2026-12-17",
   "far": 221.0,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 295,
+  "parkingChecked": true
  },
  "A15670001": {
   "kaptCode": "A15670001",
@@ -9284,7 +9378,17 @@
   "dong": "신대방동",
   "bjdCode": "1159010900",
   "parking": 991,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 545,
+  "builder": "성원건설(주)",
+  "developer": "에스엘종합건설(주)",
+  "useDate": "20060825",
+  "dongCount": "4",
+  "kind": "아파트",
+  "addr": "서울특별시 동작구 신대방동 719 동작상떼빌주상복합",
+  "infoDate": "2026-12-17",
+  "far": 519.8,
+  "farChecked": true
  },
  "A15672001": {
   "kaptCode": "A15672001",
