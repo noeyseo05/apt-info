@@ -75,7 +75,7 @@
     }).join("")}</tr>`).join("") + "</tbody></table>";
 
   // ---- 후보 목록
-  const fGu = document.getElementById("fGu"), fSort = document.getElementById("fSort"),
+  const fSort = document.getElementById("fSort"),
     fDong = document.getElementById("fDong"), fApt = document.getElementById("fApt");
   const uniq = (arr) => [...new Set(arr)].sort((a, b) => a.localeCompare(b, "ko"));
   // values: [값, 보이는 글자] 쌍 또는 문자열
@@ -86,15 +86,13 @@
     sel.value = pairs.some(([v]) => v === keep) ? keep : "";
   };
   const dongKey = (i) => `${i.gu} ${i.umdNm}`;
-  // 구 → 동 → 단지 순서로 선택지를 좁힌다 (지금 후보에 있는 것만)
+  // 동 → 단지 순서로 선택지를 좁힌다 (지금 후보에 있는 것만)
   function refreshOptions() {
-    const inGu = items.filter((i) => !fGu.value || i.gu === fGu.value);
-    fill(fDong, uniq(inGu.map(dongKey)));  // "마포구 아현동"처럼 구까지 함께 표시
-    const inDong = inGu.filter((i) => !fDong.value || dongKey(i) === fDong.value);
+    fill(fDong, uniq(items.map(dongKey)));  // "마포구 아현동"처럼 구까지 함께 표시
+    const inDong = items.filter((i) => !fDong.value || dongKey(i) === fDong.value);
     const apts = new Map(inDong.map((i) => [i.aptNm, `${i.aptNm} (${dongKey(i)})`]));
     fill(fApt, [...apts.entries()].sort((a, b) => a[0].localeCompare(b[0], "ko")));
   }
-  Object.keys(data.district).forEach((g) => fGu.insertAdjacentHTML("beforeend", `<option>${g}</option>`));
   const listEl = document.getElementById("list");
   let selected = null;
 
@@ -122,7 +120,7 @@
 
   function render() {
     const key = fSort.value;
-    let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!fDong.value || dongKey(i) === fDong.value) && (!fApt.value || i.aptNm === fApt.value));
+    let rows = items.filter((i) => (!fDong.value || dongKey(i) === fDong.value) && (!fApt.value || i.aptNm === fApt.value));
     rows = rows.slice().sort((a, b) => key === "total" ? b.total - a.total : key === "age" ? a.age - b.age : a[key] - b[key]);
     listEl.innerHTML = rows.map((i) => `
       <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
@@ -148,10 +146,10 @@
         ${stackBar(i)}
       </article>`).join("") || `<p class="small">조건에 맞는 단지가 없습니다.</p>`;
   }
-  [fGu, fDong, fApt].forEach((el) => el.addEventListener("change", () => { refreshOptions(); render(); }));
+  [fDong, fApt].forEach((el) => el.addEventListener("change", () => { refreshOptions(); render(); }));
   fSort.addEventListener("change", render);
   document.getElementById("fReset").addEventListener("click", () => {
-    fGu.value = fDong.value = fApt.value = ""; fSort.value = "total"; refreshOptions(); render();
+    fDong.value = fApt.value = ""; fSort.value = "total"; refreshOptions(); render();
   });
   refreshOptions();
   listEl.addEventListener("click", (e) => {
