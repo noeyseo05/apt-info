@@ -148,3 +148,10 @@ details.more[open] > summary { margin-bottom: 8px; }
   .filter-label { border-right: none; }
   #fReset { justify-self: start; }
 }
+.wlist { display: flex; flex-direction: column; gap: 7px; max-width: 640px; }
+.wrow { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 10px; font-size: 13px; }
+.wl { color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wtrack { height: 10px; border-radius: 5px; background: var(--grid); overflow: hidden; }
+.wtrack span { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
+.wrow b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .wrow { grid-template-columns: 104px 1fr 46px; gap: 8px; } }

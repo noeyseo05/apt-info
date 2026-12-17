@@ -248,7 +248,7 @@
     size: `${fmtBands(W.size.bands)} · 59㎡ 미만은 1㎡당 ${W.size.below_per_m2}점 감점 (50㎡ ${7 - 9 * W.size.below_per_m2}점) · 85㎡ 초과는 1㎡당 ${W.size.above_per_m2}점 감점 (105㎡ ${10 - 20 * W.size.above_per_m2}점, ${85 + 10 / W.size.above_per_m2}㎡ 이상 0점)`,
   };
   document.getElementById("criteria").innerHTML =
-    `<div class="wbar">${Object.keys(W).map((k) => `<div class="wseg" style="flex:${W[k].max}"><span>${W[k].label}</span><b>${W[k].max}점</b></div>`).join("")}</div>` +
+    `<div class="wlist">${Object.keys(W).map((k) => `<div class="wrow"><span class="wl">${W[k].label}</span><span class="wtrack"><span style="width:${(W[k].max / Math.max(...Object.values(W).map((x) => x.max))) * 100}%"></span></span><b>${W[k].max}점</b></div>`).join("")}</div>` +
     `<details class="more"><summary>가산점 기준에 대한 상세정보</summary><div class="scroll"><table><tbody>` +
     Object.keys(W).map((k) => `<tr><td>${W[k].label}</td><td class="r">${W[k].max}점</td><td>${rowsC[k] || ""}</td></tr>`).join("") +
     `</tbody></table></div></details>` + (data.complexInfoAvailable ? "" :
