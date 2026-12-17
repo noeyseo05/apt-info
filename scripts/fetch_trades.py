@@ -42,9 +42,9 @@ def call(key, lawd, ymd, page):
     k = key if "%" in key else urllib.parse.quote(key, safe="")
     qs = urllib.parse.urlencode({"LAWD_CD": lawd, "DEAL_YMD": ymd, "pageNo": page, "numOfRows": ROWS})
     url = f"{ENDPOINT}?serviceKey={k}&{qs}"
-    for attempt in range(4):
+    for attempt in range(3):
         try:
-            with urllib.request.urlopen(url, timeout=30) as r:
+            with urllib.request.urlopen(url, timeout=20) as r:
                 body = r.read()
             root = ET.fromstring(body)
             code = text(root, "header/resultCode") or text(root, ".//returnReasonCode")
@@ -53,7 +53,7 @@ def call(key, lawd, ymd, page):
                 raise RuntimeError(f"API error {code}: {msg}")
             return root
         except Exception as e:  # noqa: BLE001
-            if attempt == 3:
+            if attempt == 2:
                 raise
             print(f"  retry {lawd} {ymd} p{page}: {e}", file=sys.stderr)
             time.sleep(2 * (attempt + 1))
@@ -104,6 +104,9 @@ def main():
             except Exception as e:  # noqa: BLE001  API 장애 시 기존 데이터로 계속 진행
                 print(f"::warning::{gu} {ymd} 수집 실패({e}). 기존 데이터를 그대로 씁니다.")
                 failures += 1
+                if failures >= 3:
+                    print("::warning::국토부 API 응답이 계속 없어 이번 실행은 기존 데이터로 진행합니다.")
+                    return
                 continue
             f.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
             print(f"{gu} {ymd}: {len(rows)}건")
