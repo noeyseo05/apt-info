@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """수집한 실거래 데이터를 단지·평형 단위로 묶고, 조건 필터와 가산점을 적용해 site/data.json 을 만든다.
 
-- 환경변수 KAKAO_REST_KEY 가 있으면 단지 좌표와 근처 지하철역을 카카오 로컬 API로 찾아
-  도보 시간·출퇴근 시간을 단지별로 계산한다(결과는 data/geo_cache.json 에 저장).
-  없으면 config/areas.json 의 동 단위 추정값을 쓴다.
+- data/geo_osm.json(OpenStreetMap 좌표)에 단지 좌표가 있으면 가까운 지하철역까지 직선거리로
+  도보 시간·출퇴근 시간을 단지별로 계산한다. 없으면 config/areas.json 의 동 단위 추정값을 쓴다.
 """
 import difflib
 import json
+import math
 import os
 import re
 import statistics
@@ -29,43 +29,23 @@ def load_json(p, default=None):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
 
 
-# ---------- 카카오 로컬 API (선택) ----------
-def kakao(path, params, key):
-    url = f"https://dapi.kakao.com{path}?{urllib.parse.urlencode(params)}"
-    req = urllib.request.Request(url, headers={"Authorization": f"KakaoAK {key}"})
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"HTTP {e.code}: {e.read()[:200].decode('utf-8', 'replace')}") from None
+# ---------- 좌표 기반 역 거리 (OpenStreetMap 좌표, scripts/fetch_geo.py) ----------
+def haversine_m(a, b):
+    r = 6371000
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dp, dl = p2 - p1, math.radians(b[1] - a[1])
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
 
 
-def station_name(place_name):
-    # "공덕역 5호선" -> "공덕"
-    return re.sub(r"역.*$", "", place_name.split(" ")[0])
-
-
-def geocode(group, key, stations_table):
-    q = f"서울 {group['gu']} {group['umdNm']} {group['jibun']}".strip()
-    res = kakao("/v2/local/search/address.json", {"query": q}, key)
-    if not res.get("documents"):
-        res = kakao("/v2/local/search/keyword.json", {"query": f"{group['gu']} {group['aptNm']} 아파트"}, key)
-    if not res.get("documents"):
-        return None
-    x, y = res["documents"][0]["x"], res["documents"][0]["y"]
-    st = kakao("/v2/local/search/category.json",
-               {"category_group_code": "SW8", "x": x, "y": y, "radius": 2000, "sort": "distance"}, key)
-    stations = []
-    seen = set()
-    for d in st.get("documents", []):
-        name = station_name(d["place_name"])
-        if name in seen:
-            continue
-        seen.add(name)
-        walk = round(int(d["distance"]) * ROUTE_FACTOR / WALK_M_PER_MIN)
-        stations.append({"name": name, "line": d["place_name"], "walk": walk,
-                         "ride": stations_table.get(name)})
-    return {"x": x, "y": y, "stations": stations[:5]}
+def nearby_stations(pt, stations, rides, n=5):
+    rows = []
+    for st in stations:
+        d = haversine_m(pt, (st["lat"], st["lon"]))
+        rows.append({"name": st["name"], "walk": round(d * ROUTE_FACTOR / WALK_M_PER_MIN), "dist": round(d),
+                     "ride": rides.get(st["name"])})
+    rows.sort(key=lambda r: r["dist"])
+    return rows[:n]
 
 
 # ---------- 점수 ----------
@@ -233,10 +213,8 @@ def main():
     overrides = {k: complexes.get(v) for k, v in overrides.items() if not k.startswith("_") and complexes.get(v)}
     builders_cfg = load_json(ROOT / "config" / "builders.json")
 
-    kakao_key = os.environ.get("KAKAO_REST_KEY", "").strip()
-    geo_path = ROOT / "data" / "geo_cache.json"
-    geo = load_json(geo_path, {})
-    geo_errors = defaultdict(int)
+    geo = load_json(ROOT / "data" / "geo_osm.json", {})
+    geo_cx, geo_st = geo.get("complexes", {}), geo.get("stations", [])
 
     items, excluded = [], defaultdict(int)
     for (cid, area_i), ts in groups.items():
@@ -286,20 +264,14 @@ def main():
 
         dong = areas["dongs"].get(last["gu"], {}).get(last["umdNm"], areas["default_dong"])
         base = {"gu": last["gu"], "umdNm": last["umdNm"], "jibun": last["jibun"], "aptNm": last["aptNm"]}
-        g = geo.get(cid)
-        if g is None and kakao_key:
-            try:
-                g = geocode(base, kakao_key, rides)
-                geo[cid] = g
-            except Exception as e:  # noqa: BLE001
-                geo_errors[str(e)[:160]] += 1
         source = "추정(동 단위)"
-        near = None
-        if g and g.get("stations"):
-            near = g["stations"][0]
-            for st_ in g["stations"]:
-                st_["ride"] = rides.get(st_["name"])  # 소요시간 표가 바뀌어도 반영되도록 매번 다시 찾음
-            best = min((s for s in g["stations"] if s["ride"] is not None),
+        pt = geo_cx.get(cx["kaptCode"]) if cx else None
+        near_list = nearby_stations((pt["lat"], pt["lon"]), geo_st, rides) if pt and geo_st else []
+        if near_list and near_list[0]["walk"] > 30:  # 역에서 너무 멀면 좌표 연결이 틀렸을 가능성
+            near_list = []
+        if near_list:
+            near = near_list[0]
+            best = min((s for s in near_list if s["ride"] is not None),
                        key=lambda s: s["walk"] + s["ride"], default=None)
             walk, station = near["walk"], near["name"]
             if best:
@@ -308,7 +280,7 @@ def main():
                 ride = rides.get(dong["station"]) if dong["station"] else None
                 commute = dong["walk"] + ride if ride is not None else None
                 commute_via = dong["station"]
-            source = "카카오 지도 거리 기반"
+            source = f"지도 좌표 기반 (가장 가까운 역 {near['name']} 직선 {near['dist']}m)"
         else:
             walk, station = dong["walk"], dong["station"]
             ride = rides.get(station) if station else None
@@ -354,11 +326,6 @@ def main():
         items.append(item)
 
     items.sort(key=lambda i: -i["total"])
-    for k, v in geo_errors.items():
-        print(f"::warning::카카오 위치 조회 실패 {v}건: {k}")
-    if kakao_key:
-        print(f"카카오 위치 정보 {sum(1 for v in geo.values() if v)}개 단지")
-        geo_path.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
 
     latest_trade = max(t["date"] for t in trades)
     out = {

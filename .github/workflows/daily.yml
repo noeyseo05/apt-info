@@ -42,9 +42,11 @@ jobs:
           MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
         timeout-minutes: 12
         run: python -u scripts/fetch_complexes.py
+      - name: 단지·역 좌표 (OpenStreetMap)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python -u scripts/fetch_geo.py
       - name: 점수 계산 및 사이트 데이터 생성
-        env:
-          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
         run: python scripts/build_site.py
       - name: 수집 데이터 저장소에 기록
         run: |
