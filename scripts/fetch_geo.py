@@ -11,6 +11,7 @@ import math
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
@@ -34,9 +35,18 @@ def overpass(query):
                 req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": query}).encode(),
                                              headers={"User-Agent": UA})
                 with urllib.request.urlopen(req, timeout=180) as r:
-                    return json.load(r)["elements"]
+                    body = r.read()
+                try:
+                    return json.loads(body)["elements"]
+                except ValueError:
+                    raise RuntimeError(f"JSON 아님: {body[:300]!r}") from None
+            except urllib.error.HTTPError as e:
+                last = RuntimeError(f"{ep} HTTP {e.code}: {e.read()[:300]!r}")
+                print(f"  {last}", flush=True)
+                time.sleep(10 * (attempt + 1))
             except Exception as e:  # noqa: BLE001
-                last = e
+                last = RuntimeError(f"{ep}: {e}")
+                print(f"  {last}", flush=True)
                 time.sleep(10 * (attempt + 1))
     raise RuntimeError(last)
 
