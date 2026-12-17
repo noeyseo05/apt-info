@@ -180,7 +180,7 @@ DROP_STATE = ROOT / "data" / "candidate_state.json"
 DROP_KEEP_DAYS = 90
 
 
-def track_drops(items, why):
+def track_drops(items, why, last_trade):
     """어제까지 후보였다가 오늘 빠진 단지를 사유와 함께 기록(최근 90일 보관). 다시 후보가 되면 목록에서 지운다."""
     today = datetime.now(KST).strftime("%Y-%m-%d")
     state = load_json(DROP_STATE, {})
@@ -193,6 +193,8 @@ def track_drops(items, why):
             if gid not in cur and gid not in known:
                 drops.append({"id": gid, **info, "date": today, "reason": why.get(gid, "평형 범위 밖 또는 거래 자료에서 빠짐")})
     cutoff = (datetime.now(KST) - timedelta(days=DROP_KEEP_DAYS)).strftime("%Y-%m-%d")
+    for d in drops:  # 마지막 중개거래가는 매일 최신값으로 갱신
+        d.update(last_trade.get(d["id"], {}))
     drops = sorted((d for d in drops if d["date"] >= cutoff), key=lambda d: (d["date"], d["aptNm"]), reverse=True)
     DROP_STATE.write_text(json.dumps({"candidates": cur, "drops": drops}, ensure_ascii=False, indent=1), encoding="utf-8")
     return drops
@@ -246,7 +248,7 @@ def main():
     geo_cx, geo_st = geo.get("complexes", {}), geo.get("stations", [])
     st_by_name = {st["name"]: st for st in geo_st}
 
-    items, excluded, why = [], defaultdict(int), {}
+    items, excluded, why, last_trade = [], defaultdict(int), {}, {}
     for (cid, area_i), ts in groups.items():
         gid = f"{cid}_{area_i}"
         ts.sort(key=lambda t: t["date"])
@@ -258,6 +260,8 @@ def main():
         mark_suspicious(ts, f["suspicious_ratio"])
         market = [t for t in ts if not is_direct(t) and not t.get("suspicious")]
         recent = [t for t in market if t["date"] >= cutoff]
+        if market:
+            last_trade[gid] = {"lastPrice": market[-1]["price"], "lastDate": market[-1]["date"]}
         if not recent:
             excluded["최근 거래 없음"] += 1; why[gid] = f"최근 {f['recent_months_for_price']}개월 중개거래 없음"
             continue
@@ -365,7 +369,7 @@ def main():
         json.dump({"items": [{k: i[k] for k in ("id", "aptNm", "gu", "umdNm", "area", "pyeong")} for i in items], "why": why},
                   sys.stdout, ensure_ascii=False)
         return
-    recent_drops = track_drops(items, why)
+    recent_drops = track_drops(items, why, last_trade)
 
     latest_trade = max(t["date"] for t in trades)
     out = {
