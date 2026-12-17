@@ -100,7 +100,7 @@
 
   const SHORT = { station: "역", price: "가격", commute: "통근", builder: "시공", age: "연식", flat: "평지", size: "평수" };
   // 100점 한 줄 막대: 항목별 획득 점수를 이어 붙이고, 남은 칸은 회색
-  const SEG = { station: "#257de0", price: "#f47230", builder: "#00b894", age: "#f2a600", commute: "#8b5cf6", flat: "#e5484d", size: "#6b7280" };
+  const SEG = { station: "#8aa5c8", price: "#d3a185", builder: "#8bb8a9", age: "#d4bf8a", commute: "#a99fc8", flat: "#c99a9a", size: "#a3a8ae" };
   function stackBar(i) {
     const ks = Object.keys(cfg.weights);
     return `<div class="sbar" role="img" aria-label="점수 구성">` + ks.map((k) => {
