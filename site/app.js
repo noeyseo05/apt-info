@@ -107,7 +107,13 @@
   }
 
   const asOf = Date.parse(data.generatedAt.slice(0, 10));
-  const isStale = (i) => asOf - Date.parse(i.priceDate) > 91 * 86400000;  // 가장 최근 중개거래가 3개월(91일) 넘게 지남
+  // 가장 최근 중개거래 경과일: 6개월(182일) 넘으면 노란 경고, 3개월(91일) 넘으면 회색 경고
+  const staleBadge = (i) => {
+    const days = (asOf - Date.parse(i.priceDate)) / 86400000;
+    if (days > 182) return ` <span class="stale stale-6">⚠ 실거래 6개월 이상 경과</span>`;
+    if (days > 91) return ` <span class="stale stale-3">⚠ 실거래 3개월 이상 경과</span>`;
+    return "";
+  };
 
   function render() {
     const key = fSort.value;
@@ -117,7 +123,7 @@
       <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
         <div class="apt-head">
           <span class="rank">${items.indexOf(i) + 1}</span>
-          <div class="apt-name"><b>${esc(i.aptNm)}${isStale(i) ? ` <span class="stale">⚠ 실거래 3개월 이상 경과</span>` : ""}</b><span class="small">${esc(i.gu)} ${esc(i.umdNm)} · 전용 ${i.area}㎡ (${i.pyeong}평)</span></div>
+          <div class="apt-name"><b>${esc(i.aptNm)}${staleBadge(i)}</b><span class="small">${esc(i.gu)} ${esc(i.umdNm)} · 전용 ${i.area}㎡ (${i.pyeong}평)</span></div>
           <div class="apt-score"><b>${i.total}</b><span class="small">/100</span></div>
         </div>
         <div class="apt-price"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}
