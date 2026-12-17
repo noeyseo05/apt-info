@@ -167,7 +167,13 @@
   "name": "마포현대아파트",
   "gu": "마포구",
   "dong": "공덕동",
-  "bjdCode": "1144010200"
+  "bjdCode": "1144010200",
+  "households": 767,
+  "builder": "현대건설",
+  "developer": "한국통신공사노조주택조합",
+  "useDate": "19880509",
+  "dongCount": "5",
+  "infoDate": "2026-12-17"
  },
  "A12102008": {
   "kaptCode": "A12102008",
@@ -330,7 +336,13 @@
   "name": "브라운스톤공덕",
   "gu": "마포구",
   "dong": "신공덕동",
-  "bjdCode": "1144010300"
+  "bjdCode": "1144010300",
+  "households": 338,
+  "builder": "이수건설(주)",
+  "developer": "신공덕제5구역주택재개발조합",
+  "useDate": "20090219",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A12179002": {
   "kaptCode": "A12179002",
@@ -344,7 +356,13 @@
   "name": "신공덕2삼성래미안제2",
   "gu": "마포구",
   "dong": "신공덕동",
-  "bjdCode": "1144010300"
+  "bjdCode": "1144010300",
+  "households": 103,
+  "builder": "삼성물산주식회사",
+  "developer": "삼성물산주식회사",
+  "useDate": "20001028",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A12179004": {
   "kaptCode": "A12179004",
@@ -377,7 +395,13 @@
   "name": "신공덕e-편한세상",
   "gu": "마포구",
   "dong": "신공덕동",
-  "bjdCode": "1144010300"
+  "bjdCode": "1144010300",
+  "households": 153,
+  "builder": "(주)삼호",
+  "developer": "마포신공덕4구역주택재개발조합",
+  "useDate": "20071018",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A12185303": {
   "kaptCode": "A12185303",
@@ -943,7 +967,13 @@
   "name": "신수세양청마루",
   "gu": "마포구",
   "dong": "신수동",
-  "bjdCode": "1144011100"
+  "bjdCode": "1144011100",
+  "households": 192,
+  "builder": "아천세양건설",
+  "developer": "신수구역주택재개발조합",
+  "useDate": "20031215",
+  "dongCount": "4",
+  "infoDate": "2026-12-17"
  },
  "A12185603": {
   "kaptCode": "A12185603",
@@ -1041,7 +1071,13 @@
   "name": "이랜드PEER 신촌 청년주택",
   "gu": "마포구",
   "dong": "창전동",
-  "bjdCode": "1144011400"
+  "bjdCode": "1144011400",
+  "households": 720,
+  "builder": "이랜드건설(주)",
+  "developer": "(주)이베데스다 제일호 위탁관리부동산 투자회사",
+  "useDate": "20210111",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A10025633": {
   "kaptCode": "A10025633",
@@ -1074,14 +1110,26 @@
   "name": "서강쌍용예가",
   "gu": "마포구",
   "dong": "창전동",
-  "bjdCode": "1144011400"
+  "bjdCode": "1144011400",
+  "households": 707,
+  "builder": "쌍용건설",
+  "developer": "쌍용건설",
+  "useDate": "20071101",
+  "dongCount": "15",
+  "infoDate": "2026-12-17"
  },
  "A12119007": {
   "kaptCode": "A12119007",
   "name": "창전삼성",
   "gu": "마포구",
   "dong": "창전동",
-  "bjdCode": "1144011400"
+  "bjdCode": "1144011400",
+  "households": 828,
+  "builder": "삼성물산(주)건설부분",
+  "developer": "창전구역주택개량재개발조합",
+  "useDate": "19980624",
+  "dongCount": "9",
+  "infoDate": "2026-12-17"
  },
  "A12177801": {
   "kaptCode": "A12177801",
@@ -1114,7 +1162,13 @@
   "name": "신촌금호",
   "gu": "마포구",
   "dong": "창전동",
-  "bjdCode": "1144011400"
+  "bjdCode": "1144011400",
+  "households": 402,
+  "builder": "금호건설",
+  "developer": "금호건설",
+  "useDate": "20010330",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A12188202": {
   "kaptCode": "A12188202",
@@ -1368,7 +1422,13 @@
   "name": "망원휴먼빌아파트",
   "gu": "마포구",
   "dong": "망원동",
-  "bjdCode": "1144012300"
+  "bjdCode": "1144012300",
+  "households": 270,
+  "builder": "일신건영(주)",
+  "developer": "망원연립재건축주택조함일신건영(주)",
+  "useDate": "20040730",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A12182101": {
   "kaptCode": "A12182101",
@@ -1466,14 +1526,26 @@
   "name": "성산월드타운대림",
   "gu": "마포구",
   "dong": "성산동",
-  "bjdCode": "1144012500"
+  "bjdCode": "1144012500",
+  "households": 795,
+  "builder": "대림산업",
+  "developer": "대림산업",
+  "useDate": "20040824",
+  "dongCount": "10",
+  "infoDate": "2026-12-17"
  },
  "A12171101": {
   "kaptCode": "A12171101",
   "name": "월드컵아이파크1단지",
   "gu": "마포구",
   "dong": "성산동",
-  "bjdCode": "1144012500"
+  "bjdCode": "1144012500",
+  "households": 354,
+  "builder": "현대산업개발",
+  "developer": "현대산업개발",
+  "useDate": "20090305",
+  "dongCount": "5",
+  "infoDate": "2026-12-17"
  },
  "A12185001": {
   "kaptCode": "A12185001",
@@ -1558,7 +1630,13 @@
   "name": "건영월드컵",
   "gu": "마포구",
   "dong": "중동",
-  "bjdCode": "1144012600"
+  "bjdCode": "1144012600",
+  "households": 257,
+  "builder": "(주) 건영",
+  "developer": "성사2차 재건축조합",
+  "useDate": "20021101",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A12187904": {
   "kaptCode": "A12187904",
@@ -1578,21 +1656,39 @@
   "name": "마포중동현대",
   "gu": "마포구",
   "dong": "중동",
-  "bjdCode": "1144012600"
+  "bjdCode": "1144012600",
+  "households": 596,
+  "builder": "현대건설",
+  "developer": "현대건설",
+  "useDate": "20010727",
+  "dongCount": "6",
+  "infoDate": "2026-12-17"
  },
  "A12187906": {
   "kaptCode": "A12187906",
   "name": "월드컵참누리",
   "gu": "마포구",
   "dong": "중동",
-  "bjdCode": "1144012600"
+  "bjdCode": "1144012600",
+  "households": 956,
+  "builder": "울트라건설",
+  "developer": "중동 월드컵참누리",
+  "useDate": "20060504",
+  "dongCount": "9",
+  "infoDate": "2026-12-17"
  },
  "A12127001": {
   "kaptCode": "A12127001",
   "name": "상암월드컵파크5단지",
   "gu": "마포구",
   "dong": "상암동",
-  "bjdCode": "1144012700"
+  "bjdCode": "1144012700",
+  "households": 436,
+  "builder": "대동건설",
+  "developer": "SH공사",
+  "useDate": "20050920",
+  "dongCount": "8",
+  "infoDate": "2026-12-17"
  },
  "A12127002": {
   "kaptCode": "A12127002",
@@ -1781,7 +1877,13 @@
   "name": "용산 남영역 롯데캐슬 헤리티지",
   "gu": "용산구",
   "dong": "갈월동",
-  "bjdCode": "1117010400"
+  "bjdCode": "1117010400",
+  "households": 269,
+  "builder": "롯데건설",
+  "developer": "롯데건설",
+  "useDate": "20250528",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A14070901": {
   "kaptCode": "A14070901",
@@ -2100,7 +2202,13 @@
   "name": "용산아크로타워",
   "gu": "용산구",
   "dong": "문배동",
-  "bjdCode": "1117012200"
+  "bjdCode": "1117012200",
+  "households": 416,
+  "builder": "고려개발",
+  "developer": "대림산업",
+  "useDate": "20070122",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A14010002": {
   "kaptCode": "A14010002",
@@ -2133,7 +2241,13 @@
   "name": "용산e편한세상",
   "gu": "용산구",
   "dong": "신계동",
-  "bjdCode": "1117012300"
+  "bjdCode": "1117012300",
+  "households": 867,
+  "builder": "대림산업",
+  "developer": "대림산업",
+  "useDate": "20110401",
+  "dongCount": "13",
+  "infoDate": "2026-12-17"
  },
  "A14001101": {
   "kaptCode": "A14001101",
@@ -2179,7 +2293,13 @@
   "name": "한강로대우아이빌",
   "gu": "용산구",
   "dong": "한강로2가",
-  "bjdCode": "1117012500"
+  "bjdCode": "1117012500",
+  "households": 146,
+  "builder": "대우건설",
+  "developer": "프리즘산업개발",
+  "useDate": "20040922",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A10023195": {
   "kaptCode": "A10023195",
@@ -2303,7 +2423,13 @@
   "name": "한강로쌍용스윗닷홈아파트",
   "gu": "용산구",
   "dong": "한강로3가",
-  "bjdCode": "1117012800"
+  "bjdCode": "1117012800",
+  "households": 101,
+  "builder": "남광토건",
+  "developer": "남광토건",
+  "useDate": "20030930",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A14001303": {
   "kaptCode": "A14001303",
@@ -2492,21 +2618,39 @@
   "name": "이촌반도",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 192,
+  "builder": "삼익주택",
+  "developer": "삼익주택",
+  "useDate": "19770112",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A14003104": {
   "kaptCode": "A14003104",
   "name": "이촌동삼성리버스위트",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 244,
+  "builder": "삼성물산(주)",
+  "developer": "청탑.한신재건축조합",
+  "useDate": "20020430",
+  "dongCount": "6",
+  "infoDate": "2026-12-17"
  },
  "A14003105": {
   "kaptCode": "A14003105",
   "name": "한강대우",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 834,
+  "builder": "(주)대우건설",
+  "developer": "(주)대우건설",
+  "useDate": "20000331",
+  "dongCount": "10",
+  "infoDate": "2026-12-17"
  },
  "A14003106": {
   "kaptCode": "A14003106",
@@ -2526,14 +2670,26 @@
   "name": "한가람아파트",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 2545,
+  "builder": "(주) 건영",
+  "developer": "동부이촌동 공무원아파트 A지구 재건축조합",
+  "useDate": "19980918",
+  "dongCount": "19",
+  "infoDate": "2026-12-17"
  },
  "A14072702": {
   "kaptCode": "A14072702",
   "name": "이촌",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 1028,
+  "builder": "코오롤건설",
+  "developer": "코오롱건설",
+  "useDate": "19991101",
+  "dongCount": "10",
+  "infoDate": "2026-12-17"
  },
  "A14072901": {
   "kaptCode": "A14072901",
@@ -2553,21 +2709,39 @@
   "name": "점보",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 144,
+  "builder": "삼익주택",
+  "developer": "삼익주택",
+  "useDate": "19740708",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A14085501": {
   "kaptCode": "A14085501",
   "name": "현대한강",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 834,
+  "builder": "현대건설(주)",
+  "developer": "현대아파트 재건축조합",
+  "useDate": "19970307",
+  "dongCount": "4",
+  "infoDate": "2026-12-17"
  },
  "A14090902": {
   "kaptCode": "A14090902",
   "name": "이촌대림",
   "gu": "용산구",
   "dong": "이촌동",
-  "bjdCode": "1117012900"
+  "bjdCode": "1117012900",
+  "households": 814,
+  "builder": "대림산업",
+  "developer": "대림산업",
+  "useDate": "19941129",
+  "dongCount": "4",
+  "infoDate": "2026-12-17"
  },
  "A10027425": {
   "kaptCode": "A10027425",
@@ -2587,7 +2761,13 @@
   "name": "청화아파트",
   "gu": "용산구",
   "dong": "이태원동",
-  "bjdCode": "1117013000"
+  "bjdCode": "1117013000",
+  "households": 578,
+  "builder": "청화기업",
+  "developer": "청화기업",
+  "useDate": "19820918",
+  "dongCount": "9",
+  "infoDate": "2026-12-17"
  },
  "A14086101": {
   "kaptCode": "A14086101",
@@ -2854,7 +3034,13 @@
   "name": "서울 왕십리 KCC스위첸아파트",
   "gu": "성동구",
   "dong": "하왕십리동",
-  "bjdCode": "1120010200"
+  "bjdCode": "1120010200",
+  "households": 272,
+  "builder": "KCC건설",
+  "developer": "(주)광희리츠",
+  "useDate": "20160428",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A10027454": {
   "kaptCode": "A10027454",
@@ -3102,14 +3288,26 @@
   "name": "마장SH-vill임대",
   "gu": "성동구",
   "dong": "마장동",
-  "bjdCode": "1120010500"
+  "bjdCode": "1120010500",
+  "households": 547,
+  "builder": "KT 건설",
+  "developer": "KT 건설",
+  "useDate": "20061121",
+  "dongCount": "4",
+  "infoDate": "2026-12-17"
  },
  "A13305006": {
   "kaptCode": "A13305006",
   "name": "왕십리삼성",
   "gu": "성동구",
   "dong": "마장동",
-  "bjdCode": "1120010500"
+  "bjdCode": "1120010500",
+  "households": 430,
+  "builder": "삼성건설(주)",
+  "developer": "대성산업(주)",
+  "useDate": "19961214",
+  "dongCount": "5",
+  "infoDate": "2026-12-17"
  },
  "A13305007": {
   "kaptCode": "A13305007",
@@ -3129,14 +3327,26 @@
   "name": "왕십리중앙하이츠",
   "gu": "성동구",
   "dong": "마장동",
-  "bjdCode": "1120010500"
+  "bjdCode": "1120010500",
+  "households": 340,
+  "builder": "중앙건설",
+  "developer": "중앙건설",
+  "useDate": "19990531",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A13381604": {
   "kaptCode": "A13381604",
   "name": "왕십리금호어울림아파트",
   "gu": "성동구",
   "dong": "마장동",
-  "bjdCode": "1120010500"
+  "bjdCode": "1120010500",
+  "households": 450,
+  "builder": "금호건설(주)",
+  "developer": "금호건설, 범우재건축조합",
+  "useDate": "20060927",
+  "dongCount": "6",
+  "infoDate": "2026-12-17"
  },
  "A13381608": {
   "kaptCode": "A13381608",
@@ -3195,7 +3405,13 @@
   "name": "지웰홈스 왕십리",
   "gu": "성동구",
   "dong": "행당동",
-  "bjdCode": "1120010700"
+  "bjdCode": "1120010700",
+  "households": 391,
+  "builder": "신영건설",
+  "developer": "신영홈스더블유",
+  "useDate": "20200831",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A10025685": {
   "kaptCode": "A10025685",
@@ -3462,14 +3678,26 @@
   "name": "서울숲리버그린동아",
   "gu": "성동구",
   "dong": "응봉동",
-  "bjdCode": "1120010800"
+  "bjdCode": "1120010800",
+  "households": 446,
+  "builder": "동아건설",
+  "developer": "행당구역3지구 주택재개발",
+  "useDate": "20030607",
+  "dongCount": "5",
+  "infoDate": "2026-12-17"
  },
  "A13385303": {
   "kaptCode": "A13385303",
   "name": "응봉신동아",
   "gu": "성동구",
   "dong": "응봉동",
-  "bjdCode": "1120010800"
+  "bjdCode": "1120010800",
+  "households": 462,
+  "builder": "신동아건설(주)",
+  "developer": "금호 제 14지구",
+  "useDate": "19960409",
+  "dongCount": "4",
+  "infoDate": "2026-12-17"
  },
  "A10026418": {
   "kaptCode": "A10026418",
@@ -4036,7 +4264,13 @@
   "name": "성수2차대우",
   "gu": "성동구",
   "dong": "성수동1가",
-  "bjdCode": "1120011400"
+  "bjdCode": "1120011400",
+  "households": 470,
+  "builder": "대우건설",
+  "developer": "한일연립 재건축조합",
+  "useDate": "19990731",
+  "dongCount": "5",
+  "infoDate": "2026-12-17"
  },
  "A13372102": {
   "kaptCode": "A13372102",
@@ -4134,7 +4368,13 @@
   "name": "한양현대아파트",
   "gu": "성동구",
   "dong": "성수동1가",
-  "bjdCode": "1120011400"
+  "bjdCode": "1120011400",
+  "households": 262,
+  "builder": "현대건설(주)",
+  "developer": "한양연립재건축조합",
+  "useDate": "19990113",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A13384303": {
   "kaptCode": "A13384303",
@@ -4213,14 +4453,26 @@
   "name": "성수1차대우아파트",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 171,
+  "builder": "대우건설",
+  "developer": "한국자개협회지역조합",
+  "useDate": "19990430",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A10021716": {
   "kaptCode": "A10021716",
   "name": "성수강변현대아파트",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 123,
+  "builder": "현대건설",
+  "developer": "현대건설",
+  "useDate": "19940325",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A10022325": {
   "kaptCode": "A10022325",
@@ -4247,7 +4499,13 @@
   "name": "성수 대명루첸아파트",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 114,
+  "builder": "대명종합건설주식회사",
+  "developer": "대명종합건설주식회사",
+  "useDate": "20090206",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A13312101": {
   "kaptCode": "A13312101",
@@ -4280,14 +4538,26 @@
   "name": "성수아이파크",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 818,
+  "builder": "현대산업개발주식회사",
+  "developer": "현대산업개발주식회사",
+  "useDate": "20030828",
+  "dongCount": "11",
+  "infoDate": "2026-12-17"
  },
  "A13378001": {
   "kaptCode": "A13378001",
   "name": "서울숲힐스테이트",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 445,
+  "builder": "현대건설",
+  "developer": "kt",
+  "useDate": "20090601",
+  "dongCount": "5",
+  "infoDate": "2026-12-17"
  },
  "A13382802": {
   "kaptCode": "A13382802",
@@ -4327,7 +4597,13 @@
   "name": "서울숲아이파크",
   "gu": "성동구",
   "dong": "송정동",
-  "bjdCode": "1120011800"
+  "bjdCode": "1120011800",
+  "households": 270,
+  "builder": "시간선택",
+  "developer": "현대산업개발",
+  "useDate": "20090312",
+  "dongCount": "6",
+  "infoDate": "2026-12-17"
  },
  "A13383702": {
   "kaptCode": "A13383702",
@@ -4341,7 +4617,13 @@
   "name": "청계 sk view 아파트",
   "gu": "성동구",
   "dong": "용답동",
-  "bjdCode": "1120012200"
+  "bjdCode": "1120012200",
+  "households": 396,
+  "builder": "sk 에코플랜트",
+  "developer": "청계지역주택조합",
+  "useDate": "20250724",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A10022175": {
   "kaptCode": "A10022175",
