@@ -1,0 +1,161 @@
+(async function () {
+  const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
+  const GU_COLOR = { "마포구": "--series-1", "용산구": "--series-2", "성동구": "--series-3" };
+  const won = (m) => {
+    if (m == null) return "-";
+    const eok = Math.floor(m / 10000), rest = m % 10000;
+    return (eok ? eok + "억" : "") + (rest ? " " + rest.toLocaleString() : "");
+  };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const data = await (await fetch("data.json", { cache: "no-store" })).json();
+  const cfg = data.config;
+
+  document.getElementById("meta").textContent =
+    `업데이트 ${data.generatedAt} · 최신 신고 계약일 ${data.latestTradeDate} · 출처: 국토교통부 실거래가 공개시스템(공공데이터포털)`;
+
+  // ---- 타일
+  const items = data.items;
+  const minPrice = items.length ? Math.min(...items.map((i) => i.price)) : null;
+  document.getElementById("tiles").innerHTML = [
+    ["조건 충족 후보", items.length.toLocaleString() + "개"],
+    ["1위 총점", items[0] ? items[0].total + "점" : "-"],
+    ["후보 최저가", won(minPrice)],
+    ["수집 거래(3년)", data.tradeCount.toLocaleString() + "건"],
+  ].map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+  // ---- 공통 차트 옵션
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = css("--text-secondary");
+  Chart.defaults.borderColor = css("--grid");
+  const tooltip = {
+    mode: "index", intersect: false,
+    callbacks: { label: (c) => `${c.dataset.label}: ${won(c.parsed.y)}` + (c.raw && c.raw.n ? ` (${c.raw.n}건)` : "") },
+  };
+  const yAxis = { ticks: { callback: (v) => (v / 10000).toFixed(1) + "억" }, grid: { color: css("--grid") } };
+
+  // ---- 구별 추이
+  const months = [...new Set(Object.values(data.district).flat().map((d) => d.m))].sort();
+  new Chart(document.getElementById("districtChart"), {
+    type: "line",
+    data: {
+      labels: months,
+      datasets: Object.entries(data.district).map(([gu, rows]) => {
+        const map = Object.fromEntries(rows.map((r) => [r.m, r]));
+        return {
+          label: gu, borderColor: css(GU_COLOR[gu]), backgroundColor: css(GU_COLOR[gu]),
+          borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: true,
+          data: months.map((m) => ({ x: m, y: map[m] ? map[m].median : null, n: map[m] ? map[m].n : 0 })),
+        };
+      }),
+    },
+    options: {
+      maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: { tooltip, legend: { position: "top", align: "start", labels: { usePointStyle: true, boxHeight: 6 } } },
+      scales: { y: yAxis, x: { grid: { display: false }, ticks: { maxTicksLimit: 12 } } },
+    },
+  });
+  document.getElementById("districtTable").innerHTML =
+    `<table><thead><tr><th>월</th>${Object.keys(data.district).map((g) => `<th class="r">${g}</th>`).join("")}</tr></thead><tbody>` +
+    months.slice().reverse().map((m) => `<tr><td>${m}</td>${Object.values(data.district).map((rows) => {
+      const r = rows.find((x) => x.m === m); return `<td class="r">${r ? won(r.median) + ` <span class="small">${r.n}건</span>` : "-"}</td>`;
+    }).join("")}</tr>`).join("") + "</tbody></table>";
+
+  // ---- 후보 목록
+  const fGu = document.getElementById("fGu"), fSort = document.getElementById("fSort"), fQ = document.getElementById("fQ");
+  Object.keys(data.district).forEach((g) => fGu.insertAdjacentHTML("beforeend", `<option>${g}</option>`));
+  const tbody = document.querySelector("#list tbody");
+  let selected = null;
+
+  function render() {
+    const q = fQ.value.trim();
+    const key = fSort.value;
+    let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!q || (i.aptNm + i.umdNm).includes(q)));
+    rows = rows.slice().sort((a, b) => key === "total" ? b.total - a.total : key === "age" ? a.age - b.age : a[key] - b[key]);
+    tbody.innerHTML = rows.map((i) => `
+      <tr data-id="${esc(i.id)}" class="${selected === i.id ? "sel" : ""}">
+        <td class="small">${items.indexOf(i) + 1}</td>
+        <td><b>${esc(i.aptNm)}</b></td>
+        <td>${esc(i.gu)} ${esc(i.umdNm)}</td>
+        <td>${i.area}㎡ <span class="small">${i.pyeong}평</span></td>
+        <td class="r"><b>${won(i.price)}</b><br><span class="small">${i.priceDate}</span></td>
+        <td class="r">${i.walk}분<br><span class="small">${esc(i.station ?? "-")}</span></td>
+        <td class="r">${i.commute}분<br><span class="small">${esc(i.commuteVia ?? "")} 경유</span></td>
+        <td class="r">${Math.round(i.flat * 100)}%</td>
+        <td class="r">${i.age}년<br><span class="small">${i.buildYear}</span></td>
+        <td class="r total">${i.total}</td>
+      </tr>`).join("") || `<tr><td colspan="10" class="small">조건에 맞는 단지가 없습니다.</td></tr>`;
+  }
+  [fGu, fSort].forEach((el) => el.addEventListener("change", render));
+  fQ.addEventListener("input", render);
+  tbody.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-id]");
+    if (tr) showDetail(tr.dataset.id);
+  });
+  render();
+
+  const ex = Object.entries(data.excluded || {});
+  document.getElementById("excluded").textContent = ex.length
+    ? "제외된 59~85㎡ 평형: " + ex.map(([k, v]) => `${k} ${v}개`).join(", ") : "";
+
+  // ---- 상세
+  let detailChart;
+  function showDetail(id) {
+    const i = items.find((x) => x.id === id);
+    if (!i) return;
+    selected = id; render();
+    const sec = document.getElementById("detail");
+    sec.hidden = false;
+    document.getElementById("dTitle").textContent = `${i.aptNm} · 전용 ${i.area}㎡ (${i.pyeong}평)`;
+    document.getElementById("dMeta").textContent =
+      `${i.gu} ${i.umdNm} ${i.jibun} · ${i.buildYear}년 준공 · 최근 6개월 ${i.recentCount}건, 중위 ${won(i.recentMedian)} · 위치 정보: ${i.locSource}`;
+    const w = cfg.weights;
+    document.getElementById("dScores").innerHTML =
+      Object.entries(i.scores).map(([k, v]) => `<span class="chip">${w[k].label} <b>${v}</b>/${w[k].max}</span>`).join("") +
+      `<span class="chip">총점 <b>${i.total}</b>/100</span>`;
+
+    const color = css(GU_COLOR[i.gu]);
+    const labels = [...new Set([...i.monthly.map((r) => r.m + "-15"), ...i.trades.map((t) => t.d)])].sort();
+    if (detailChart) detailChart.destroy();
+    detailChart = new Chart(document.getElementById("detailChart"), {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          { label: "월별 중위가", data: i.monthly.map((r) => ({ x: r.m + "-15", y: r.median, n: r.n })),
+            borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 3, tension: 0.2, spanGaps: true },
+          { type: "scatter", label: "개별 거래", data: i.trades.map((t) => ({ x: t.d, y: t.p, f: t.f })),
+            backgroundColor: css("--text-secondary") + "66", pointRadius: 4, pointHoverRadius: 6 },
+        ],
+      },
+      options: {
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top", align: "start", labels: { usePointStyle: true, boxHeight: 6 } },
+          tooltip: { callbacks: { label: (c) => c.dataset.type === "scatter"
+            ? `${c.raw.x} · ${won(c.raw.y)} · ${c.raw.f}층` : `${c.raw.x.slice(0, 7)} 중위 ${won(c.raw.y)} (${c.raw.n}건)` } },
+        },
+        scales: { y: yAxis, x: { ticks: { maxTicksLimit: 10, callback: (v, idx) => labels[idx].slice(0, 7) }, grid: { display: false } } },
+      },
+    });
+
+    document.getElementById("dTrades").innerHTML =
+      `<table><thead><tr><th>계약일</th><th class="r">거래가</th><th class="r">층</th></tr></thead><tbody>` +
+      i.trades.slice().reverse().map((t) => `<tr><td>${t.d}</td><td class="r">${won(t.p)}</td><td class="r">${esc(t.f)}</td></tr>`).join("") +
+      "</tbody></table>";
+    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---- 기준표
+  const fmtBands = (b, unit) => b.map(([lim, p]) => Array.isArray(lim) ? `${lim[0]}~${lim[1]}㎡ ${p}점` : `${lim}${unit} 이하 ${p}점`).join(" · ");
+  const W = cfg.weights, F = cfg.filters;
+  document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>
+    <tr><td>${W.station.label}</td><td>${W.station.max}점</td><td>가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}</td></tr>
+    <tr><td>${W.flat.label}</td><td>${W.flat.max}점</td><td>동 단위 평지 등급(0~100%) × ${W.flat.max}</td></tr>
+    <tr><td>${W.size.label}</td><td>${W.size.max}점</td><td>${fmtBands(W.size.bands)}</td></tr>
+    <tr><td>${W.price.label}</td><td>${W.price.max}점</td><td>최근 실거래가가 ${won(F.max_price_manwon)}보다 5억 낮으면 만점, 비례 감점</td></tr>
+    <tr><td>${W.commute.label}</td><td>${W.commute.max}점</td><td>도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}</td></tr>
+    <tr><td>${W.age.label}</td><td>${W.age.max}점</td><td>${fmtBands(W.age.bands, "년")}</td></tr>
+    <tr><td>필수 조건</td><td></td><td>최근 ${F.recent_months_for_price}개월 내 실거래가 ${won(F.max_price_manwon)} 이하 · 전용 ${F.min_area_m2}~${F.max_area_m2}㎡ · 양재 편도 ${F.max_commute_min}분 이내 · 연식 ${F.max_age_years}년 이하</td></tr>
+  </tbody></table></div>`;
+})();

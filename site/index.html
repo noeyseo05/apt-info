@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마용성 아파트 실거래가 대시보드</title>
+<link rel="stylesheet" href="style.css">
+<script src="vendor/chart.umd.min.js"></script>
+</head>
+<body class="viz-root">
+<header>
+  <h1>마용성 아파트 실거래가 대시보드</h1>
+  <p class="sub">마포·용산·성동구 · 전용 59~85㎡ · 15억 이하 · 양재 편도 60분 이내 · 연식 20년 내외</p>
+  <p class="meta" id="meta">불러오는 중…</p>
+</header>
+
+<section class="tiles" id="tiles"></section>
+
+<section class="card">
+  <h2>구별 실거래가 추이 <span class="hint">전용 59~85㎡ 월별 중위가격</span></h2>
+  <div class="chart-wrap"><canvas id="districtChart" aria-label="구별 월별 중위 실거래가 추이"></canvas></div>
+  <details><summary>표로 보기</summary><div id="districtTable" class="scroll"></div></details>
+</section>
+
+<section class="card">
+  <h2>후보 단지 순위 <span class="hint">행을 누르면 기간별 실거래가 그래프가 열립니다</span></h2>
+  <div class="filters">
+    <label>구 <select id="fGu"><option value="">전체</option></select></label>
+    <label>정렬 <select id="fSort">
+      <option value="total">총점</option>
+      <option value="price">가격 낮은 순</option>
+      <option value="walk">역까지 가까운 순</option>
+      <option value="commute">출퇴근 짧은 순</option>
+      <option value="age">신축 순</option>
+    </select></label>
+    <label>검색 <input id="fQ" type="search" placeholder="단지명·동"></label>
+  </div>
+  <div class="scroll">
+    <table id="list">
+      <thead><tr>
+        <th>#</th><th>단지</th><th>위치</th><th>전용(평)</th><th class="r">최근 실거래가</th>
+        <th class="r">역 도보</th><th class="r">양재 편도</th><th class="r">평지</th><th class="r">연식</th><th class="r">총점</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="foot" id="excluded"></p>
+</section>
+
+<section class="card" id="detail" hidden>
+  <h2 id="dTitle"></h2>
+  <p class="meta" id="dMeta"></p>
+  <div class="score-row" id="dScores"></div>
+  <div class="chart-wrap"><canvas id="detailChart"></canvas></div>
+  <details><summary>거래 내역 (최근 30건)</summary><div id="dTrades" class="scroll"></div></details>
+</section>
+
+<section class="card">
+  <h2>가산점 기준 <span class="hint">총 100점 · 대화하며 계속 조정</span></h2>
+  <div id="criteria"></div>
+</section>
+
+<footer>
+  가격은 국토교통부 아파트 매매 실거래가(공공데이터포털)를 기준으로 하며, 계약 해제 건은 제외합니다.
+  실거래 신고는 계약 후 30일 이내라 최근 한 달 데이터는 계속 늘어납니다.
+  역 도보·양재 출퇴근·평지 값은 추정치이며 직접 확인이 필요합니다. 매일 낮 12시(KST) 자동 갱신.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
