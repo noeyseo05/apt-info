@@ -128,7 +128,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 아현동 692 서서울삼성아파트",
   "parking": 175,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 388.8,
+  "farChecked": true
  },
  "A12175203": {
   "kaptCode": "A12175203",
@@ -164,7 +166,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 공덕동 370-4 공덕동 크로시티 행복주택",
   "parking": 162,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 164.6,
+  "farChecked": true
  },
  "A10024408": {
   "kaptCode": "A10024408",
@@ -350,7 +354,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 공덕동 370-9 공덕현대",
   "parking": 140,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A12180404": {
   "kaptCode": "A12180404",
@@ -424,7 +430,9 @@
   "kind": "주상복합",
   "addr": "서울특별시 마포구 신공덕동 171 마포KCC웰츠타워",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 805.2,
+  "farChecked": true
  },
  "A10027504": {
   "kaptCode": "A10027504",
@@ -441,7 +449,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 신공덕동 173 월드마크마포아파트",
   "parking": 250,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 448.7,
+  "farChecked": true
  },
  "A12103002": {
   "kaptCode": "A12103002",
@@ -686,7 +696,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 도화동 82 마포도화우성아파트",
   "parking": 1138,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A12170401": {
   "kaptCode": "A12170401",
@@ -756,7 +768,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 도화동 353 도화현대홈타운",
   "parking": 1155,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 234.0,
+  "farChecked": true
  },
  "A12181406": {
   "kaptCode": "A12181406",
@@ -1115,7 +1129,9 @@
   "parking": 0,
   "parkingChecked": true,
   "kind": "아파트",
-  "addr": "서울특별시 마포구 염리동 161-1 염리동 중앙하이츠 A.P.T"
+  "addr": "서울특별시 마포구 염리동 161-1 염리동 중앙하이츠 A.P.T",
+  "far": 369.2,
+  "farChecked": true
  },
  "A10024347": {
   "kaptCode": "A10024347",
@@ -1246,7 +1262,9 @@
   "kind": "도시형 생활주택(주상복합)",
   "addr": "서울특별시 마포구 노고산동 129- 빌리브 디에이블",
   "parking": 228,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 1005.7,
+  "farChecked": true
  },
  "A10022963": {
   "kaptCode": "A10022963",
@@ -1776,7 +1794,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 상수동 398 래미안밤섬리베뉴 2",
   "parking": 680,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 243.9,
+  "farChecked": true
  },
  "A12182901": {
   "kaptCode": "A12182901",
@@ -2040,7 +2060,9 @@
   "parking": 462,
   "parkingChecked": true,
   "kind": "아파트",
-  "addr": "서울특별시 마포구 망원동 458-16 마포한강 아이파크"
+  "addr": "서울특별시 마포구 망원동 458-16 마포한강 아이파크",
+  "far": null,
+  "farChecked": true
  },
  "A10027572": {
   "kaptCode": "A10027572",
@@ -3212,7 +3234,9 @@
   "kind": "주상복합",
   "addr": "서울특별시 용산구 문배동 24-21 용산아크로타워",
   "parking": 392,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 538.9,
+  "farChecked": true
  },
  "A14010002": {
   "kaptCode": "A14010002",
@@ -3797,7 +3821,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 이촌동 300-101 이촌한강맨션",
   "parking": 1000,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A14003101": {
   "kaptCode": "A14003101",
@@ -3833,7 +3859,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 이촌동 426 이촌동삼성리버스위트",
   "parking": 608,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 290.6,
+  "farChecked": true
  },
  "A14003105": {
   "kaptCode": "A14003105",
@@ -3886,7 +3914,11 @@
   "dongCount": "19",
   "infoDate": "2026-12-17",
   "parking": 2173,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 용산구 이촌동 404 한가람아파트",
+  "far": 358.2,
+  "farChecked": true
  },
  "A14072702": {
   "kaptCode": "A14072702",
@@ -3901,7 +3933,11 @@
   "dongCount": "10",
   "infoDate": "2026-12-17",
   "parking": 834,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 용산구 이촌동 412 이촌",
+  "far": 317.2,
+  "farChecked": true
  },
  "A14072901": {
   "kaptCode": "A14072901",
@@ -3994,7 +4030,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 이태원동 728 이태원주공아파트",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 12.7,
+  "farChecked": true
  },
  "A14086001": {
   "kaptCode": "A14086001",
@@ -4011,7 +4049,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 이태원동 22-2 청화아파트",
   "parking": 395,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A14086101": {
   "kaptCode": "A14086101",
@@ -4066,7 +4106,9 @@
   "kind": "주상복합",
   "addr": "서울특별시 용산구 한남동 522-1 동원베네스트",
   "parking": 136,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 508.6,
+  "farChecked": true
  },
  "A10022228": {
   "kaptCode": "A10022228",
@@ -4102,7 +4144,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 한남동 802 한남리버탑아파트",
   "parking": 128,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 285.4,
+  "farChecked": true
  },
  "A10025192": {
   "kaptCode": "A10025192",
@@ -4119,7 +4163,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 한남동 680-1 나인원 한남",
   "parking": 1594,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10027071": {
   "kaptCode": "A10027071",
@@ -4132,7 +4178,13 @@
   "developer": "만강건설",
   "useDate": "20170308",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "주상복합",
+  "addr": "서울특별시 용산구 한남동 93 한남아이파크",
+  "parking": 189,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A14021001": {
   "kaptCode": "A14021001",
@@ -4244,7 +4296,9 @@
   "kind": "아파트",
   "addr": "서울특별시 용산구 서빙고동 296 서빙고금호베스트빌",
   "parking": 292,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 292.3,
+  "farChecked": true
  },
  "A14024002": {
   "kaptCode": "A14024002",
@@ -4278,7 +4332,11 @@
   "dongCount": "2",
   "infoDate": "2026-12-17",
   "parking": 247,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 용산구 보광동 151 보광삼성리버빌",
+  "far": 305.3,
+  "farChecked": true
  },
  "A14082601": {
   "kaptCode": "A14082601",
@@ -4310,7 +4368,13 @@
   "developer": "왕십리뉴타운제2구역주택재개발 정비사업조합",
   "useDate": "20140626",
   "dongCount": "13",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 상왕십리동 811 텐즈힐2구역",
+  "parking": 1401,
+  "parkingChecked": true,
+  "far": 246.5,
+  "farChecked": true
  },
  "A13373302": {
   "kaptCode": "A13373302",
@@ -4363,7 +4427,9 @@
   "dongCount": "30",
   "infoDate": "2026-12-17",
   "parking": 3166,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 하왕십리동 1070 센트라스"
  },
  "A10027432": {
   "kaptCode": "A10027432",
@@ -4378,7 +4444,11 @@
   "dongCount": "3",
   "infoDate": "2026-12-17",
   "parking": 299,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 하왕십리동 1002 서울 왕십리 KCC스위첸아파트",
+  "far": 212.0,
+  "farChecked": true
  },
  "A10027454": {
   "kaptCode": "A10027454",
@@ -4507,7 +4577,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 하왕십리동 1052 하왕금호베스트빌",
   "parking": 534,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13302206": {
   "kaptCode": "A13302206",
@@ -4520,7 +4592,11 @@
   "developer": "풍림산업(주)",
   "useDate": "20041130",
   "dongCount": "15",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 하왕십리동 1061 왕십리풍림아이원",
+  "parking": 849,
+  "parkingChecked": true
  },
  "A13377301": {
   "kaptCode": "A13377301",
@@ -4575,7 +4651,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 하왕십리동 990 한신무학",
   "parking": 374,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13385802": {
   "kaptCode": "A13385802",
@@ -4590,7 +4668,11 @@
   "dongCount": "3",
   "infoDate": "2026-12-17",
   "parking": 207,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 하왕십리동 992 무학현대",
+  "far": 221.0,
+  "farChecked": true
  },
  "A13388001": {
   "kaptCode": "A13388001",
@@ -4683,7 +4765,9 @@
   "kind": "도시형 생활주택(주상복합)",
   "addr": "서울특별시 성동구 마장동 836- 라봄성동청년안심주택",
   "parking": 163,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 497.5,
+  "farChecked": true
  },
  "A13305002": {
   "kaptCode": "A13305002",
@@ -4770,7 +4854,13 @@
   "developer": "세림건설",
   "useDate": "19861227",
   "dongCount": "9",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 마장동 784 마장세림",
+  "parking": 450,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13381601": {
   "kaptCode": "A13381601",
@@ -4783,7 +4873,13 @@
   "developer": "중앙건설",
   "useDate": "19990531",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 마장동 819 왕십리중앙하이츠",
+  "parking": 178,
+  "parkingChecked": true,
+  "far": 367.5,
+  "farChecked": true
  },
  "A13381604": {
   "kaptCode": "A13381604",
@@ -4815,7 +4911,9 @@
   "developer": "고려산업개발(주)",
   "useDate": "19980414",
   "dongCount": "11",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "parking": 1042,
+  "parkingChecked": true
  },
  "A10022058": {
   "kaptCode": "A10022058",
@@ -4828,7 +4926,13 @@
   "developer": "벽산건설,이연건설",
   "useDate": "20000515",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 사근동 314- 사근벽산아파트",
+  "parking": 141,
+  "parkingChecked": true,
+  "far": 373.4,
+  "farChecked": true
  },
  "A13381701": {
   "kaptCode": "A13381701",
@@ -4841,7 +4945,11 @@
   "developer": "중앙건설",
   "useDate": "19890912",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 사근동 199 사근중앙하이츠",
+  "parking": 166,
+  "parkingChecked": true
  },
  "A10020503": {
   "kaptCode": "A10020503",
@@ -4854,7 +4962,9 @@
   "developer": "행당동 도시정비제7구역  조합",
   "useDate": "20250728",
   "dongCount": "7",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 128- 라체르보푸르지오써밋"
  },
  "A10024464": {
   "kaptCode": "A10024464",
@@ -4867,7 +4977,13 @@
   "developer": "신영홈스더블유",
   "useDate": "20200831",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "다세대",
+  "addr": "서울특별시 성동구 행당동 387 지웰홈스 왕십리",
+  "parking": 183,
+  "parkingChecked": true,
+  "far": 272.0,
+  "farChecked": true
  },
  "A10025685": {
   "kaptCode": "A10025685",
@@ -4880,7 +4996,9 @@
   "developer": "대우건설",
   "useDate": "20110502",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "parking": 99,
+  "parkingChecked": true
  },
  "A10025686": {
   "kaptCode": "A10025686",
@@ -4893,7 +5011,13 @@
   "developer": "두산건설",
   "useDate": "20091204",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 375 행당두산위브아파트(임대)",
+  "parking": 81,
+  "parkingChecked": true,
+  "far": 231.2,
+  "farChecked": true
  },
  "A10026207": {
   "kaptCode": "A10026207",
@@ -4906,7 +5030,13 @@
   "developer": "행당제6구역주택재개발정비사업조합",
   "useDate": "20180622",
   "dongCount": "7",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 380 서울숲리버뷰자이아파트",
+  "parking": 1351,
+  "parkingChecked": true,
+  "far": 280.9,
+  "farChecked": true
  },
  "A13307001": {
   "kaptCode": "A13307001",
@@ -4919,7 +5049,13 @@
   "developer": "두산건설",
   "useDate": "19970704",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 345 행당두산",
+  "parking": 210,
+  "parkingChecked": true,
+  "far": 394.9,
+  "farChecked": true
  },
  "A13307002": {
   "kaptCode": "A13307002",
@@ -4932,7 +5068,13 @@
   "developer": "행당5구역재개발조합",
   "useDate": "20110502",
   "dongCount": "9",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 376 서울숲행당푸르지오",
+  "parking": 539,
+  "parkingChecked": true,
+  "far": 224.7,
+  "farChecked": true
  },
  "A13307003": {
   "kaptCode": "A13307003",
@@ -4945,7 +5087,11 @@
   "developer": "포스코건설",
   "useDate": "20140916",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "주상복합",
+  "addr": "서울특별시 성동구 행당동 155-1 서울숲더샵",
+  "parking": 735,
+  "parkingChecked": true
  },
  "A13307101": {
   "kaptCode": "A13307101",
@@ -4958,7 +5104,11 @@
   "developer": "행당동 제2구역 재개발조합",
   "useDate": "19980715",
   "dongCount": "7",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 147 서울숲삼부아파트",
+  "parking": 567,
+  "parkingChecked": true
  },
  "A13307201": {
   "kaptCode": "A13307201",
@@ -4971,7 +5121,11 @@
   "developer": "이수건설",
   "useDate": "20050901",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 364 행당브라운스톤",
+  "far": 219.8,
+  "farChecked": true
  },
  "A13307202": {
   "kaptCode": "A13307202",
@@ -4984,7 +5138,13 @@
   "developer": "신동아건설",
   "useDate": "19950522",
   "dongCount": "9",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 344 신동아",
+  "parking": 446,
+  "parkingChecked": true,
+  "far": 258.3,
+  "farChecked": true
  },
  "A13307204": {
   "kaptCode": "A13307204",
@@ -4997,7 +5157,13 @@
   "developer": "하왕2-1재개발조함",
   "useDate": "20001230",
   "dongCount": "31",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 347 행당대림",
+  "parking": 2903,
+  "parkingChecked": true,
+  "far": 254.2,
+  "farChecked": true
  },
  "A13373101": {
   "kaptCode": "A13373101",
@@ -5010,7 +5176,13 @@
   "developer": "한신건설주식회사",
   "useDate": "20031223",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 350 행당한신임대",
+  "parking": 124,
+  "parkingChecked": true,
+  "far": 195.3,
+  "farChecked": true
  },
  "A13377703": {
   "kaptCode": "A13377703",
@@ -5023,7 +5195,11 @@
   "developer": "금호1-6지구재개발조합",
   "useDate": "20001107",
   "dongCount": "21",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 346 행당한진타운",
+  "parking": 2615,
+  "parkingChecked": true
  },
  "A13377901": {
   "kaptCode": "A13377901",
@@ -5036,7 +5212,13 @@
   "developer": "행당제4구역 주택재개발조합",
   "useDate": "20091203",
   "dongCount": "6",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 375 행당두산위브아파트",
+  "parking": 388,
+  "parkingChecked": true,
+  "far": 231.2,
+  "farChecked": true
  },
  "A13377902": {
   "kaptCode": "A13377902",
@@ -5049,7 +5231,13 @@
   "developer": "sh공사",
   "useDate": "20001230",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 347 행당대림제2",
+  "parking": 269,
+  "parkingChecked": true,
+  "far": 254.2,
+  "farChecked": true
  },
  "A13377903": {
   "kaptCode": "A13377903",
@@ -5062,7 +5250,13 @@
   "developer": "금호1-6 재계발조합",
   "useDate": "20001107",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 346-1 행당한진타운제2",
+  "parking": 209,
+  "parkingChecked": true,
+  "far": 289.6,
+  "farChecked": true
  },
  "A13386702": {
   "kaptCode": "A13386702",
@@ -5075,7 +5269,13 @@
   "developer": "행당제2지구재개발아파트",
   "useDate": "20031223",
   "dongCount": "19",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 행당동 349 서울숲한신더휴아파트",
+  "parking": 1518,
+  "parkingChecked": true,
+  "far": 296.0,
+  "farChecked": true
  },
  "A13308004": {
   "kaptCode": "A13308004",
@@ -5088,7 +5288,11 @@
   "developer": "현대산업개발(주)",
   "useDate": "19900920",
   "dongCount": "9",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 응봉동 98 응봉금호현대",
+  "parking": 353,
+  "parkingChecked": true
  },
  "A13308005": {
   "kaptCode": "A13308005",
@@ -5101,7 +5305,9 @@
   "developer": "대림",
   "useDate": "19861023",
   "dongCount": "10",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 응봉동 100 응봉대림1차"
  },
  "A13376906": {
   "kaptCode": "A13376906",
@@ -5114,7 +5320,13 @@
   "developer": "행당구역1지구 재개발조합",
   "useDate": "20011026",
   "dongCount": "14",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 응봉동 15 응봉대림강변",
+  "parking": 1337,
+  "parkingChecked": true,
+  "far": 295.0,
+  "farChecked": true
  },
  "A13385202": {
   "kaptCode": "A13385202",
@@ -5127,7 +5339,11 @@
   "developer": "대림산업",
   "useDate": "19890921",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 응봉동 97 응봉대림2차",
+  "far": 231.6,
+  "farChecked": true
  },
  "A13385301": {
   "kaptCode": "A13385301",
@@ -5140,7 +5356,13 @@
   "developer": "행당구역3지구 주택재개발",
   "useDate": "20030607",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 응봉동 276 서울숲리버그린동아",
+  "parking": 422,
+  "parkingChecked": true,
+  "far": 295.2,
+  "farChecked": true
  },
  "A13385303": {
   "kaptCode": "A13385303",
@@ -5153,7 +5375,13 @@
   "developer": "금호 제 14지구",
   "useDate": "19960409",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 응봉동 275 응봉신동아",
+  "parking": 315,
+  "parkingChecked": true,
+  "far": 282.6,
+  "farChecked": true
  },
  "A10026418": {
   "kaptCode": "A10026418",
@@ -5166,7 +5394,13 @@
   "developer": "금호제15구역주택재개발정비사업조합",
   "useDate": "20190509",
   "dongCount": "17",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동1가 1824 e편한세상금호파크힐스",
+  "parking": 1547,
+  "parkingChecked": true,
+  "far": 255.0,
+  "farChecked": true
  },
  "A13309101": {
   "kaptCode": "A13309101",
@@ -5179,7 +5413,13 @@
   "developer": "성호,금호연합 재건축조합",
   "useDate": "20060331",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동1가 1818 신금호두산위브",
+  "parking": 202,
+  "parkingChecked": true,
+  "far": 243.8,
+  "farChecked": true
  },
  "A13309102": {
   "kaptCode": "A13309102",
@@ -5192,7 +5432,13 @@
   "developer": "금호제12구역 재개발조합",
   "useDate": "20011031",
   "dongCount": "11",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동1가 1500 금호삼성래미안",
+  "parking": 691,
+  "parkingChecked": true,
+  "far": 227.4,
+  "farChecked": true
  },
  "A13309103": {
   "kaptCode": "A13309103",
@@ -5205,7 +5451,13 @@
   "developer": "벽산조합(주택조합)",
   "useDate": "20011203",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동1가 632 금호벽산(임대)",
+  "parking": 406,
+  "parkingChecked": true,
+  "far": 232.3,
+  "farChecked": true
  },
  "A13380104": {
   "kaptCode": "A13380104",
@@ -5218,7 +5470,13 @@
   "developer": "재개발",
   "useDate": "20011203",
   "dongCount": "20",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동1가 633 금호벽산",
+  "parking": 2371,
+  "parkingChecked": true,
+  "far": 219.1,
+  "farChecked": true
  },
  "A10027602": {
   "kaptCode": "A10027602",
@@ -5231,7 +5489,13 @@
   "developer": "금호제13구역 주택재개발정비사업조합",
   "useDate": "20160420",
   "dongCount": "10",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동2가 1 신금호파크자이아파트",
+  "parking": 1289,
+  "parkingChecked": true,
+  "far": 217.7,
+  "farChecked": true
  },
  "A13380301": {
   "kaptCode": "A13380301",
@@ -5244,7 +5508,13 @@
   "developer": "금호17구역재개발조합",
   "useDate": "20120518",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동2가 1215 금호센트럴자이",
+  "parking": 461,
+  "parkingChecked": true,
+  "far": 240.0,
+  "farChecked": true
  },
  "A13380302": {
   "kaptCode": "A13380302",
@@ -5257,7 +5527,13 @@
   "developer": "제19구역 재개발조합",
   "useDate": "20120518",
   "dongCount": "10",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동2가 1217 래미안하이리버아파트",
+  "parking": 1027,
+  "parkingChecked": true,
+  "far": 248.4,
+  "farChecked": true
  },
  "A13380303": {
   "kaptCode": "A13380303",
@@ -5270,7 +5546,13 @@
   "developer": "SH공사",
   "useDate": "20120518",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동2가 1216 래미안하이리버제2임대",
+  "parking": 306,
+  "parkingChecked": true,
+  "far": 247.6,
+  "farChecked": true
  },
  "A13309301": {
   "kaptCode": "A13309301",
@@ -5283,7 +5565,13 @@
   "developer": "한신공영",
   "useDate": "20050729",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동3가 1662 금호한신휴플러스",
+  "parking": 386,
+  "parkingChecked": true,
+  "far": 243.9,
+  "farChecked": true
  },
  "A13379001": {
   "kaptCode": "A13379001",
@@ -5296,7 +5584,13 @@
   "developer": "금호자이",
   "useDate": "20120705",
   "dongCount": "6",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동3가 700 금호리버힐자이",
+  "parking": 446,
+  "parkingChecked": true,
+  "far": 223.9,
+  "farChecked": true
  },
  "A13380602": {
   "kaptCode": "A13380602",
@@ -5309,7 +5603,13 @@
   "developer": "대우건설(주)",
   "useDate": "20050531",
   "dongCount": "8",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동3가 917 금호1차푸르지오",
+  "parking": 363,
+  "parkingChecked": true,
+  "far": 192.8,
+  "farChecked": true
  },
  "A13380703": {
   "kaptCode": "A13380703",
@@ -5322,7 +5622,13 @@
   "developer": "금호5-1지구재개발조합",
   "useDate": "19940916",
   "dongCount": "16",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동3가 1331 금호두산",
+  "parking": 712,
+  "parkingChecked": true,
+  "far": 249.2,
+  "farChecked": true
  },
  "A10020977": {
   "kaptCode": "A10020977",
@@ -5335,7 +5641,13 @@
   "developer": "금호제14-1구역주택재개발정비사업조합",
   "useDate": "20230331",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 1555- 서울숲르씨엘아파트",
+  "parking": 114,
+  "parkingChecked": true,
+  "far": 232.3,
+  "farChecked": true
  },
  "A10023252": {
   "kaptCode": "A10023252",
@@ -5348,7 +5660,13 @@
   "developer": "금호동 이수 일죽지역조합",
   "useDate": "20100120",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 1550 브라운스톤 금호2차아파트",
+  "parking": 104,
+  "parkingChecked": true,
+  "far": 234.1,
+  "farChecked": true
  },
  "A10026470": {
   "kaptCode": "A10026470",
@@ -5361,7 +5679,13 @@
   "developer": "금호20주택재개발조합",
   "useDate": "20180219",
   "dongCount": "15",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 1553 힐스테이트서울숲리버",
+  "parking": 757,
+  "parkingChecked": true,
+  "far": 200.5,
+  "farChecked": true
  },
  "A13309402": {
   "kaptCode": "A13309402",
@@ -5374,7 +5698,11 @@
   "developer": "윤산공영개발(주)",
   "useDate": "20030109",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 1250 금호동롯데아파트",
+  "far": 298.6,
+  "farChecked": true
  },
  "A13309404": {
   "kaptCode": "A13309404",
@@ -5387,7 +5715,11 @@
   "developer": "금호제8지구재건축조합",
   "useDate": "20010503",
   "dongCount": "14",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 800 금호대우",
+  "parking": 1403,
+  "parkingChecked": true
  },
  "A13378101": {
   "kaptCode": "A13378101",
@@ -5400,7 +5732,13 @@
   "developer": "서울시",
   "useDate": "20010503",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 801 금호대우임대",
+  "parking": 145,
+  "parkingChecked": true,
+  "far": 293.5,
+  "farChecked": true
  },
  "A13378102": {
   "kaptCode": "A13378102",
@@ -5413,7 +5751,13 @@
   "developer": "정비사업조합",
   "useDate": "20120816",
   "dongCount": "11",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 235 서울숲2차푸르지오",
+  "parking": 672,
+  "parkingChecked": true,
+  "far": 227.0,
+  "farChecked": true
  },
  "A13378103": {
   "kaptCode": "A13378103",
@@ -5426,7 +5770,13 @@
   "developer": "SH공사",
   "useDate": "20120816",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 235-1 서울숲2차푸르지오임대",
+  "parking": 170,
+  "parkingChecked": true,
+  "far": 210.5,
+  "farChecked": true
  },
  "A13380803": {
   "kaptCode": "A13380803",
@@ -5439,7 +5789,13 @@
   "developer": "(주)대우건설",
   "useDate": "20070731",
   "dongCount": "19",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 340 서울숲푸르지오",
+  "parking": 1016,
+  "parkingChecked": true,
+  "far": 228.4,
+  "farChecked": true
  },
  "A13380901": {
   "kaptCode": "A13380901",
@@ -5452,7 +5808,11 @@
   "developer": "(주)갑조건설",
   "useDate": "20070330",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 금호동4가 1507 브라운스톤금호아파트",
+  "far": 243.3,
+  "farChecked": true
  },
  "A10022640": {
   "kaptCode": "A10022640",
@@ -5465,7 +5825,9 @@
   "developer": "중앙건설",
   "useDate": "19870609",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "parking": 74,
+  "parkingChecked": true
  },
  "A10026748": {
   "kaptCode": "A10026748",
@@ -5478,7 +5840,11 @@
   "developer": "옥수13구역재개발",
   "useDate": "20161109",
   "dongCount": "25",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 528 옥수파크힐스아파트",
+  "parking": 2473,
+  "parkingChecked": true
  },
  "A13310004": {
   "kaptCode": "A13310004",
@@ -5491,7 +5857,13 @@
   "developer": "옥수 제 4재개발 조합",
   "useDate": "19861224",
   "dongCount": "8",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 428 옥수극동",
+  "parking": 882,
+  "parkingChecked": true,
+  "far": 219.7,
+  "farChecked": true
  },
  "A13375901": {
   "kaptCode": "A13375901",
@@ -5504,7 +5876,13 @@
   "developer": "중앙건설",
   "useDate": "19820918",
   "dongCount": "8",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 220-1 한남하이츠",
+  "parking": 473,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13375902": {
   "kaptCode": "A13375902",
@@ -5517,7 +5895,13 @@
   "developer": "삼성물산(주)",
   "useDate": "19990420",
   "dongCount": "10",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 250 옥수삼성",
+  "parking": 1401,
+  "parkingChecked": true,
+  "far": 263.9,
+  "farChecked": true
  },
  "A13375903": {
   "kaptCode": "A13375903",
@@ -5530,7 +5914,13 @@
   "developer": "풍림산업",
   "useDate": "20041029",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 60 옥수강변풍림아이원",
+  "parking": 306,
+  "parkingChecked": true,
+  "far": 247.6,
+  "farChecked": true
  },
  "A13375904": {
   "kaptCode": "A13375904",
@@ -5543,7 +5933,13 @@
   "developer": "sh공사",
   "useDate": "19980330",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 100 옥수하이츠제2",
+  "parking": 78,
+  "parkingChecked": true,
+  "far": 212.8,
+  "farChecked": true
  },
  "A13375905": {
   "kaptCode": "A13375905",
@@ -5556,7 +5952,13 @@
   "developer": "삼성",
   "useDate": "19990420",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 250-5 옥수삼성임대",
+  "parking": 175,
+  "parkingChecked": true,
+  "far": 337.7,
+  "farChecked": true
  },
  "A13375906": {
   "kaptCode": "A13375906",
@@ -5569,7 +5971,13 @@
   "developer": "옥수빙고지역주택조합",
   "useDate": "20111230",
   "dongCount": "6",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 560 어울림더리버아파트",
+  "parking": 415,
+  "parkingChecked": true,
+  "far": 248.9,
+  "farChecked": true
  },
  "A13375907": {
   "kaptCode": "A13375907",
@@ -5582,7 +5990,13 @@
   "developer": "옥수제12구역주택재개발정비사업조합",
   "useDate": "20121228",
   "dongCount": "15",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 561 래미안옥수리버젠",
+  "parking": 1799,
+  "parkingChecked": true,
+  "far": 238.2,
+  "farChecked": true
  },
  "A13375908": {
   "kaptCode": "A13375908",
@@ -5595,7 +6009,11 @@
   "developer": "삼성건설",
   "useDate": "20130415",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 500 래미안옥수리버젠제2임대",
+  "parking": 239,
+  "parkingChecked": true
  },
  "A13375909": {
   "kaptCode": "A13375909",
@@ -5608,7 +6026,11 @@
   "developer": " ",
   "useDate": "",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 557 극동옥정",
+  "far": 259.5,
+  "farChecked": true
  },
  "A13376702": {
   "kaptCode": "A13376702",
@@ -5621,7 +6043,9 @@
   "developer": "현대건설",
   "useDate": "19900525",
   "dongCount": "8",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "parking": 357,
+  "parkingChecked": true
  },
  "A13383801": {
   "kaptCode": "A13383801",
@@ -5634,7 +6058,13 @@
   "developer": "중앙건설",
   "useDate": "19980330",
   "dongCount": "9",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 100 옥수중앙하이츠",
+  "parking": 686,
+  "parkingChecked": true,
+  "far": 212.8,
+  "farChecked": true
  },
  "A13384403": {
   "kaptCode": "A13384403",
@@ -5647,7 +6077,13 @@
   "developer": "극동건설",
   "useDate": "19971002",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 옥수동 436 옥수극동그린아파트",
+  "parking": 468,
+  "parkingChecked": true,
+  "far": 291.8,
+  "farChecked": true
  },
  "A10020345": {
   "kaptCode": "A10020345",
@@ -5660,7 +6096,13 @@
   "developer": "서울숲벨라듀2지역주택조합",
   "useDate": "20251127",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "주상복합",
+  "addr": "서울특별시 성동구 성수동1가 723- 서울숲 아이파크 리버포레2차",
+  "parking": 545,
+  "parkingChecked": true,
+  "far": 399.8,
+  "farChecked": true
  },
  "A10020907": {
   "kaptCode": "A10020907",
@@ -5673,7 +6115,13 @@
   "developer": "서울숲벨라듀지역주택조합",
   "useDate": "20241227",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "주상복합",
+  "addr": "서울특별시 성동구 성수동1가 721- 서울숲아이파크리버포레",
+  "parking": 1000,
+  "parkingChecked": true,
+  "far": 366.3,
+  "farChecked": true
  },
  "A10021528": {
   "kaptCode": "A10021528",
@@ -5686,7 +6134,13 @@
   "developer": "동양건설",
   "useDate": "20010829",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 479-1 강변동양아파트",
+  "parking": 0,
+  "parkingChecked": true,
+  "far": 310.5,
+  "farChecked": true
  },
  "A10024503": {
   "kaptCode": "A10024503",
@@ -5699,7 +6153,13 @@
   "developer": "대림산업(주)",
   "useDate": "20201112",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "주상복합",
+  "addr": "서울특별시 성동구 성수동1가 685-700 아크로 서울포레스트",
+  "parking": 720,
+  "parkingChecked": true,
+  "far": 599.9,
+  "farChecked": true
  },
  "A10026988": {
   "kaptCode": "A10026988",
@@ -5712,7 +6172,13 @@
   "developer": "한양개발주식회사",
   "useDate": "20170529",
   "dongCount": "4",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 718 트리마제",
+  "parking": 1123,
+  "parkingChecked": true,
+  "far": 319.9,
+  "farChecked": true
  },
  "A13311101": {
   "kaptCode": "A13311101",
@@ -5725,7 +6191,13 @@
   "developer": "성수금호3차 재건축조헙",
   "useDate": "20030925",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 714 성수금호3차",
+  "parking": 173,
+  "parkingChecked": true,
+  "far": 250.0,
+  "farChecked": true
  },
  "A13372101": {
   "kaptCode": "A13372101",
@@ -5751,7 +6223,13 @@
   "developer": "남광토건",
   "useDate": "19971007",
   "dongCount": "9",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 706 성수쌍용",
+  "parking": 796,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13376405": {
   "kaptCode": "A13376405",
@@ -5764,7 +6242,13 @@
   "developer": "한진그룹 서울",
   "useDate": "19940404",
   "dongCount": "5",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 704 성수한진타운",
+  "parking": 283,
+  "parkingChecked": true,
+  "far": 294.1,
+  "farChecked": true
  },
  "A13379401": {
   "kaptCode": "A13379401",
@@ -5777,7 +6261,13 @@
   "developer": "갤러리아포레(주)",
   "useDate": "20110729",
   "dongCount": "2",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "주상복합",
+  "addr": "서울특별시 성동구 성수동1가 685-696 성수갤러리아포레",
+  "parking": 717,
+  "parkingChecked": true,
+  "far": 400.0,
+  "farChecked": true
  },
  "A13381902": {
   "kaptCode": "A13381902",
@@ -5790,7 +6280,13 @@
   "developer": "현대건설",
   "useDate": "19940204",
   "dongCount": "1",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 33-2 성수현대그린",
+  "parking": 189,
+  "parkingChecked": true,
+  "far": 299.9,
+  "farChecked": true
  },
  "A13382104": {
   "kaptCode": "A13382104",
@@ -5803,7 +6299,13 @@
   "developer": "성수장미연립재건축조합",
   "useDate": "20001027",
   "dongCount": "6",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 656-234 서울숲대림아파트",
+  "parking": 380,
+  "parkingChecked": true,
+  "far": 281.0,
+  "farChecked": true
  },
  "A13382106": {
   "kaptCode": "A13382106",
@@ -5816,7 +6318,13 @@
   "developer": "동아주택",
   "useDate": "19830903",
   "dongCount": "3",
-  "infoDate": "2026-12-17"
+  "infoDate": "2026-12-17",
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 성수동1가 656-320 성수동아",
+  "parking": 320,
+  "parkingChecked": true,
+  "far": 174.5,
+  "farChecked": true
  },
  "A13382502": {
   "kaptCode": "A13382502",
