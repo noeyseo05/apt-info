@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>마용성·동작 아파트 실거래가 분석</title>
+<title>서울 아파트 실거래가 분석</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <body class="viz-root">
 <header class="report-head">
   <div class="kicker" id="kicker">서울 아파트 매수 검토 보고서</div>
-  <h1>마용성·동작 아파트 실거래가 분석</h1>
+  <h1>서울 아파트 실거래가 분석</h1>
   <div class="rule"></div>
   <div class="meta-grid">
     <div>대상 지역<b>마포·용산·성동·동작구</b></div>
@@ -47,16 +47,16 @@
   <h2>후보 단지 순위 <span class="callout">👆 카드를 누르면 기간별 실거래가 그래프가 열립니다</span></h2>
   <div class="filters">
     <span class="filter-label"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="margin-right:5px"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" fill="currentColor"/></svg>필터</span>
-    <label>구 <select id="fGu"><option value="">전체</option></select></label>
-    <label>정렬 <select id="fSort">
+    <label><span class="fl">구</span><select id="fGu"><option value="">전체</option></select></label>
+    <label><span class="fl">정렬</span><select id="fSort">
       <option value="total">총점</option>
       <option value="price">가격 낮은 순</option>
       <option value="walk">역까지 가까운 순</option>
       <option value="commute">출퇴근 짧은 순</option>
       <option value="age">신축 순</option>
     </select></label>
-    <label>동 <select id="fDong"><option value="">전체</option></select></label>
-    <label>단지 <select id="fApt"><option value="">전체</option></select></label>
+    <label><span class="fl">동</span><select id="fDong"><option value="">전체</option></select></label>
+    <label><span class="fl">단지</span><select id="fApt"><option value="">전체</option></select></label>
     <button id="fReset" type="button">초기화</button>
   </div>
   <div id="list" class="cards"></div>
