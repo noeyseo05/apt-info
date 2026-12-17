@@ -11,6 +11,7 @@ import os
 import re
 import statistics
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
@@ -32,8 +33,11 @@ def load_json(p, default=None):
 def kakao(path, params, key):
     url = f"https://dapi.kakao.com{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Authorization": f"KakaoAK {key}"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read()[:200].decode('utf-8', 'replace')}") from None
 
 
 def station_name(place_name):
@@ -232,6 +236,7 @@ def main():
     kakao_key = os.environ.get("KAKAO_REST_KEY", "").strip()
     geo_path = ROOT / "data" / "geo_cache.json"
     geo = load_json(geo_path, {})
+    geo_errors = defaultdict(int)
 
     items, excluded = [], defaultdict(int)
     for (cid, area_i), ts in groups.items():
@@ -287,16 +292,22 @@ def main():
                 g = geocode(base, kakao_key, rides)
                 geo[cid] = g
             except Exception as e:  # noqa: BLE001
-                print(f"geocode 실패 {base['aptNm']}: {e}", file=sys.stderr)
+                geo_errors[str(e)[:160]] += 1
         source = "추정(동 단위)"
         near = None
         if g and g.get("stations"):
             near = g["stations"][0]
+            for st_ in g["stations"]:
+                st_["ride"] = rides.get(st_["name"])  # 소요시간 표가 바뀌어도 반영되도록 매번 다시 찾음
             best = min((s for s in g["stations"] if s["ride"] is not None),
                        key=lambda s: s["walk"] + s["ride"], default=None)
             walk, station = near["walk"], near["name"]
-            commute = (best["walk"] + best["ride"]) if best else None
-            commute_via = best["name"] if best else None
+            if best:
+                commute, commute_via = best["walk"] + best["ride"], best["name"]
+            else:  # 근처 역이 소요시간 표에 없으면 동 대표역 추정값 사용
+                ride = rides.get(dong["station"]) if dong["station"] else None
+                commute = dong["walk"] + ride if ride is not None else None
+                commute_via = dong["station"]
             source = "카카오 지도 거리 기반"
         else:
             walk, station = dong["walk"], dong["station"]
@@ -343,7 +354,10 @@ def main():
         items.append(item)
 
     items.sort(key=lambda i: -i["total"])
+    for k, v in geo_errors.items():
+        print(f"::warning::카카오 위치 조회 실패 {v}건: {k}")
     if kakao_key:
+        print(f"카카오 위치 정보 {sum(1 for v in geo.values() if v)}개 단지")
         geo_path.write_text(json.dumps(geo, ensure_ascii=False, indent=1), encoding="utf-8")
 
     latest_trade = max(t["date"] for t in trades)
