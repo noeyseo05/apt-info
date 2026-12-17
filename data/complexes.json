@@ -4973,7 +4973,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 사근동 199 사근중앙하이츠",
   "parking": 166,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10020503": {
   "kaptCode": "A10020503",
@@ -5028,7 +5030,9 @@
   "parking": 99,
   "parkingChecked": true,
   "kind": "아파트",
-  "addr": "서울특별시 성동구 행당동 376-1 서울숲행당푸르지오(임대)"
+  "addr": "서울특별시 성동구 행당동 376-1 서울숲행당푸르지오(임대)",
+  "far": 213.4,
+  "farChecked": true
  },
  "A10025686": {
   "kaptCode": "A10025686",
@@ -5235,7 +5239,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 행당동 346 행당한진타운",
   "parking": 2615,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 294.6,
+  "farChecked": true
  },
  "A13377901": {
   "kaptCode": "A13377901",
@@ -5860,7 +5866,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 금호동4가 1507 브라운스톤금호아파트",
   "far": 243.3,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 248,
+  "parkingChecked": true
  },
  "A10022640": {
   "kaptCode": "A10022640",
@@ -6770,7 +6778,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동2가 286 성수우방2차",
   "parking": 221,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 372.5,
+  "farChecked": true
  },
  "A13316001": {
   "kaptCode": "A13316001",
@@ -6785,7 +6795,11 @@
   "dongCount": "6",
   "infoDate": "2026-12-17",
   "parking": 286,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 송정동 104 서울숲아이파크",
+  "far": 209.7,
+  "farChecked": true
  },
  "A13383702": {
   "kaptCode": "A13383702",
