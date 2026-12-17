@@ -215,6 +215,7 @@ def main():
 
     geo = load_json(ROOT / "data" / "geo_osm.json", {})
     geo_cx, geo_st = geo.get("complexes", {}), geo.get("stations", [])
+    st_by_name = {st["name"]: st for st in geo_st}
 
     items, excluded = [], defaultdict(int)
     for (cid, area_i), ts in groups.items():
@@ -266,6 +267,10 @@ def main():
         base = {"gu": last["gu"], "umdNm": last["umdNm"], "jibun": last["jibun"], "aptNm": last["aptNm"]}
         source = "추정(동 단위)"
         pt = geo_cx.get(cx["kaptCode"]) if cx else None
+        # 이름만 같은 다른 동 단지에 잘못 연결됐는지 점검: 동 대표역에서 3km 넘게 떨어지면 버린다
+        rep = st_by_name.get(dong["station"]) if dong["station"] else None
+        if pt and rep and haversine_m((pt["lat"], pt["lon"]), (rep["lat"], rep["lon"])) > 3000:
+            pt = None
         near_list = nearby_stations((pt["lat"], pt["lon"]), geo_st, rides) if pt and geo_st else []
         if near_list and near_list[0]["walk"] > 30:  # 역에서 너무 멀면 좌표 연결이 틀렸을 가능성
             near_list = []

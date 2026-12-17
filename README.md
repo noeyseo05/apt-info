@@ -13,6 +13,6 @@
 
 ## 설정
 1. Settings → Secrets and variables → Actions 에 `MOLIT_API_KEY` (공공데이터포털 "국토교통부_아파트 매매 실거래가 상세 자료" 활용신청 후 받은 일반 인증키) 추가
-2. (선택) `KAKAO_REST_KEY` (카카오 디벨로퍼스 REST API 키) 추가 시 단지별 최근접역·도보시간 자동 계산
+2. 단지·역 좌표는 OpenStreetMap(Overpass API)에서 키 없이 받습니다 (`scripts/fetch_geo.py`).
 3. Settings → Pages → Source 를 "GitHub Actions" 로 설정
 4. Actions 탭에서 워크플로를 한 번 수동 실행(Run workflow)

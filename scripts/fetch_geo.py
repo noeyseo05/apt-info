@@ -104,11 +104,14 @@ def match(c, osm_rows):
     hits, best = [], 0.0
     for o in osm_rows:
         on, ok = norm(o["name"]), core(o["name"], c.get("dong"))
-        on2 = on.replace(gu_stem, "")
-        if on == n or (ok and ok == k) or on2 == n.replace(gu_stem, ""):
+        if on == n or on.replace(gu_stem, "") == n.replace(gu_stem, ""):
             sc = 1.0
+        elif len(k) >= 4 and ok == k:  # '래미안'처럼 짧고 흔한 이름은 핵심어 일치만으로 인정하지 않음
+            sc = 0.9
+        elif len(n) >= 5 and (n in on or on in n) and abs(len(n) - len(on)) <= 3:
+            sc = 0.88
         else:
-            sc = max(difflib.SequenceMatcher(None, n, on).ratio(), difflib.SequenceMatcher(None, k, ok).ratio())
+            sc = difflib.SequenceMatcher(None, n, on).ratio()
         if sc > best + 1e-9:
             hits, best = [o], sc
         elif abs(sc - best) < 1e-9:
@@ -129,7 +132,9 @@ def main():
     geo = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     stale = (date.today() - timedelta(days=REFRESH_DAYS)).isoformat()
 
-    if geo.get("fetched", "") < stale or not geo.get("stations"):
+    if "--rematch" in sys.argv:
+        pass
+    elif geo.get("fetched", "") < stale or not geo.get("stations"):
         geo["stations"] = fetch_stations()
         geo["apartments"] = {}
         for gu in areas["districts"].values():
@@ -137,7 +142,7 @@ def main():
             time.sleep(5)
         geo["fetched"] = date.today().isoformat()
     for gu in areas["districts"].values():  # 새로 추가된 구
-        if gu not in geo.get("apartments", {}):
+        if gu not in geo.get("apartments", {}) and "--rematch" not in sys.argv:
             geo.setdefault("apartments", {})[gu] = fetch_apartments(gu)
     print(f"역 {len(geo['stations'])}개, 아파트 이름 " +
           ", ".join(f"{g} {len(v)}개" for g, v in geo["apartments"].items()))
