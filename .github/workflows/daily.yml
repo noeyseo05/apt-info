@@ -57,6 +57,10 @@ jobs:
           git add data site/data.json
           git diff --cached --quiet || git commit -m "data: $(TZ=Asia/Seoul date +%F) 실거래가 업데이트"
           git push
+      - name: 브라우저 캐시 무효화 (css·js 주소에 버전 붙이기)
+        run: |
+          V=$(date +%s)
+          sed -i "s#href=\"style.css\"#href=\"style.css?v=$V\"#; s#src=\"app.js\"#src=\"app.js?v=$V\"#" site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
