@@ -120,7 +120,7 @@
     sec.hidden = false;
     document.getElementById("dTitle").textContent = `${i.aptNm} · 전용 ${i.area}㎡ (${i.pyeong}평)`;
     document.getElementById("dMeta").textContent =
-      `${i.gu} ${i.umdNm} ${i.jibun} · ${i.buildYear}년 준공 · 최근 6개월 ${i.recentCount}건, 중위 ${won(i.recentMedian)} · 위치 정보: ${i.locSource}`;
+      `${i.gu} ${i.umdNm} ${i.jibun} · ${i.buildYear}년 준공 · 최근 ${cfg.filters.recent_months_for_price}개월 중개거래 ${i.recentCount}건, 중위 ${won(i.recentMedian)} · 위치 정보: ${i.locSource}`;
     const w = cfg.weights;
     document.getElementById("dScores").innerHTML =
       Object.entries(i.scores).map(([k, v]) => `<span class="chip">${w[k].label} <b>${v}</b>/${w[k].max}</span>`).join("") +

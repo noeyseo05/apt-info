@@ -274,7 +274,7 @@ def main():
         if commute is None:
             commute = 99
         if commute > f["max_commute_min"]:
-            excluded["출퇴근 60분 초과"] += 1
+            excluded[f"출퇴근 {f['max_commute_min']}분 초과"] += 1
             continue
 
         item = {

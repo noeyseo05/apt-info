@@ -4,9 +4,9 @@
     "max_price_manwon": 150000,
     "min_area_m2": 59,
     "max_area_m2": 85,
-    "max_commute_min": 60,
+    "max_commute_min": 90,
     "max_age_years": 23,
-    "recent_months_for_price": 6,
+    "recent_months_for_price": 12,
     "min_households": 400,
     "min_parking_per_household": 1.0,
     "max_far_percent": 300,
@@ -53,16 +53,20 @@
           15
         ],
         [
-          40,
+          45,
           11
         ],
         [
-          50,
+          60,
           7
         ],
         [
-          60,
-          3
+          75,
+          4
+        ],
+        [
+          90,
+          1
         ]
       ]
     },
