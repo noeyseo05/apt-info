@@ -232,7 +232,7 @@
     station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}`,
     price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.target_price_manwon)}이면 만점 · 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점) · ${won(F.target_price_manwon)} 초과~${won(F.max_price_manwon)}는 ${W.price.max}점→${W.price.over_target_min_points}점으로 감점`,
     commute: `도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}`,
-    builder: `10대 건설사 10점 · 20위권 6점 · 기타 2점 (공동주택 단지 정보의 시공사 기준)`,
+    builder: `10대 건설사 12.5점 · 20위권 7.5점 · 기타 2.5점 (공동주택 단지 정보의 시공사 기준)`,
     age: fmtBands(W.age.bands, "년"),
     flat: `동 단위 평지 등급(0~100%) × ${W.flat.max}`,
     size: `${fmtBands(W.size.bands)} · 59㎡ 미만은 1㎡당 ${W.size.below_per_m2}점 감점 (50㎡ ${7 - 9 * W.size.below_per_m2}점) · 85㎡ 초과는 1㎡당 ${W.size.above_per_m2}점 감점 (105㎡ ${10 - 20 * W.size.above_per_m2}점, ${85 + 10 / W.size.above_per_m2}㎡ 이상 0점)`,
