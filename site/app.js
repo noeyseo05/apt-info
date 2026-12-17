@@ -106,6 +106,9 @@
     }).join("") + `</div>`;
   }
 
+  const asOf = Date.parse(data.generatedAt.slice(0, 10));
+  const isStale = (i) => asOf - Date.parse(i.priceDate) > 91 * 86400000;  // 가장 최근 중개거래가 3개월(91일) 넘게 지남
+
   function render() {
     const key = fSort.value;
     let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!fDong.value || dongKey(i) === fDong.value) && (!fApt.value || i.aptNm === fApt.value));
@@ -114,7 +117,7 @@
       <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
         <div class="apt-head">
           <span class="rank">${items.indexOf(i) + 1}</span>
-          <div class="apt-name"><b>${esc(i.aptNm)}</b><span class="small">${esc(i.gu)} ${esc(i.umdNm)} · 전용 ${i.area}㎡ (${i.pyeong}평)</span></div>
+          <div class="apt-name"><b>${esc(i.aptNm)}${isStale(i) ? ` <span class="stale">⚠ 실거래 3개월 이상 경과</span>` : ""}</b><span class="small">${esc(i.gu)} ${esc(i.umdNm)} · 전용 ${i.area}㎡ (${i.pyeong}평)</span></div>
           <div class="apt-score"><b>${i.total}</b><span class="small">/100</span></div>
         </div>
         <div class="apt-price"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}

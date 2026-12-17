@@ -131,3 +131,5 @@ details.more > summary::-webkit-details-marker { display: none; }
 details.more > summary::before { content: "▸ "; }
 details.more[open] > summary::before { content: "▾ "; }
 details.more[open] > summary { margin-bottom: 8px; }
+.stale { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #7a5200; background: #fff3cd; border: 1px solid #f2c94c; vertical-align: 2px; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .stale { color: #ffd66b; background: #3a2f0b; border-color: #8a6d1a; } }
