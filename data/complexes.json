@@ -56,7 +56,13 @@
   "name": "공덕자이 아파트",
   "gu": "마포구",
   "dong": "아현동",
-  "bjdCode": "1144010100"
+  "bjdCode": "1144010100",
+  "households": 1164,
+  "builder": "GS건설",
+  "developer": "아현제4구역 주택 재개발 정비사업조합",
+  "useDate": "20150424",
+  "dongCount": "16",
+  "infoDate": "2026-12-17"
  },
  "A10027951": {
   "kaptCode": "A10027951",
@@ -349,7 +355,13 @@
   "name": "신공덕삼성임대",
   "gu": "마포구",
   "dong": "신공덕동",
-  "bjdCode": "1144010300"
+  "bjdCode": "1144010300",
+  "households": 376,
+  "builder": "삼성",
+  "developer": "에스에이치공사",
+  "useDate": "20000814",
+  "dongCount": "2",
+  "infoDate": "2026-12-17"
  },
  "A12179003": {
   "kaptCode": "A12179003",
@@ -3086,7 +3098,13 @@
   "name": "청계벽산",
   "gu": "성동구",
   "dong": "하왕십리동",
-  "bjdCode": "1120010200"
+  "bjdCode": "1120010200",
+  "households": 1218,
+  "builder": "벽산건설(주)",
+  "developer": "하왕3구역 재개발조합",
+  "useDate": "19960607",
+  "dongCount": "7",
+  "infoDate": "2026-12-17"
  },
  "A13302201": {
   "kaptCode": "A13302201",
@@ -3743,14 +3761,26 @@
   "name": "금호벽산(임대)",
   "gu": "성동구",
   "dong": "금호동1가",
-  "bjdCode": "1120010900"
+  "bjdCode": "1120010900",
+  "households": 1214,
+  "builder": "벽산건설",
+  "developer": "벽산조합(주택조합)",
+  "useDate": "20011203",
+  "dongCount": "4",
+  "infoDate": "2026-12-17"
  },
  "A13380104": {
   "kaptCode": "A13380104",
   "name": "금호벽산",
   "gu": "성동구",
   "dong": "금호동1가",
-  "bjdCode": "1120010900"
+  "bjdCode": "1120010900",
+  "households": 2205,
+  "builder": "벽산",
+  "developer": "재개발",
+  "useDate": "20011203",
+  "dongCount": "20",
+  "infoDate": "2026-12-17"
  },
  "A10027602": {
   "kaptCode": "A10027602",
@@ -4446,7 +4476,13 @@
   "name": "성수강변금호타운아파트",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 157,
+  "builder": "금호건설",
+  "developer": "금호건설",
+  "useDate": "19940204",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A10021638": {
   "kaptCode": "A10021638",
@@ -4479,7 +4515,13 @@
   "name": "성수금호타운2차아파트",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 282,
+  "builder": "금호건설",
+  "developer": "금호건설",
+  "useDate": "19970814",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A10023316": {
   "kaptCode": "A10023316",
@@ -4577,7 +4619,13 @@
   "name": "성수청구강변",
   "gu": "성동구",
   "dong": "성수동2가",
-  "bjdCode": "1120011500"
+  "bjdCode": "1120011500",
+  "households": 456,
+  "builder": "000",
+  "developer": "000",
+  "useDate": "19940404",
+  "dongCount": "1",
+  "infoDate": "2026-12-17"
  },
  "A13383301": {
   "kaptCode": "A13383301",
@@ -4610,7 +4658,13 @@
   "name": "송정건영",
   "gu": "성동구",
   "dong": "송정동",
-  "bjdCode": "1120011800"
+  "bjdCode": "1120011800",
+  "households": 479,
+  "builder": "건영",
+  "developer": "건영",
+  "useDate": "20000510",
+  "dongCount": "3",
+  "infoDate": "2026-12-17"
  },
  "A10020466": {
   "kaptCode": "A10020466",
