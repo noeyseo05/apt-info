@@ -13,7 +13,9 @@
     "exclude_kinds": [
       "주상복합"
     ],
-    "target_price_manwon": 150000
+    "target_price_manwon": 150000,
+    "suspicious_ratio": 0.8,
+    "_suspicious": "같은 평형 앞뒤 1년 중개거래 중위가의 80% 미만으로 신고된 거래는 직거래 의심으로 보고 가격 판단에서 제외"
   },
   "weights": {
     "station": {

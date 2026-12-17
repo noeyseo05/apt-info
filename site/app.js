@@ -1,6 +1,6 @@
 (async function () {
   const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
-  const GU_COLOR = { "마포구": "--series-1", "용산구": "--series-2", "성동구": "--series-3" };
+  const GU_COLOR = { "마포구": "--series-1", "용산구": "--series-2", "성동구": "--series-3", "동작구": "--series-4" };
   const won = (m) => {
     if (m == null) return "-";
     const eok = Math.floor(m / 10000), rest = m % 10000;
@@ -88,7 +88,8 @@
           <div class="apt-score"><b>${i.total}</b><span class="small">/100</span></div>
         </div>
         <div class="apt-price"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}
-          <span class="small">${i.priceDate} 중개거래</span></div>
+          <span class="small">${i.priceDate} 중개거래</span>
+          ${i.suspiciousCount ? `<div class="small warn">⚠ 직거래 의심 거래 ${i.suspiciousCount}건은 가격 판단에서 뺐어요</div>` : ""}</div>
         <div class="apt-facts">
           <span>🚇 ${esc(i.station ?? "-")} 도보 ${i.walk}분</span>
           <span>양재 ${i.commute}분</span>
@@ -146,9 +147,9 @@
         datasets: [
           { label: "월별 중위가", data: i.monthly.map((r) => ({ x: ts(r.m + "-15"), y: r.median, n: r.n, m: r.m })),
             borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 3, tension: 0.2, spanGaps: true },
-          { type: "scatter", label: "중개거래", data: i.trades.filter((t) => !t.direct).map((t) => ({ x: ts(t.d), d: t.d, y: t.p, f: t.f, a: t.a })),
+          { type: "scatter", label: "중개거래", data: i.trades.filter((t) => !t.direct && !t.sus).map((t) => ({ x: ts(t.d), d: t.d, y: t.p, f: t.f, a: t.a })),
             backgroundColor: css("--text-secondary") + "88", pointRadius: 4, pointHoverRadius: 6 },
-          { type: "scatter", label: "직거래(가격 판단 제외)", data: i.trades.filter((t) => t.direct).map((t) => ({ x: ts(t.d), d: t.d, y: t.p, f: t.f, a: t.a, direct: true })),
+          { type: "scatter", label: "직거래·직거래 의심(가격 판단 제외)", data: i.trades.filter((t) => t.direct || t.sus).map((t) => ({ x: ts(t.d), d: t.d, y: t.p, f: t.f, a: t.a, direct: t.direct, sus: t.sus })),
             backgroundColor: "transparent", borderColor: css("--text-secondary"), borderWidth: 1.5, pointStyle: "rectRot", pointRadius: 5, pointHoverRadius: 7 },
         ],
       },
@@ -157,7 +158,7 @@
         plugins: {
           legend: { position: "top", align: "start", labels: { usePointStyle: true, boxHeight: 6 } },
           tooltip: { callbacks: { label: (c) => c.dataset.type === "scatter"
-            ? `${c.raw.d} · ${won(c.raw.y)} · ${c.raw.f}층 · ${c.raw.a}㎡${c.raw.direct ? " · 직거래" : ""}` : `${c.raw.m} 중위 ${won(c.raw.y)} (${c.raw.n}건)` } },
+            ? `${c.raw.d} · ${won(c.raw.y)} · ${c.raw.f}층 · ${c.raw.a}㎡${c.raw.direct ? " · 직거래" : c.raw.sus ? " · 직거래 의심" : ""}` : `${c.raw.m} 중위 ${won(c.raw.y)} (${c.raw.n}건)` } },
         },
         scales: { y: yAxis, x: { type: "linear", ticks: { maxTicksLimit: 10, callback: (v) => ym(v) }, grid: { display: false } } },
       },
@@ -165,7 +166,7 @@
 
     document.getElementById("dTrades").innerHTML =
       `<table><thead><tr><th>계약일</th><th class="r">거래가</th><th class="r">층</th><th class="r">전용</th><th>구분</th></tr></thead><tbody>` +
-      i.trades.slice().reverse().map((t) => `<tr><td>${t.d}</td><td class="r">${won(t.p)}</td><td class="r">${esc(t.f)}</td><td class="r">${t.a ?? ""}㎡</td><td class="small">${t.direct ? "직거래 · 가격 판단 제외" : "중개거래"}</td></tr>`).join("") +
+      i.trades.slice().reverse().map((t) => `<tr><td>${t.d}</td><td class="r">${won(t.p)}</td><td class="r">${esc(t.f)}</td><td class="r">${t.a ?? ""}㎡</td><td class="small">${t.direct ? "직거래 · 가격 판단 제외" : t.sus ? "<b>직거래 의심</b> · 1년 시세보다 20% 이상 낮음 · 가격 판단 제외" : "중개거래"}</td></tr>`).join("") +
       "</tbody></table>";
     sec.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -187,7 +188,7 @@
     ["건물 유형", `${F.exclude_kinds.join("·")} 제외`, "공동주택 단지 정보의 단지 분류 기준", exN("주상복합")],
     ["양재 출퇴근", `편도 ${F.max_commute_min}분 이내`, "도보+전철 추정", exN("출퇴근")],
     ["연식", `${F.max_age_years}년 이하`, "준공 연도 기준 (20년 내외)", exN("연식")],
-    ["지역", "마포·용산·성동구", "", "-"],
+    ["지역", "마포·용산·성동·동작구", "", "-"],
   ];
   document.getElementById("filters").innerHTML = `<div class="scroll"><table><thead><tr><th>조건</th><th>기준</th><th>설명</th><th class="r">현재 제외</th></tr></thead><tbody>` +
     filterRows.map(([a, b, c, d]) => `<tr><td>${a}</td><td><b>${b}</b></td><td class="small">${c}</td><td class="r small">${d}</td></tr>`).join("") +

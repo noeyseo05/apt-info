@@ -155,6 +155,16 @@ def builder_grade(builder, cfg):
     return cfg["other"]["label"], cfg["other"]["points"]
 
 
+def mark_suspicious(ts, ratio):
+    """앞뒤 1년 같은 평형 중개거래 중위가보다 크게 낮은 거래에 suspicious 표시."""
+    def day(t):
+        return date.fromisoformat(t["date"]).toordinal()
+    market = [t for t in ts if not is_direct(t)]
+    for t in market:
+        others = [o["price"] for o in market if o is not t and abs(day(o) - day(t)) <= 365]
+        t["suspicious"] = len(others) >= 3 and t["price"] < ratio * statistics.median(others)
+
+
 def is_direct(t):
     return t.get("dealingGbn", "").strip() == "직거래"
 
@@ -217,7 +227,8 @@ def main():
         if not (f["min_area_m2"] <= area <= f["max_area_m2"]):
             continue  # 평형 조건 밖은 집계하지 않음
         # 직거래는 가족 간 거래 등 시세와 동떨어진 경우가 많아 가격 판단에서 뺀다(그래프에는 따로 표시)
-        market = [t for t in ts if not is_direct(t)]
+        mark_suspicious(ts, f["suspicious_ratio"])
+        market = [t for t in ts if not is_direct(t) and not t.get("suspicious")]
         recent = [t for t in market if t["date"] >= cutoff]
         if not recent:
             excluded["최근 거래 없음"] += 1
@@ -308,7 +319,8 @@ def main():
             "kaptName": cx.get("name") if cx else None,
             "locSource": source,
             "monthly": monthly(market),
-            "trades": [{"d": t["date"], "p": t["price"], "f": t["floor"], "a": t["area"], "direct": is_direct(t)} for t in ts[-30:]],
+            "trades": [{"d": t["date"], "p": t["price"], "f": t["floor"], "a": t["area"], "direct": is_direct(t), "sus": bool(t.get("suspicious"))} for t in ts[-30:]],
+            "suspiciousCount": sum(1 for t in ts if t.get("suspicious")),
         }
         item["scores"], item["total"] = score(item, cfg)
         items.append(item)
