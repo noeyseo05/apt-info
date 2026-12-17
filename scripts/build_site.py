@@ -5,6 +5,7 @@
   도보 시간·출퇴근 시간을 단지별로 계산한다(결과는 data/geo_cache.json 에 저장).
   없으면 config/areas.json 의 동 단위 추정값을 쓴다.
 """
+import difflib
 import json
 import os
 import re
@@ -84,11 +85,70 @@ def score(item, cfg):
         "station": band_score(item["walk"], w["station"]["bands"]),
         "flat": round(item["flat"] * w["flat"]["max"], 1),
         "size": size_score(item["area"], w["size"]["bands"]),
-        "price": round(min(w["price"]["max"], max(0, (cfg["filters"]["max_price_manwon"] - item["price"]) / 50000 * w["price"]["max"])), 1),
+        "price": price_score(item["price"], w["price"]),
         "commute": band_score(item["commute"], w["commute"]["bands"]),
         "age": band_score(item["age"], w["age"]["bands"]),
+        "builder": item["builderPoints"],
     }
     return s, round(sum(s.values()), 1)
+
+
+def price_score(price, w):
+    lo, zero = w["sweet_min_manwon"], w["zero_at_manwon"]
+    if price >= lo:
+        return w["max"]
+    return round(max(0, (price - zero) / (lo - zero) * w["max"]), 1)
+
+
+# ---------- 단지 정보(세대수·시공사) 매칭 ----------
+def norm(name):
+    name = re.sub(r"\(.*?\)|아파트|apt|APT|\s|[-·,.]", "", name or "")
+    return name.lower()
+
+
+def build_complex_index(complexes):
+    idx = defaultdict(list)
+    for c in complexes.values():
+        idx[(c.get("gu"), c.get("dong"))].append(c)
+        idx[(c.get("gu"), None)].append(c)
+    return idx
+
+
+def match_complex(gu, dong, apt_name, build_year, idx, overrides):
+    if apt_name in overrides:
+        return overrides[apt_name]
+    n = norm(apt_name)
+    best, best_score = None, 0.0
+    for scope in ((gu, dong), (gu, None)):
+        for c in idx.get(scope, []):
+            cn = norm(c.get("name"))
+            if not cn:
+                continue
+            if cn == n:
+                sc = 1.0
+            elif n in cn or cn in n:
+                sc = 0.85
+            else:
+                sc = difflib.SequenceMatcher(None, n, cn).ratio()
+            y = c.get("useDate", "")[:4]
+            if y.isdigit() and build_year and abs(int(y) - build_year) <= 1:
+                sc += 0.1
+            if scope[1] is None:
+                sc -= 0.1  # 동이 다르면 감점
+            if sc > best_score:
+                best, best_score = c, sc
+        if best_score >= 0.9:
+            break
+    return best if best_score >= 0.75 else None
+
+
+def builder_grade(builder, cfg):
+    if not builder:
+        return None, 0
+    for tier in ("tier1", "tier2"):
+        if any(k.lower() in builder.lower() for k in cfg[tier]["keywords"]):
+            return cfg[tier]["label"], cfg[tier]["points"]
+    return cfg["other"]["label"], cfg["other"]["points"]
 
 
 def monthly(trades):
@@ -130,6 +190,13 @@ def main():
         cid = t.get("aptSeq") or f"{t['gu']}|{t['umdNm']}|{t['aptNm']}"
         groups[(cid, round(t["area"]))].append(t)
 
+    complexes = load_json(ROOT / "data" / "complexes.json", {})
+    has_info = any(c.get("households") for c in complexes.values())
+    cidx = build_complex_index(complexes)
+    overrides = load_json(ROOT / "config" / "complex_overrides.json", {})
+    overrides = {k: complexes.get(v) for k, v in overrides.items() if not k.startswith("_") and complexes.get(v)}
+    builders_cfg = load_json(ROOT / "config" / "builders.json")
+
     kakao_key = os.environ.get("KAKAO_REST_KEY", "").strip()
     geo_path = ROOT / "data" / "geo_cache.json"
     geo = load_json(geo_path, {})
@@ -153,6 +220,14 @@ def main():
         if age > f["max_age_years"]:
             excluded["연식 초과"] += 1
             continue
+
+        cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
+        households = cx.get("households") if cx else None
+        builder = cx.get("builder") if cx else None
+        if has_info and (households or 0) < f["min_households"]:
+            excluded["400세대 미만" if households else "세대수 확인 불가"] += 1
+            continue
+        builder_tier, builder_pts = builder_grade(builder, builders_cfg)
 
         dong = areas["dongs"].get(last["gu"], {}).get(last["umdNm"], areas["default_dong"])
         base = {"gu": last["gu"], "umdNm": last["umdNm"], "jibun": last["jibun"], "aptNm": last["aptNm"]}
@@ -200,6 +275,11 @@ def main():
             "commute": commute,
             "commuteVia": commute_via,
             "flat": dong["flat"],
+            "households": households,
+            "builder": builder,
+            "builderTier": builder_tier,
+            "builderPoints": builder_pts,
+            "kaptName": cx.get("name") if cx else None,
             "locSource": source,
             "monthly": monthly(ts),
             "trades": [{"d": t["date"], "p": t["price"], "f": t["floor"]} for t in ts[-30:]],
@@ -218,6 +298,7 @@ def main():
         "tradeCount": len(trades),
         "config": cfg,
         "excluded": excluded,
+        "complexInfoAvailable": has_info,
         "district": district,
         "items": items,
     }

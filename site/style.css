@@ -63,3 +63,11 @@ th { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
 details { margin-top: 12px; }
 summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
 #criteria table td:first-child { font-weight: 600; }
+#list tbody tr:not(.bd-row) td { border-bottom: none; padding-bottom: 2px; }
+.bd-row td { padding-top: 0; }
+.bd { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-secondary); }
+.bd-i { display: inline-flex; align-items: center; gap: 5px; }
+.bd-bar { display: inline-block; width: 36px; height: 5px; border-radius: 3px; background: var(--grid); overflow: hidden; }
+.bd-bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.bd b { color: var(--text-primary); font-weight: 600; }
+.bd-m { margin-left: -3px; }

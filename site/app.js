@@ -67,6 +67,14 @@
   const tbody = document.querySelector("#list tbody");
   let selected = null;
 
+  const SHORT = { station: "역", price: "가격", commute: "통근", builder: "시공", age: "연식", flat: "평지", size: "평수" };
+  function breakdown(i) {
+    return `<div class="bd">` + Object.keys(cfg.weights).map((k) => {
+      const v = i.scores[k] ?? 0, m = cfg.weights[k].max;
+      return `<span class="bd-i" title="${esc(cfg.weights[k].label)} ${v}/${m}"><span class="bd-k">${SHORT[k]}</span><span class="bd-bar"><span style="width:${(v / m) * 100}%"></span></span><b>${v}</b><span class="bd-m">/${m}</span></span>`;
+    }).join("") + `</div>`;
+  }
+
   function render() {
     const q = fQ.value.trim();
     const key = fSort.value;
@@ -81,10 +89,12 @@
         <td class="r"><b>${won(i.price)}</b><br><span class="small">${i.priceDate}</span></td>
         <td class="r">${i.walk}분<br><span class="small">${esc(i.station ?? "-")}</span></td>
         <td class="r">${i.commute}분<br><span class="small">${esc(i.commuteVia ?? "")} 경유</span></td>
+        <td>${i.households ? i.households.toLocaleString() + "세대" : "-"}<br><span class="small">${esc(i.builder || "시공사 확인 중")}</span></td>
         <td class="r">${Math.round(i.flat * 100)}%</td>
         <td class="r">${i.age}년<br><span class="small">${i.buildYear}</span></td>
         <td class="r total">${i.total}</td>
-      </tr>`).join("") || `<tr><td colspan="10" class="small">조건에 맞는 단지가 없습니다.</td></tr>`;
+      </tr>
+      <tr data-id="${esc(i.id)}" class="bd-row ${selected === i.id ? "sel" : ""}"><td></td><td colspan="10">${breakdown(i)}</td></tr>`).join("") || `<tr><td colspan="11" class="small">조건에 맞는 단지가 없습니다.</td></tr>`;
   }
   [fGu, fSort].forEach((el) => el.addEventListener("change", render));
   fQ.addEventListener("input", render);
@@ -149,13 +159,18 @@
   // ---- 기준표
   const fmtBands = (b, unit) => b.map(([lim, p]) => Array.isArray(lim) ? `${lim[0]}~${lim[1]}㎡ ${p}점` : `${lim}${unit} 이하 ${p}점`).join(" · ");
   const W = cfg.weights, F = cfg.filters;
-  document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>
-    <tr><td>${W.station.label}</td><td>${W.station.max}점</td><td>가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}</td></tr>
-    <tr><td>${W.flat.label}</td><td>${W.flat.max}점</td><td>동 단위 평지 등급(0~100%) × ${W.flat.max}</td></tr>
-    <tr><td>${W.size.label}</td><td>${W.size.max}점</td><td>${fmtBands(W.size.bands)}</td></tr>
-    <tr><td>${W.price.label}</td><td>${W.price.max}점</td><td>최근 실거래가가 ${won(F.max_price_manwon)}보다 5억 낮으면 만점, 비례 감점</td></tr>
-    <tr><td>${W.commute.label}</td><td>${W.commute.max}점</td><td>도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}</td></tr>
-    <tr><td>${W.age.label}</td><td>${W.age.max}점</td><td>${fmtBands(W.age.bands, "년")}</td></tr>
-    <tr><td>필수 조건</td><td></td><td>최근 ${F.recent_months_for_price}개월 내 실거래가 ${won(F.max_price_manwon)} 이하 · 전용 ${F.min_area_m2}~${F.max_area_m2}㎡ · 양재 편도 ${F.max_commute_min}분 이내 · 연식 ${F.max_age_years}년 이하</td></tr>
-  </tbody></table></div>`;
+  const rowsC = {
+    station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}`,
+    price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.max_price_manwon)}이면 만점, 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점)`,
+    commute: `도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}`,
+    builder: `10대 건설사 10점 · 20위권 6점 · 기타 2점 (공동주택 단지 정보의 시공사 기준)`,
+    age: fmtBands(W.age.bands, "년"),
+    flat: `동 단위 평지 등급(0~100%) × ${W.flat.max}`,
+    size: fmtBands(W.size.bands),
+  };
+  document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>` +
+    Object.keys(W).map((k) => `<tr><td>${W[k].label}</td><td class="r">${W[k].max}점</td><td>${rowsC[k] || ""}</td></tr>`).join("") +
+    `<tr><td>필수 조건</td><td></td><td>최근 ${F.recent_months_for_price}개월 내 실거래가 ${won(F.max_price_manwon)} 이하 · ${F.min_households}세대 이상 · 전용 ${F.min_area_m2}~${F.max_area_m2}㎡ · 양재 편도 ${F.max_commute_min}분 이내 · 연식 ${F.max_age_years}년 이하</td></tr>
+  </tbody></table></div>` + (data.complexInfoAvailable ? "" :
+    `<p class="foot">세대수·시공사 정보를 아직 받지 못해 400세대 조건과 시공사 점수가 빠져 있습니다.</p>`);
 })();
