@@ -64,7 +64,7 @@
   // ---- 후보 목록
   const fGu = document.getElementById("fGu"), fSort = document.getElementById("fSort"), fQ = document.getElementById("fQ");
   Object.keys(data.district).forEach((g) => fGu.insertAdjacentHTML("beforeend", `<option>${g}</option>`));
-  const tbody = document.querySelector("#list tbody");
+  const listEl = document.getElementById("list");
   let selected = null;
 
   const SHORT = { station: "역", price: "가격", commute: "통근", builder: "시공", age: "연식", flat: "평지", size: "평수" };
@@ -80,27 +80,37 @@
     const key = fSort.value;
     let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!q || (i.aptNm + i.umdNm).includes(q)));
     rows = rows.slice().sort((a, b) => key === "total" ? b.total - a.total : key === "age" ? a.age - b.age : a[key] - b[key]);
-    tbody.innerHTML = rows.map((i) => `
-      <tr data-id="${esc(i.id)}" class="${selected === i.id ? "sel" : ""}">
-        <td class="small">${items.indexOf(i) + 1}</td>
-        <td><b>${esc(i.aptNm)}</b></td>
-        <td>${esc(i.gu)} ${esc(i.umdNm)}</td>
-        <td>${i.area}㎡ <span class="small">${i.pyeong}평</span></td>
-        <td class="r"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}<br><span class="small">${i.priceDate}</span></td>
-        <td class="r">${i.walk}분<br><span class="small">${esc(i.station ?? "-")}</span></td>
-        <td class="r">${i.commute}분<br><span class="small">${esc(i.commuteVia ?? "")} 경유</span></td>
-        <td>${i.households ? i.households.toLocaleString() + "세대" : "-"}<br><span class="small">${esc(i.builder || "시공사 확인 중")}</span><br><span class="small">주차 ${i.parkingPerHousehold ?? "?"}대/세대 · 용적률 ${i.far != null ? i.far + "%" : "?"}</span></td>
-        <td class="r">${Math.round(i.flat * 100)}%</td>
-        <td class="r">${i.age}년<br><span class="small">${i.buildYear}</span></td>
-        <td class="r total">${i.total}</td>
-      </tr>
-      <tr data-id="${esc(i.id)}" class="bd-row ${selected === i.id ? "sel" : ""}"><td></td><td colspan="10">${breakdown(i)}</td></tr>`).join("") || `<tr><td colspan="11" class="small">조건에 맞는 단지가 없습니다.</td></tr>`;
+    listEl.innerHTML = rows.map((i) => `
+      <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
+        <div class="apt-head">
+          <span class="rank">${items.indexOf(i) + 1}</span>
+          <div class="apt-name"><b>${esc(i.aptNm)}</b><span class="small">${esc(i.gu)} ${esc(i.umdNm)} · 전용 ${i.area}㎡ (${i.pyeong}평)</span></div>
+          <div class="apt-score"><b>${i.total}</b><span class="small">/100</span></div>
+        </div>
+        <div class="apt-price"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}
+          <span class="small">${i.priceDate} 중개거래</span></div>
+        <div class="apt-facts">
+          <span>🚇 ${esc(i.station ?? "-")} 도보 ${i.walk}분</span>
+          <span>양재 ${i.commute}분</span>
+          <span>${i.buildYear}년 (${i.age}년차)</span>
+          <span>${i.households ? i.households.toLocaleString() + "세대" : "세대수 ?"}</span>
+          <span>${esc(i.builder || "시공사 ?")}</span>
+          <span>주차 ${i.parkingPerHousehold ?? "?"}대/세대</span>
+          <span>용적률 ${i.far != null ? i.far + "%" : "?"}</span>
+          <span>평지 ${Math.round(i.flat * 100)}%</span>
+        </div>
+        ${breakdown(i)}
+      </article>`).join("") || `<p class="small">조건에 맞는 단지가 없습니다.</p>`;
   }
   [fGu, fSort].forEach((el) => el.addEventListener("change", render));
   fQ.addEventListener("input", render);
-  tbody.addEventListener("click", (e) => {
-    const tr = e.target.closest("tr[data-id]");
-    if (tr) showDetail(tr.dataset.id);
+  listEl.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-id]");
+    if (card) showDetail(card.dataset.id);
+  });
+  listEl.addEventListener("keydown", (e) => {
+    const card = e.target.closest("[data-id]");
+    if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showDetail(card.dataset.id); }
   });
   render();
   if (location.hash.length > 1) setTimeout(() => showDetail(decodeURIComponent(location.hash.slice(1))), 0);

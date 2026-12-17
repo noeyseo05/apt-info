@@ -33,7 +33,7 @@
 </section>
 
 <section class="card">
-  <h2>후보 단지 순위 <span class="hint">행을 누르면 기간별 실거래가 그래프가 열립니다</span></h2>
+  <h2>후보 단지 순위 <span class="hint">카드를 누르면 기간별 실거래가 그래프가 열립니다</span></h2>
   <div class="filters">
     <label>구 <select id="fGu"><option value="">전체</option></select></label>
     <label>정렬 <select id="fSort">
@@ -45,15 +45,7 @@
     </select></label>
     <label>검색 <input id="fQ" type="search" placeholder="단지명·동"></label>
   </div>
-  <div class="scroll">
-    <table id="list">
-      <thead><tr>
-        <th>#</th><th>단지</th><th>위치</th><th>전용(평)</th><th class="r">최근 실거래가</th>
-        <th class="r">역 도보</th><th class="r">양재 편도</th><th>단지 정보</th><th class="r">평지</th><th class="r">연식</th><th class="r">총점</th>
-      </tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
+  <div id="list" class="cards"></div>
   <p class="foot" id="excluded"></p>
 </section>
 

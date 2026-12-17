@@ -53,8 +53,6 @@ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nu
 th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
 th { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
 .r { text-align: right; }
-#list tbody tr { cursor: pointer; }
-#list tbody tr:hover, #list tbody tr.sel { background: var(--row-hover); }
 .small { font-size: 12px; color: var(--text-secondary); }
 .total { font-weight: 700; }
 .score-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
@@ -63,8 +61,6 @@ th { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
 details { margin-top: 12px; }
 summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
 #criteria table td:first-child, #filters table td:first-child { font-weight: 600; }
-#list tbody tr:not(.bd-row) td { border-bottom: none; padding-bottom: 2px; }
-.bd-row td { padding-top: 0; }
 .bd { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-secondary); }
 .bd-i { display: inline-flex; align-items: center; gap: 5px; }
 .bd-bar { display: inline-block; width: 36px; height: 5px; border-radius: 3px; background: var(--grid); overflow: hidden; }
@@ -72,3 +68,20 @@ summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
 .bd b { color: var(--text-primary); font-weight: 600; }
 .bd-m { margin-left: -3px; }
 .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 0 6px; border-radius: 4px; border: 1px solid var(--text-secondary); color: var(--text-secondary); vertical-align: 1px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.apt { border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; cursor: pointer; background: var(--surface-1); display: flex; flex-direction: column; gap: 10px; }
+.apt:hover, .apt.sel { border-color: var(--accent); background: var(--row-hover); }
+.apt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.apt-head { display: flex; align-items: flex-start; gap: 10px; }
+.rank { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--grid); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.apt-name { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.apt-name b { font-size: 16px; }
+.apt-score { text-align: right; white-space: nowrap; }
+.apt-score b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.apt-price b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.apt-price .small { margin-left: 6px; white-space: nowrap; }
+.apt-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.apt .bd { border-top: 1px dashed var(--border); padding-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 10px; }
+.apt .bd-i { min-width: 0; }
+.apt .bd-k { min-width: 24px; }
+@media (max-width: 420px) { .cards { grid-template-columns: 1fr; } body { padding-inline: 10px; } }
