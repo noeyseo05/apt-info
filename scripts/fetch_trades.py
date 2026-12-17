@@ -93,15 +93,23 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ms = list(months(MONTHS_BACK))
     recent = set(ms[:RECENT_REFRESH])
+    failures = 0
     for lawd, gu in areas["districts"].items():
         for ymd in ms:
             f = OUT / f"{lawd}_{ymd}.json"
             if f.exists() and ymd not in recent:
                 continue
-            rows = fetch_month(key, lawd, ymd)
+            try:
+                rows = fetch_month(key, lawd, ymd)
+            except Exception as e:  # noqa: BLE001  API 장애 시 기존 데이터로 계속 진행
+                print(f"::warning::{gu} {ymd} 수집 실패({e}). 기존 데이터를 그대로 씁니다.")
+                failures += 1
+                continue
             f.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
             print(f"{gu} {ymd}: {len(rows)}건")
             time.sleep(0.2)
+    if failures:
+        print(f"수집 실패 {failures}건 (다음 실행에서 다시 시도)")
 
 
 if __name__ == "__main__":
