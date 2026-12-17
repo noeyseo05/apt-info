@@ -85,7 +85,7 @@ def score(item, cfg):
         "station": band_score(item["walk"], w["station"]["bands"]),
         "flat": round(item["flat"] * w["flat"]["max"], 1),
         "size": size_score(item["area"], w["size"]["bands"]),
-        "price": price_score(item["price"], w["price"]),
+        "price": price_score(item["price"], {**w["price"], "target": cfg["filters"]["target_price_manwon"], "cap": cfg["filters"]["max_price_manwon"]}),
         "commute": band_score(item["commute"], w["commute"]["bands"]),
         "age": band_score(item["age"], w["age"]["bands"]),
         "builder": item["builderPoints"],
@@ -95,6 +95,10 @@ def score(item, cfg):
 
 def price_score(price, w):
     lo, zero = w["sweet_min_manwon"], w["zero_at_manwon"]
+    target, cap = w["target"], w["cap"]
+    if price > target:  # 15억 초과~16.5억: 허용하되 감점
+        over = (price - target) / (cap - target)
+        return round(w["max"] - over * (w["max"] - w["over_target_min_points"]), 1)
     if price >= lo:
         return w["max"]
     return round(max(0, (price - zero) / (lo - zero) * w["max"]), 1)
@@ -221,7 +225,7 @@ def main():
         price = recent[-1]["price"]
         age = this_year - last["buildYear"] if last["buildYear"] else 99
         if price > f["max_price_manwon"]:
-            excluded["15억 초과"] += 1
+            excluded["16.5억 초과"] += 1
             continue
         if age > f["max_age_years"]:
             excluded["연식 초과"] += 1
@@ -285,6 +289,7 @@ def main():
             "buildYear": last["buildYear"],
             "age": age,
             "price": price,
+            "overTarget": price > f["target_price_manwon"],
             "priceDate": recent[-1]["date"],
             "recentMedian": int(statistics.median(t["price"] for t in recent)),
             "recentCount": len(recent),

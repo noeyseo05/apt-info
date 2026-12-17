@@ -71,3 +71,4 @@ summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
 .bd-bar span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .bd b { color: var(--text-primary); font-weight: 600; }
 .bd-m { margin-left: -3px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 0 6px; border-radius: 4px; border: 1px solid var(--text-secondary); color: var(--text-secondary); vertical-align: 1px; }

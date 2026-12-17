@@ -86,7 +86,7 @@
         <td><b>${esc(i.aptNm)}</b></td>
         <td>${esc(i.gu)} ${esc(i.umdNm)}</td>
         <td>${i.area}㎡ <span class="small">${i.pyeong}평</span></td>
-        <td class="r"><b>${won(i.price)}</b><br><span class="small">${i.priceDate}</span></td>
+        <td class="r"><b>${won(i.price)}</b>${i.overTarget ? ` <span class="tag">예산 초과</span>` : ""}<br><span class="small">${i.priceDate}</span></td>
         <td class="r">${i.walk}분<br><span class="small">${esc(i.station ?? "-")}</span></td>
         <td class="r">${i.commute}분<br><span class="small">${esc(i.commuteVia ?? "")} 경유</span></td>
         <td>${i.households ? i.households.toLocaleString() + "세대" : "-"}<br><span class="small">${esc(i.builder || "시공사 확인 중")}</span><br><span class="small">주차 ${i.parkingPerHousehold ?? "?"}대/세대 · 용적률 ${i.far != null ? i.far + "%" : "?"}</span></td>
@@ -169,7 +169,7 @@
     return n ? `${n}개 평형 제외` : "-";
   };
   const filterRows = [
-    ["가격", `${won(F.max_price_manwon)} 이하`, `최근 ${F.recent_months_for_price}개월 중개거래 중 가장 최근 실거래가 기준 (직거래 제외)`, exN("15억", "최근 거래")],
+    ["가격", `${won(F.max_price_manwon)} 이하`, `목표 ${won(F.target_price_manwon)} 이하, ${won(F.max_price_manwon)}까지는 허용하되 감점 · 최근 ${F.recent_months_for_price}개월 중개거래 중 가장 최근 실거래가 기준 (직거래 제외)`, exN("억 초과", "최근 거래")],
     ["전용면적", `${F.min_area_m2}~${F.max_area_m2}㎡`, "3인 가구 기준 (59타입~84타입)", "-"],
     ["세대수", `${F.min_households}세대 이상`, "공동주택 단지 정보 기준", exN("세대", "단지 정보 없음")],
     ["주차", `세대당 ${Number(F.min_parking_per_household).toFixed(1)}대 이상`, "지상+지하 주차대수 ÷ 세대수", exN("주차")],
@@ -184,7 +184,7 @@
     `</tbody></table></div><p class="foot">값을 받지 못한 단지(주차·용적률 "?")는 확인될 때까지 제외하지 않고 남겨 둡니다.</p>`;
   const rowsC = {
     station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}`,
-    price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.max_price_manwon)}이면 만점, 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점)`,
+    price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.target_price_manwon)}이면 만점 · 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점) · ${won(F.target_price_manwon)} 초과~${won(F.max_price_manwon)}는 ${W.price.max}점→${W.price.over_target_min_points}점으로 감점`,
     commute: `도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}`,
     builder: `10대 건설사 10점 · 20위권 6점 · 기타 2점 (공동주택 단지 정보의 시공사 기준)`,
     age: fmtBands(W.age.bands, "년"),

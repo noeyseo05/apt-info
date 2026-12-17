@@ -1,7 +1,7 @@
 {
   "_note": "가산점 기준. 대화하면서 계속 조정합니다. 총점 100점 만점.",
   "filters": {
-    "max_price_manwon": 150000,
+    "max_price_manwon": 165000,
     "min_area_m2": 59,
     "max_area_m2": 85,
     "max_commute_min": 90,
@@ -12,7 +12,8 @@
     "max_far_percent": 300,
     "exclude_kinds": [
       "주상복합"
-    ]
+    ],
+    "target_price_manwon": 150000
   },
   "weights": {
     "station": {
@@ -42,7 +43,8 @@
       "label": "가격(14~15억 근접)",
       "sweet_min_manwon": 140000,
       "zero_at_manwon": 90000,
-      "_comment": "최근 실거래가 14~15억이면 만점, 14억 아래로 1억 내려갈 때마다 4점 감점(9억 이하 0점)"
+      "_comment": "14~15억 만점, 14억 아래로 1억마다 -4점(9억 이하 0점), 15억 초과 ~16.5억은 20점→5점으로 감점",
+      "over_target_min_points": 5
     },
     "commute": {
       "max": 15,
