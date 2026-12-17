@@ -8469,7 +8469,9 @@
   "addr": "서울특별시 동작구 사당동 169-8 사당 대림아파트",
   "infoDate": "2026-12-17",
   "parking": 1200,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15609006": {
   "kaptCode": "A15609006",
@@ -8790,7 +8792,9 @@
   "addr": "서울특별시 동작구 대방동 403-16 골든노블레스",
   "infoDate": "2026-12-17",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 500.0,
+  "farChecked": true
  },
  "A10022384": {
   "kaptCode": "A10022384",
@@ -8826,7 +8830,9 @@
   "addr": "서울특별시 동작구 대방동 510 대방동신일해피트리 아파트",
   "infoDate": "2026-12-17",
   "far": 299.5,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 111,
+  "parkingChecked": true
  },
  "A10024752": {
   "kaptCode": "A10024752",
@@ -8919,7 +8925,9 @@
   "addr": "서울특별시 동작구 대방동 503 대방주공1단지",
   "infoDate": "2026-12-17",
   "far": 183.8,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 199,
+  "parkingChecked": true
  },
  "A15681103": {
   "kaptCode": "A15681103",
@@ -9107,7 +9115,9 @@
   "addr": "서울특별시 동작구 신대방동 395-73 캐릭터그린빌아파트",
   "infoDate": "2026-12-17",
   "parking": 181,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 1001.9,
+  "farChecked": true
  },
  "A10023551": {
   "kaptCode": "A10023551",
@@ -9124,7 +9134,9 @@
   "addr": "서울특별시 동작구 신대방동 686-48 동작협성휴포레시그니처아파트",
   "infoDate": "2026-12-17",
   "far": 508.6,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 326,
+  "parkingChecked": true
  },
  "A10024098": {
   "kaptCode": "A10024098",
@@ -9141,7 +9153,9 @@
   "addr": "서울특별시 동작구 신대방동 724 보라매자이 더 포레스트",
   "infoDate": "2026-12-17",
   "parking": 1058,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 462.5,
+  "farChecked": true
  },
  "A10024188": {
   "kaptCode": "A10024188",
