@@ -56,11 +56,13 @@ def band_score(value, bands):
     return 0
 
 
-def size_score(area, bands):
-    for (lo, hi), pts in bands:
+def size_score(area, w):
+    for (lo, hi), pts in w["bands"]:
         if lo <= area <= hi:
             return pts
-    return 0
+    if area < 59:  # 원래 범위보다 작으면 59타입 점수에서 1㎡당 감점
+        return round(max(0, 7 - (59 - area) * w["below_per_m2"]), 1)
+    return round(max(0, 10 - (area - 85) * w["above_per_m2"]), 1)  # 85㎡ 초과
 
 
 def score(item, cfg):
@@ -68,7 +70,7 @@ def score(item, cfg):
     s = {
         "station": band_score(item["walk"], w["station"]["bands"]),
         "flat": round(item["flat"] * w["flat"]["max"], 1),
-        "size": size_score(item["area"], w["size"]["bands"]),
+        "size": size_score(item["area"], w["size"]),
         "price": price_score(item["price"], {**w["price"], "target": cfg["filters"]["target_price_manwon"], "cap": cfg["filters"]["max_price_manwon"]}),
         "commute": band_score(item["commute"], w["commute"]["bands"]),
         "age": band_score(item["age"], w["age"]["bands"]),
@@ -197,7 +199,7 @@ def main():
     # 구별 추세(59~85㎡)
     district = {}
     for gu in lawd_to_gu.values():
-        sub = [t for t in trades if t["gu"] == gu and f["min_area_m2"] <= t["area"] <= f["max_area_m2"] and not is_direct(t)]
+        sub = [t for t in trades if t["gu"] == gu and cfg["trend_area_m2"][0] <= t["area"] <= cfg["trend_area_m2"][1] and not is_direct(t)]
         district[gu] = monthly(sub)
 
     # 단지 x 평형(전용면적 반올림) 그룹
@@ -222,7 +224,7 @@ def main():
         ts.sort(key=lambda t: t["date"])
         last = ts[-1]
         area = round(statistics.median(t["area"] for t in ts), 2)
-        if not (f["min_area_m2"] <= area <= f["max_area_m2"]):
+        if area < f["min_area_m2"] or (f["max_area_m2"] and area > f["max_area_m2"]):
             continue  # 평형 조건 밖은 집계하지 않음
         # 직거래는 가족 간 거래 등 시세와 동떨어진 경우가 많아 가격 판단에서 뺀다(그래프에는 따로 표시)
         mark_suspicious(ts, f["suspicious_ratio"])

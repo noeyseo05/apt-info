@@ -2,8 +2,8 @@
   "_note": "가산점 기준. 대화하면서 계속 조정합니다. 총점 100점 만점.",
   "filters": {
     "max_price_manwon": 165000,
-    "min_area_m2": 59,
-    "max_area_m2": 85,
+    "min_area_m2": 50,
+    "max_area_m2": null,
     "max_commute_min": 90,
     "max_age_years": 23,
     "recent_months_for_price": 12,
@@ -15,7 +15,8 @@
     ],
     "target_price_manwon": 150000,
     "suspicious_ratio": 0.8,
-    "_suspicious": "같은 평형 앞뒤 1년 중개거래 중위가의 80% 미만으로 신고된 거래는 직거래 의심으로 보고 가격 판단에서 제외"
+    "_suspicious": "같은 평형 앞뒤 1년 중개거래 중위가의 80% 미만으로 신고된 거래는 직거래 의심으로 보고 가격 판단에서 제외",
+    "_area": "전용 50㎡ 이상, 상한 없음. 59~85㎡ 밖은 평수 점수에서 감점"
   },
   "weights": {
     "station": {
@@ -124,7 +125,14 @@
           ],
           7
         ]
-      ]
+      ],
+      "below_per_m2": 0.5,
+      "above_per_m2": 0.25,
+      "_comment": "74~85㎡ 10점, 59~74㎡ 7점, 59㎡ 미만은 1㎡당 0.5점 감점(50㎡ 2.5점), 85㎡ 초과는 1㎡당 0.25점 감점(105㎡ 5점, 125㎡ 이상 0점)"
     }
-  }
+  },
+  "trend_area_m2": [
+    59,
+    85
+  ]
 }

@@ -216,7 +216,7 @@
   };
   const filterRows = [
     ["가격", `${won(F.max_price_manwon)} 이하`, `목표 ${won(F.target_price_manwon)} 이하, ${won(F.max_price_manwon)}까지는 허용하되 감점 · 최근 ${F.recent_months_for_price}개월 중개거래 중 가장 최근 실거래가 기준 (직거래 제외)`, exN("억 초과", "최근 거래")],
-    ["전용면적", `${F.min_area_m2}~${F.max_area_m2}㎡`, "3인 가구 기준 (59타입~84타입)", "-"],
+    ["전용면적", F.max_area_m2 ? `${F.min_area_m2}~${F.max_area_m2}㎡` : `${F.min_area_m2}㎡ 이상`, "3인 가구 기준은 59~85㎡ · 벗어날수록 평수 점수 감점", "-"],
     ["세대수", `${F.min_households}세대 이상`, "공동주택 단지 정보 기준", exN("세대", "단지 정보 없음")],
     ["주차", `세대당 ${Number(F.min_parking_per_household).toFixed(1)}대 이상`, "지상+지하 주차대수 ÷ 세대수", exN("주차")],
     ["용적률", `${F.max_far_percent}% 이하`, "건축물대장 기준", exN("용적률")],
@@ -235,7 +235,7 @@
     builder: `10대 건설사 10점 · 20위권 6점 · 기타 2점 (공동주택 단지 정보의 시공사 기준)`,
     age: fmtBands(W.age.bands, "년"),
     flat: `동 단위 평지 등급(0~100%) × ${W.flat.max}`,
-    size: fmtBands(W.size.bands),
+    size: `${fmtBands(W.size.bands)} · 59㎡ 미만은 1㎡당 ${W.size.below_per_m2}점 감점 (50㎡ ${7 - 9 * W.size.below_per_m2}점) · 85㎡ 초과는 1㎡당 ${W.size.above_per_m2}점 감점 (105㎡ ${10 - 20 * W.size.above_per_m2}점, ${85 + 10 / W.size.above_per_m2}㎡ 이상 0점)`,
   };
   document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>` +
     Object.keys(W).map((k) => `<tr><td>${W[k].label}</td><td class="r">${W[k].max}점</td><td>${rowsC[k] || ""}</td></tr>`).join("") +
