@@ -52,7 +52,7 @@ def fetch_stations():
     q = """[out:json][timeout:120];
     ( node["railway"="station"](37.40,126.75,37.72,127.20);
       node["public_transport"="station"]["subway"="yes"](37.40,126.75,37.72,127.20); );
-    out tags;"""
+    out body;"""
     seen = {}
     for el in overpass(q):
         name = el.get("tags", {}).get("name:ko") or el.get("tags", {}).get("name", "")
@@ -67,7 +67,7 @@ def fetch_apartments(gu):
     area["name"="{gu}"]["boundary"="administrative"]->.a;
     ( nwr["landuse"="residential"]["name"](area.a);
       nwr["building"="apartments"]["name"](area.a); );
-    out center tags;"""
+    out center;"""
     rows = []
     for el in overpass(q):
         name = el.get("tags", {}).get("name:ko") or el.get("tags", {}).get("name", "")
