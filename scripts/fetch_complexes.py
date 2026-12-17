@@ -72,6 +72,13 @@ def get(url, key, params):
     return items, int(root.findtext(".//totalCount") or len(items))
 
 
+def to_int(v):
+    try:
+        return int(float(str(v).replace(",", "")))
+    except (TypeError, ValueError):
+        return 0
+
+
 def first_working(eps, key, params):
     last = None
     for ep in eps:
@@ -138,8 +145,10 @@ def main():
         if not items:
             continue
         it = items[0]
+        if fetched == 0:
+            print("기본 정보 응답 항목:", ", ".join(sorted(it.keys())), flush=True)
         rec.update({
-            "households": int(str(it.get("kaptdaCnt") or it.get("hoCnt") or 0).replace(",", "") or 0),
+            "households": to_int(it.get("kaptdaCnt") or it.get("hoCnt")),
             "builder": it.get("kaptBcompany", "") or "",
             "developer": it.get("kaptAcompany", "") or "",
             "useDate": str(it.get("kaptUsedate", "") or ""),
