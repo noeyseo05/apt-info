@@ -163,6 +163,25 @@
   // ---- 기준표
   const fmtBands = (b, unit) => b.map(([lim, p]) => Array.isArray(lim) ? `${lim[0]}~${lim[1]}㎡ ${p}점` : `${lim}${unit} 이하 ${p}점`).join(" · ");
   const W = cfg.weights, F = cfg.filters;
+  const EX = data.excluded || {};
+  const exN = (...keys) => {
+    const n = Object.entries(EX).filter(([k]) => keys.some((x) => k.includes(x))).reduce((s, [, v]) => s + v, 0);
+    return n ? `${n}개 평형 제외` : "-";
+  };
+  const filterRows = [
+    ["가격", `${won(F.max_price_manwon)} 이하`, `최근 ${F.recent_months_for_price}개월 중개거래 중 가장 최근 실거래가 기준 (직거래 제외)`, exN("15억", "최근 거래")],
+    ["전용면적", `${F.min_area_m2}~${F.max_area_m2}㎡`, "3인 가구 기준 (59타입~84타입)", "-"],
+    ["세대수", `${F.min_households}세대 이상`, "공동주택 단지 정보 기준", exN("세대", "단지 정보 없음")],
+    ["주차", `세대당 ${Number(F.min_parking_per_household).toFixed(1)}대 이상`, "지상+지하 주차대수 ÷ 세대수", exN("주차")],
+    ["용적률", `${F.max_far_percent}% 이하`, "건축물대장 기준", exN("용적률")],
+    ["건물 유형", `${F.exclude_kinds.join("·")} 제외`, "공동주택 단지 정보의 단지 분류 기준", exN("주상복합")],
+    ["양재 출퇴근", `편도 ${F.max_commute_min}분 이내`, "도보+전철 추정", exN("출퇴근")],
+    ["연식", `${F.max_age_years}년 이하`, "준공 연도 기준 (20년 내외)", exN("연식")],
+    ["지역", "마포·용산·성동구", "", "-"],
+  ];
+  document.getElementById("filters").innerHTML = `<div class="scroll"><table><thead><tr><th>조건</th><th>기준</th><th>설명</th><th class="r">현재 제외</th></tr></thead><tbody>` +
+    filterRows.map(([a, b, c, d]) => `<tr><td>${a}</td><td><b>${b}</b></td><td class="small">${c}</td><td class="r small">${d}</td></tr>`).join("") +
+    `</tbody></table></div><p class="foot">값을 받지 못한 단지(주차·용적률 "?")는 확인될 때까지 제외하지 않고 남겨 둡니다.</p>`;
   const rowsC = {
     station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}`,
     price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.max_price_manwon)}이면 만점, 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점)`,
@@ -174,7 +193,6 @@
   };
   document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>` +
     Object.keys(W).map((k) => `<tr><td>${W[k].label}</td><td class="r">${W[k].max}점</td><td>${rowsC[k] || ""}</td></tr>`).join("") +
-    `<tr><td>필수 조건</td><td></td><td>최근 ${F.recent_months_for_price}개월 내 실거래가 ${won(F.max_price_manwon)} 이하 · ${F.min_households}세대 이상 · 주차 세대당 ${F.min_parking_per_household}대 이상 · 용적률 ${F.max_far_percent}% 이하 · ${F.exclude_kinds.join("·")} 제외 · 전용 ${F.min_area_m2}~${F.max_area_m2}㎡ · 양재 편도 ${F.max_commute_min}분 이내 · 연식 ${F.max_age_years}년 이하</td></tr>
-  </tbody></table></div>` + (data.complexInfoAvailable ? "" :
+    `</tbody></table></div>` + (data.complexInfoAvailable ? "" :
     `<p class="foot">세대수·시공사 정보를 아직 받지 못해 400세대 조건과 시공사 점수가 빠져 있습니다.</p>`);
 })();
