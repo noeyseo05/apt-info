@@ -736,7 +736,9 @@
   "kind": "주상복합",
   "addr": "서울특별시 마포구 도화동 555 마포한화오벨리스크",
   "parking": 971,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 852.7,
+  "farChecked": true
  },
  "A12181403": {
   "kaptCode": "A12181403",
@@ -753,7 +755,9 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 도화동 353-1 도화현대2차아파트(임대)",
   "parking": 169,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 322.3,
+  "farChecked": true
  },
  "A12181404": {
   "kaptCode": "A12181404",
@@ -4437,7 +4441,9 @@
   "parking": 3166,
   "parkingChecked": true,
   "kind": "아파트",
-  "addr": "서울특별시 성동구 하왕십리동 1070 센트라스"
+  "addr": "서울특별시 성동구 하왕십리동 1070 센트라스",
+  "far": 312.1,
+  "farChecked": true
  },
  "A10027432": {
   "kaptCode": "A10027432",
@@ -4606,7 +4612,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 하왕십리동 1061 왕십리풍림아이원",
   "parking": 849,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 245.1,
+  "farChecked": true
  },
  "A13377301": {
   "kaptCode": "A13377301",
@@ -4794,7 +4802,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 마장동 825 왕십리 대성유니드 아파트",
   "parking": 280,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 241.3,
+  "farChecked": true
  },
  "A13305003": {
   "kaptCode": "A13305003",
@@ -4923,7 +4933,11 @@
   "dongCount": "11",
   "infoDate": "2026-12-17",
   "parking": 1042,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "kind": "아파트",
+  "addr": "서울특별시 성동구 마장동 818 청계현대아파트",
+  "far": 334.6,
+  "farChecked": true
  },
  "A10022058": {
   "kaptCode": "A10022058",
@@ -5145,7 +5159,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 행당동 364 행당브라운스톤",
   "far": 219.8,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 222,
+  "parkingChecked": true
  },
  "A13307202": {
   "kaptCode": "A13307202",
@@ -5861,7 +5877,9 @@
   "parking": 74,
   "parkingChecked": true,
   "kind": "아파트",
-  "addr": "서울특별시 성동구 옥수동 466 한남하이츠빌라"
+  "addr": "서울특별시 성동구 옥수동 466 한남하이츠빌라",
+  "far": null,
+  "farChecked": true
  },
  "A10026748": {
   "kaptCode": "A10026748",
@@ -5878,7 +5896,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 옥수동 528 옥수파크힐스아파트",
   "parking": 2473,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 208.9,
+  "farChecked": true
  },
  "A13310004": {
   "kaptCode": "A13310004",
@@ -6389,7 +6409,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동1가 676-5 성수현대",
   "parking": 150,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13384301": {
   "kaptCode": "A13384301",
@@ -6406,7 +6428,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동1가 707 한양현대아파트",
   "far": 314.6,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 167,
+  "parkingChecked": true
  },
  "A13384303": {
   "kaptCode": "A13384303",
@@ -6499,7 +6523,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동2가 836- 서울숲 금강아미움아파트",
   "parking": 141,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 250.0,
+  "farChecked": true
  },
  "A10021449": {
   "kaptCode": "A10021449",
@@ -6516,7 +6542,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동2가 830- 성수강변금호타운아파트",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 211.3,
+  "farChecked": true
  },
  "A10021638": {
   "kaptCode": "A10021638",
@@ -6533,7 +6561,9 @@
   "kind": "주상복합",
   "addr": "서울특별시 성동구 성수동2가 279-50 성수1차대우아파트",
   "far": 421.0,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 111,
+  "parkingChecked": true
  },
  "A10021716": {
   "kaptCode": "A10021716",
@@ -6645,7 +6675,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동2가 835 성수롯데캐슬",
   "parking": 884,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 302.3,
+  "farChecked": true
  },
  "A13312303": {
   "kaptCode": "A13312303",
@@ -6681,7 +6713,9 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 성수동2가 843 서울숲힐스테이트",
   "parking": 800,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 249.4,
+  "farChecked": true
  },
  "A13382802": {
   "kaptCode": "A13382802",
