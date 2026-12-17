@@ -12,6 +12,7 @@ import os
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
@@ -35,8 +36,18 @@ REFRESH_DAYS = 30
 def get(url, key, params):
     k = key if "%" in key else urllib.parse.quote(key, safe="")
     full = f"{url}?serviceKey={k}&{urllib.parse.urlencode(params)}"
-    with urllib.request.urlopen(full, timeout=30) as r:
-        body = r.read()
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(full, timeout=30) as r:
+                body = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            snippet = e.read()[:300].decode("utf-8", "replace")
+            raise RuntimeError(f"HTTP {e.code}: {snippet}") from None
+        except Exception:  # noqa: BLE001  연결 끊김은 재시도
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt + 1))
     s = body.strip()
     if s.startswith(b"{"):
         d = json.loads(s)
