@@ -176,6 +176,28 @@ def monthly(trades):
     return [{"m": m, "median": int(statistics.median(v)), "n": len(v)} for m, v in sorted(by.items())]
 
 
+DROP_STATE = ROOT / "data" / "candidate_state.json"
+DROP_KEEP_DAYS = 90
+
+
+def track_drops(items, why):
+    """어제까지 후보였다가 오늘 빠진 단지를 사유와 함께 기록(최근 90일 보관). 다시 후보가 되면 목록에서 지운다."""
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    state = load_json(DROP_STATE, {})
+    prev = state.get("candidates")
+    cur = {i["id"]: {k: i[k] for k in ("aptNm", "gu", "umdNm", "area", "pyeong")} for i in items}
+    drops = [d for d in state.get("drops", []) if d["id"] not in cur]
+    if prev is not None:
+        known = {d["id"] for d in drops}
+        for gid, info in prev.items():
+            if gid not in cur and gid not in known:
+                drops.append({"id": gid, **info, "date": today, "reason": why.get(gid, "평형 범위 밖 또는 거래 자료에서 빠짐")})
+    cutoff = (datetime.now(KST) - timedelta(days=DROP_KEEP_DAYS)).strftime("%Y-%m-%d")
+    drops = sorted((d for d in drops if d["date"] >= cutoff), key=lambda d: (d["date"], d["aptNm"]), reverse=True)
+    DROP_STATE.write_text(json.dumps({"candidates": cur, "drops": drops}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return drops
+
+
 def main():
     cfg = load_json(ROOT / "config" / "scoring.json")
     areas = load_json(ROOT / "config" / "areas.json")
@@ -219,8 +241,9 @@ def main():
     geo_cx, geo_st = geo.get("complexes", {}), geo.get("stations", [])
     st_by_name = {st["name"]: st for st in geo_st}
 
-    items, excluded = [], defaultdict(int)
+    items, excluded, why = [], defaultdict(int), {}
     for (cid, area_i), ts in groups.items():
+        gid = f"{cid}_{area_i}"
         ts.sort(key=lambda t: t["date"])
         last = ts[-1]
         area = round(statistics.median(t["area"] for t in ts), 2)
@@ -231,37 +254,37 @@ def main():
         market = [t for t in ts if not is_direct(t) and not t.get("suspicious")]
         recent = [t for t in market if t["date"] >= cutoff]
         if not recent:
-            excluded["최근 거래 없음"] += 1
+            excluded["최근 거래 없음"] += 1; why[gid] = f"최근 {f['recent_months_for_price']}개월 중개거래 없음"
             continue
         price = recent[-1]["price"]
         age = this_year - last["buildYear"] if last["buildYear"] else 99
         if price > f["max_price_manwon"]:
-            excluded["16.5억 초과"] += 1
+            excluded["16.5억 초과"] += 1; why[gid] = f"가격 16.5억 초과 ({price / 10000:.2f}억)"
             continue
         if age > f["max_age_years"]:
-            excluded["연식 초과"] += 1
+            excluded["연식 초과"] += 1; why[gid] = f"연식 {f['max_age_years']}년 초과 ({age}년차)"
             continue
 
         cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
         households = cx.get("households") if cx else None
         builder = cx.get("builder") if cx else None
         if has_info and not cx:
-            excluded["단지 정보 없음(대부분 150세대 미만 소규모)"] += 1
+            excluded["단지 정보 없음(대부분 150세대 미만 소규모)"] += 1; why[gid] = "단지 정보 없음"
             continue
         if households is not None and households < f["min_households"]:
-            excluded["400세대 미만"] += 1
+            excluded["400세대 미만"] += 1; why[gid] = f"400세대 미만 ({households}세대)"
             continue  # 연결은 됐지만 세대수를 아직 못 받은 단지는 "?"로 남겨 둔다
         kind = cx.get("kind") if cx else None
         parking = round(cx["parking"] / households, 2) if cx and cx.get("parking") and households else None
         far = cx.get("far") if cx else None
         if kind and any(k in kind for k in f.get("exclude_kinds", [])):
-            excluded["주상복합"] += 1
+            excluded["주상복합"] += 1; why[gid] = "주상복합"
             continue
         if parking is not None and parking < f["min_parking_per_household"]:
-            excluded["주차 1.0대/세대 미만"] += 1
+            excluded["주차 1.0대/세대 미만"] += 1; why[gid] = f"주차 1.0대/세대 미만 ({parking}대)"
             continue
         if far is not None and far > f["max_far_percent"]:
-            excluded["용적률 300% 초과"] += 1
+            excluded["용적률 300% 초과"] += 1; why[gid] = f"용적률 300% 초과 ({far}%)"
             continue
         builder_tier, builder_pts = builder_grade(builder, builders_cfg)
 
@@ -296,11 +319,11 @@ def main():
         if commute is None:
             commute = 99
         if commute > f["max_commute_min"]:
-            excluded[f"출퇴근 {f['max_commute_min']}분 초과"] += 1
+            excluded[f"출퇴근 {f['max_commute_min']}분 초과"] += 1; why[gid] = f"양재 출퇴근 {f['max_commute_min']}분 초과 ({commute}분)" if commute < 99 else "양재 출퇴근 시간 확인 불가"
             continue
 
         item = {
-            "id": f"{cid}_{area_i}",
+            "id": gid,
             **base,
             "area": area,
             "pyeong": round(area / 3.3058, 1),
@@ -333,6 +356,7 @@ def main():
         items.append(item)
 
     items.sort(key=lambda i: -i["total"])
+    recent_drops = track_drops(items, why)
 
     latest_trade = max(t["date"] for t in trades)
     out = {
@@ -344,6 +368,7 @@ def main():
         "complexInfoAvailable": has_info,
         "district": district,
         "items": items,
+        "recentDrops": recent_drops,
     }
     (ROOT / "site" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(f"후보 {len(items)}개 (거래 {len(trades)}건, 최신 거래일 {latest_trade}), 제외: {dict(excluded)}")

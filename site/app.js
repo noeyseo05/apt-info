@@ -162,6 +162,16 @@
     const card = e.target.closest("[data-id]");
     if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showDetail(card.dataset.id); }
   });
+  // ---- 최근에 제외된 곳
+  (function drops() {
+    const ds = data.recentDrops || [];
+    const row = (d) => `<li><span class="dr-name"><b>${esc(d.aptNm)}</b> <span class="small">${d.pyeong}평 · ${esc(d.gu)} ${esc(d.umdNm)}</span></span><span class="dr-why">${esc(d.reason)}</span><span class="dr-date small">${d.date.slice(5).replace("-", ".")}</span></li>`;
+    document.getElementById("dropList").innerHTML = ds.length
+      ? `<ul class="drops">${ds.slice(0, 15).map(row).join("")}</ul>` +
+        (ds.length > 15 ? `<details class="more"><summary>${ds.length - 15}곳 더 보기</summary><ul class="drops">${ds.slice(15).map(row).join("")}</ul></details>` : "")
+      : `<p class="small">최근 3개월 동안 후보에서 빠진 단지가 없어요. (2026-12-17부터 기록)</p>`;
+  })();
+
   render();
   if (location.hash.length > 1) setTimeout(() => showDetail(decodeURIComponent(location.hash.slice(1))), 0);
 

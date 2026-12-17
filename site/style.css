@@ -175,3 +175,17 @@ details.more[open] > summary { margin-bottom: 8px; }
 .sbar span { display: block; height: 100%; }
 .sleg { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11.5px; color: var(--text-secondary); margin-top: -2px; }
 .sleg i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 3px; }
+
+/* 최근에 제외된 곳 */
+.drops { list-style: none; margin: 0; padding: 0; }
+.drops li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--grid); font-size: 13.5px; }
+.drops li:first-child { border-top: 0; }
+.dr-name { min-width: 0; }
+.dr-why { color: var(--text-secondary); }
+.dr-why::before { content: "| "; color: var(--border); }
+@media (max-width: 760px) {
+  .drops li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dr-why { grid-column: 1 / 2; grid-row: 2; font-size: 12.5px; }
+  .dr-why::before { content: "↳ "; }
+  .dr-date { grid-column: 2; grid-row: 1; }
+}
