@@ -64,7 +64,13 @@
 </section>
 
 <section class="card" id="detail" hidden>
-  <h2 id="dTitle"></h2>
+  <div class="d-head">
+    <h2 id="dTitle"></h2>
+    <a id="dMap" class="map-link" target="_blank" rel="noopener" title="네이버 지도에서 보기">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#e5484d"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
+      <span>지도</span>
+    </a>
+  </div>
   <p class="meta" id="dMeta"></p>
   <div class="score-row" id="dScores"></div>
   <div class="chart-wrap"><canvas id="detailChart"></canvas></div>

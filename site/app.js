@@ -173,6 +173,12 @@
     const sec = document.getElementById("detail");
     sec.hidden = false;
     document.getElementById("dTitle").textContent = `${i.aptNm} · 전용 ${i.area}㎡ (${i.pyeong}평)`;
+    // 지번 주소로 검색: 단지명만으로는 동명이 단지가 섞일 수 있어 실거래 신고 지번을 사용
+    const addr = `서울특별시 ${i.gu} ${i.umdNm} ${i.jibun}`;
+    const mapA = document.getElementById("dMap");
+    mapA.href = "https://map.naver.com/p/search/" + encodeURIComponent(addr);
+    mapA.title = `네이버 지도에서 보기 (${addr}, ${i.aptNm})`;
+    mapA.setAttribute("aria-label", mapA.title);
     document.getElementById("dMeta").textContent =
       `${i.gu} ${i.umdNm} ${i.jibun} · ${i.buildYear}년 준공 · 최근 ${cfg.filters.recent_months_for_price}개월 중개거래 ${i.recentCount}건, 중위 ${won(i.recentMedian)} · 위치 정보: ${i.locSource}`;
     const w = cfg.weights;
