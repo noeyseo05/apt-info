@@ -227,6 +227,18 @@ def main():
         if has_info and (households or 0) < f["min_households"]:
             excluded["400세대 미만" if households else "단지 정보 없음(대부분 150세대 미만 소규모)"] += 1
             continue
+        kind = cx.get("kind") if cx else None
+        parking = round(cx["parking"] / households, 2) if cx and cx.get("parking") and households else None
+        far = cx.get("far") if cx else None
+        if kind and any(k in kind for k in f.get("exclude_kinds", [])):
+            excluded["주상복합"] += 1
+            continue
+        if parking is not None and parking < f["min_parking_per_household"]:
+            excluded["주차 1.0대/세대 미만"] += 1
+            continue
+        if far is not None and far > f["max_far_percent"]:
+            excluded["용적률 300% 초과"] += 1
+            continue
         builder_tier, builder_pts = builder_grade(builder, builders_cfg)
 
         dong = areas["dongs"].get(last["gu"], {}).get(last["umdNm"], areas["default_dong"])
@@ -279,6 +291,9 @@ def main():
             "builder": builder,
             "builderTier": builder_tier,
             "builderPoints": builder_pts,
+            "kind": kind,
+            "parkingPerHousehold": parking,
+            "far": far,
             "kaptName": cx.get("name") if cx else None,
             "locSource": source,
             "monthly": monthly(ts),

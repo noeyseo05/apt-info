@@ -89,7 +89,7 @@
         <td class="r"><b>${won(i.price)}</b><br><span class="small">${i.priceDate}</span></td>
         <td class="r">${i.walk}분<br><span class="small">${esc(i.station ?? "-")}</span></td>
         <td class="r">${i.commute}분<br><span class="small">${esc(i.commuteVia ?? "")} 경유</span></td>
-        <td>${i.households ? i.households.toLocaleString() + "세대" : "-"}<br><span class="small">${esc(i.builder || "시공사 확인 중")}</span></td>
+        <td>${i.households ? i.households.toLocaleString() + "세대" : "-"}<br><span class="small">${esc(i.builder || "시공사 확인 중")}</span><br><span class="small">주차 ${i.parkingPerHousehold ?? "?"}대/세대 · 용적률 ${i.far != null ? i.far + "%" : "?"}</span></td>
         <td class="r">${Math.round(i.flat * 100)}%</td>
         <td class="r">${i.age}년<br><span class="small">${i.buildYear}</span></td>
         <td class="r total">${i.total}</td>
@@ -170,7 +170,7 @@
   };
   document.getElementById("criteria").innerHTML = `<div class="scroll"><table><tbody>` +
     Object.keys(W).map((k) => `<tr><td>${W[k].label}</td><td class="r">${W[k].max}점</td><td>${rowsC[k] || ""}</td></tr>`).join("") +
-    `<tr><td>필수 조건</td><td></td><td>최근 ${F.recent_months_for_price}개월 내 실거래가 ${won(F.max_price_manwon)} 이하 · ${F.min_households}세대 이상 · 전용 ${F.min_area_m2}~${F.max_area_m2}㎡ · 양재 편도 ${F.max_commute_min}분 이내 · 연식 ${F.max_age_years}년 이하</td></tr>
+    `<tr><td>필수 조건</td><td></td><td>최근 ${F.recent_months_for_price}개월 내 실거래가 ${won(F.max_price_manwon)} 이하 · ${F.min_households}세대 이상 · 주차 세대당 ${F.min_parking_per_household}대 이상 · 용적률 ${F.max_far_percent}% 이하 · ${F.exclude_kinds.join("·")} 제외 · 전용 ${F.min_area_m2}~${F.max_area_m2}㎡ · 양재 편도 ${F.max_commute_min}분 이내 · 연식 ${F.max_age_years}년 이하</td></tr>
   </tbody></table></div>` + (data.complexInfoAvailable ? "" :
     `<p class="foot">세대수·시공사 정보를 아직 받지 못해 400세대 조건과 시공사 점수가 빠져 있습니다.</p>`);
 })();

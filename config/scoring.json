@@ -7,7 +7,12 @@
     "max_commute_min": 60,
     "max_age_years": 23,
     "recent_months_for_price": 6,
-    "min_households": 400
+    "min_households": 400,
+    "min_parking_per_household": 1.0,
+    "max_far_percent": 300,
+    "exclude_kinds": [
+      "주상복합"
+    ]
   },
   "weights": {
     "station": {

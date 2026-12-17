@@ -8,6 +8,8 @@
 API가 아직 승인 전이면 경고만 남기고 넘어간다(사이트 빌드는 계속됨).
 """
 import json
+import re
+from collections import defaultdict
 import os
 import sys
 import time
@@ -32,6 +34,9 @@ BASIS_EPS = [
     ("https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusBassInfoV4"),
 ]
 TIME_BUDGET_SEC = 480
+DETAIL_EPS = [e.replace("Bass", "Dtl") for e in BASIS_EPS]
+RECAP_EPS = ["https://apis.data.go.kr/1613000/BldRgstHubService/getBrRecapTitleInfo"]
+TITLE_EPS = ["https://apis.data.go.kr/1613000/BldRgstHubService/getBrTitleInfo"]
 
 
 def get(url, key, params):
@@ -126,27 +131,47 @@ def main():
         OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
         return
 
-    # 2) 단지별 기본 정보(세대수·시공사·사용승인일) - 병렬, 시간 제한
-    # 세대수·시공사는 바뀌지 않는 정보라 처음 등록된 단지만 한 번 받는다
-    todo = [c for c, r in db.items() if not r.get("infoDate")]
-    basis_ep = None
-    for code in todo[:3]:  # 동작하는 엔드포인트 찾기
-        try:
-            basis_ep, _ = first_working(BASIS_EPS, key, {"kaptCode": code, "_type": "json"})
-            break
-        except Exception as e:  # noqa: BLE001
-            print(f"  기본 정보 시험 호출 실패: {e}", file=sys.stderr)
-    if basis_ep is None:
-        print("::warning::기본 정보 API 실패. '국토교통부_공동주택 기본 정보제공 서비스' 활용신청이 필요합니다.")
-        OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
-        return
+    # 2) 단지별 상세 정보 - 바뀌지 않는 정보라 빠진 항목만 한 번씩 받는다
+    #    기본(세대수·시공사·유형·주소), 상세(주차대수), 건축물대장(용적률)
+    def needs(r):
+        return [k for k, done in (("basis", "kind" in r), ("detail", "parkingChecked" in r),
+                                  ("far", "farChecked" in r)) if not done]
+
+    todo = [c for c, r in db.items() if needs(r)]
+    print(f"추가 정보가 필요한 단지 {len(todo)}개", flush=True)
+    errors = defaultdict(int)
 
     def one(code):
-        items, _ = get(basis_ep, key, {"kaptCode": code, "_type": "json"})
-        return code, (items[0] if items else None)
+        rec = dict(db[code])
+        for part in needs(rec):
+            try:
+                if part == "basis":
+                    it = call_cached("basis", BASIS_EPS, key, {"kaptCode": code, "_type": "json"})
+                    if it:
+                        rec.update({
+                            "households": to_int(it.get("kaptdaCnt") or it.get("hoCnt")),
+                            "builder": it.get("kaptBcompany", "") or "",
+                            "developer": it.get("kaptAcompany", "") or "",
+                            "useDate": str(it.get("kaptUsedate", "") or ""),
+                            "dongCount": it.get("kaptDongCnt", ""),
+                            "kind": it.get("codeAptNm", "") or "",
+                            "addr": it.get("kaptAddr", "") or "",
+                            "infoDate": today.isoformat(),
+                        })
+                elif part == "detail":
+                    it = call_cached("detail", DETAIL_EPS, key, {"kaptCode": code, "_type": "json"})
+                    if it is not None:
+                        rec["parking"] = to_int(it.get("kaptdPcnt")) + to_int(it.get("kaptdPcntu"))
+                        rec["parkingChecked"] = True
+                elif part == "far" and rec.get("addr") and rec.get("bjdCode"):
+                    rec["far"] = fetch_far(key, rec)
+                    rec["farChecked"] = True
+            except Exception as e:  # noqa: BLE001
+                errors[f"{part}: {str(e)[:120]}"] += 1
+        return code, rec
 
     deadline = time.time() + TIME_BUDGET_SEC
-    fetched = failed = 0
+    done = 0
     with ThreadPoolExecutor(max_workers=6) as ex:
         futs = [ex.submit(one, c) for c in todo]
         for fut in as_completed(futs):
@@ -155,29 +180,66 @@ def main():
                 for f_ in futs:
                     f_.cancel()
                 break
-            try:
-                code, it = fut.result()
-            except Exception as e:  # noqa: BLE001
-                failed += 1
-                continue
-            if not it:
-                continue
-            if fetched == 0:
-                print("기본 정보 응답 항목:", ", ".join(sorted(it.keys())), flush=True)
-            db[code].update({
-                "households": to_int(it.get("kaptdaCnt") or it.get("hoCnt")),
-                "builder": it.get("kaptBcompany", "") or "",
-                "developer": it.get("kaptAcompany", "") or "",
-                "useDate": str(it.get("kaptUsedate", "") or ""),
-                "dongCount": it.get("kaptDongCnt", ""),
-                "infoDate": today.isoformat(),
-            })
-            fetched += 1
-            if fetched % 50 == 0:
-                print(f"  {fetched}/{len(todo)}", flush=True)
+            code, rec = fut.result()
+            db[code] = rec
+            done += 1
+            if done % 50 == 0:
+                print(f"  {done}/{len(todo)}", flush=True)
                 OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"기본 정보 갱신 {fetched}개, 실패 {failed}개, 남은 {len(todo) - fetched - failed}개", flush=True)
+    for k, v in sorted(errors.items(), key=lambda x: -x[1])[:8]:
+        print(f"  오류 {v}건 - {k}", flush=True)
+    left = sum(1 for r in db.values() if needs(r))
+    print(f"추가 정보 처리 {done}개, 아직 빠진 단지 {left}개", flush=True)
     OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+WORKING = {}
+SEEN_KEYS = set()
+
+
+def call_cached(name, eps, key, params):
+    """동작하는 엔드포인트를 한 번 찾으면 계속 그걸 쓴다. 첫 응답의 항목명은 로그에 남긴다."""
+    order = [WORKING[name]] if name in WORKING else eps
+    last = None
+    for ep in order:
+        try:
+            items, _ = get(ep, key, params)
+            WORKING[name] = ep
+            it = items[0] if items else None
+            if it and name not in SEEN_KEYS:
+                SEEN_KEYS.add(name)
+                print(f"{name} 응답 항목 ({ep.split('/')[-1]}): {', '.join(sorted(it.keys()))}", flush=True)
+            return it
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise RuntimeError(last)
+
+
+def parse_bun_ji(addr, dong):
+    """'서울특별시 마포구 아현동 777 마포래미안푸르지오' -> ('0', '0777', '0000')"""
+    tail = addr.split(dong, 1)[1] if dong and dong in addr else addr
+    m = re.search(r"(산\s*)?(\d+)(?:-(\d+))?", tail)
+    if not m:
+        return None
+    return ("1" if m.group(1) else "0", f"{int(m.group(2)):04d}", f"{int(m.group(3) or 0):04d}")
+
+def fetch_far(key, rec):
+    parsed = parse_bun_ji(rec["addr"], rec.get("dong"))
+    if not parsed:
+        return None
+    plat, bun, ji = parsed
+    params = {"sigunguCd": rec["bjdCode"][:5], "bjdongCd": rec["bjdCode"][5:10], "platGbCd": plat,
+              "bun": bun, "ji": ji, "numOfRows": 100, "pageNo": 1, "_type": "json"}
+    # 단지 전체 용적률은 총괄표제부에, 동 하나짜리 건물은 표제부에 있다
+    for name, eps in (("recap", RECAP_EPS), ("title", TITLE_EPS)):
+        it = call_cached(name, eps, key, params)
+        if it is None:
+            continue
+        items, _ = get(WORKING[name], key, params)
+        vals = [float(x.get("vlRat") or 0) for x in items if float(x.get("vlRat") or 0) > 0]
+        if vals:
+            return round(max(vals), 1)
+    return None
 
 
 if __name__ == "__main__":
