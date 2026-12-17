@@ -4,7 +4,7 @@
 - 단지 목록: 국토교통부_공동주택 단지 목록제공 서비스 (시군구별)
 - 기본 정보: 국토교통부_공동주택 기본 정보제공 서비스 (단지코드별)
 두 API 모두 공공데이터포털에서 '활용신청'이 되어 있어야 하며, 인증키는 MOLIT_API_KEY 를 같이 쓴다.
-결과: data/complexes.json  {kaptCode: {...}}  (기본 정보는 30일마다 갱신)
+결과: data/complexes.json  {kaptCode: {...}}  (기본 정보는 단지가 처음 목록에 등록될 때 한 번만 수집)
 API가 아직 승인 전이면 경고만 남기고 넘어간다(사이트 빌드는 계속됨).
 """
 import json
@@ -15,7 +15,8 @@ import urllib.parse
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,22 +31,22 @@ BASIS_EPS = [
     ("https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusBassInfoV5"),
     ("https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusBassInfoV4"),
 ]
-REFRESH_DAYS = 30
+TIME_BUDGET_SEC = 480
 
 
 def get(url, key, params):
     k = key if "%" in key else urllib.parse.quote(key, safe="")
     full = f"{url}?serviceKey={k}&{urllib.parse.urlencode(params)}"
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(full, timeout=30) as r:
+            with urllib.request.urlopen(full, timeout=15) as r:
                 body = r.read()
             break
         except urllib.error.HTTPError as e:
             snippet = e.read()[:300].decode("utf-8", "replace")
             raise RuntimeError(f"HTTP {e.code}: {snippet}") from None
         except Exception:  # noqa: BLE001  연결 끊김은 재시도
-            if attempt == 2:
+            if attempt == 1:
                 raise
             time.sleep(3 * (attempt + 1))
     s = body.strip()
@@ -125,39 +126,57 @@ def main():
         OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
         return
 
-    # 2) 단지별 기본 정보(세대수·시공사·사용승인일)
-    basis_ep, fails, fetched = None, 0, 0
-    stale = (today - timedelta(days=REFRESH_DAYS)).isoformat()
-    for code, rec in db.items():
-        if rec.get("infoDate", "") >= stale:
-            continue
+    # 2) 단지별 기본 정보(세대수·시공사·사용승인일) - 병렬, 시간 제한
+    # 세대수·시공사는 바뀌지 않는 정보라 처음 등록된 단지만 한 번 받는다
+    todo = [c for c, r in db.items() if not r.get("infoDate")]
+    basis_ep = None
+    for code in todo[:3]:  # 동작하는 엔드포인트 찾기
         try:
-            if basis_ep is None:
-                basis_ep, (items, _) = first_working(BASIS_EPS, key, {"kaptCode": code, "_type": "json"})
-            else:
-                items, _ = get(basis_ep, key, {"kaptCode": code, "_type": "json"})
+            basis_ep, _ = first_working(BASIS_EPS, key, {"kaptCode": code, "_type": "json"})
+            break
         except Exception as e:  # noqa: BLE001
-            fails += 1
-            if fails >= 5 and fetched == 0:
-                print(f"::warning::기본 정보 API 실패({e}). '국토교통부_공동주택 기본 정보제공 서비스' 활용신청이 필요합니다.")
+            print(f"  기본 정보 시험 호출 실패: {e}", file=sys.stderr)
+    if basis_ep is None:
+        print("::warning::기본 정보 API 실패. '국토교통부_공동주택 기본 정보제공 서비스' 활용신청이 필요합니다.")
+        OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
+
+    def one(code):
+        items, _ = get(basis_ep, key, {"kaptCode": code, "_type": "json"})
+        return code, (items[0] if items else None)
+
+    deadline = time.time() + TIME_BUDGET_SEC
+    fetched = failed = 0
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        futs = [ex.submit(one, c) for c in todo]
+        for fut in as_completed(futs):
+            if time.time() > deadline:
+                print("시간 제한 도달, 나머지는 다음 실행에서 이어서 받습니다.", flush=True)
+                for f_ in futs:
+                    f_.cancel()
                 break
-            continue
-        if not items:
-            continue
-        it = items[0]
-        if fetched == 0:
-            print("기본 정보 응답 항목:", ", ".join(sorted(it.keys())), flush=True)
-        rec.update({
-            "households": to_int(it.get("kaptdaCnt") or it.get("hoCnt")),
-            "builder": it.get("kaptBcompany", "") or "",
-            "developer": it.get("kaptAcompany", "") or "",
-            "useDate": str(it.get("kaptUsedate", "") or ""),
-            "dongCount": it.get("kaptDongCnt", ""),
-            "infoDate": today.isoformat(),
-        })
-        fetched += 1
-        time.sleep(0.05)
-    print(f"기본 정보 갱신 {fetched}개")
+            try:
+                code, it = fut.result()
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                continue
+            if not it:
+                continue
+            if fetched == 0:
+                print("기본 정보 응답 항목:", ", ".join(sorted(it.keys())), flush=True)
+            db[code].update({
+                "households": to_int(it.get("kaptdaCnt") or it.get("hoCnt")),
+                "builder": it.get("kaptBcompany", "") or "",
+                "developer": it.get("kaptAcompany", "") or "",
+                "useDate": str(it.get("kaptUsedate", "") or ""),
+                "dongCount": it.get("kaptDongCnt", ""),
+                "infoDate": today.isoformat(),
+            })
+            fetched += 1
+            if fetched % 50 == 0:
+                print(f"  {fetched}/{len(todo)}", flush=True)
+                OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"기본 정보 갱신 {fetched}개, 실패 {failed}개, 남은 {len(todo) - fetched - failed}개", flush=True)
     OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
