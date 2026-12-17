@@ -204,14 +204,19 @@ def main():
     f = cfg["filters"]
     rides = {k: v for k, v in areas["station_to_yangjae_min"].items() if not k.startswith("_")}
     lawd_to_gu = areas["districts"]
-    this_year = date.today().year
-    cutoff = (date.today() - timedelta(days=30 * f["recent_months_for_price"])).isoformat()
+    # AS_OF=YYYY-MM-DD 로 실행하면 그날까지의 거래만으로 계산(과거 후보 목록 재현용, 결과 파일은 쓰지 않음)
+    as_of = os.environ.get("AS_OF")
+    today_d = date.fromisoformat(as_of) if as_of else date.today()
+    this_year = today_d.year
+    cutoff = (today_d - timedelta(days=30 * f["recent_months_for_price"])).isoformat()
 
     trades = []
     for p in sorted((ROOT / "data" / "trades").glob("*.json")):
         gu = lawd_to_gu.get(p.stem.split("_")[0])
         for t in load_json(p, []):
             if t.get("cancelled") or not t.get("price"):
+                continue
+            if as_of and t["date"] > as_of:
                 continue
             t["gu"] = gu
             trades.append(t)
@@ -356,6 +361,10 @@ def main():
         items.append(item)
 
     items.sort(key=lambda i: -i["total"])
+    if as_of:
+        json.dump({"items": [{k: i[k] for k in ("id", "aptNm", "gu", "umdNm", "area", "pyeong")} for i in items], "why": why},
+                  sys.stdout, ensure_ascii=False)
+        return
     recent_drops = track_drops(items, why)
 
     latest_trade = max(t["date"] for t in trades)

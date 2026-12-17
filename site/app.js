@@ -169,7 +169,7 @@
     document.getElementById("dropList").innerHTML = ds.length
       ? `<ul class="drops">${ds.slice(0, 15).map(row).join("")}</ul>` +
         (ds.length > 15 ? `<details class="more"><summary>${ds.length - 15}곳 더 보기</summary><ul class="drops">${ds.slice(15).map(row).join("")}</ul></details>` : "")
-      : `<p class="small">최근 3개월 동안 후보에서 빠진 단지가 없어요. (2026-12-17부터 기록)</p>`;
+      : `<p class="small">최근 3개월 동안 후보에서 빠진 단지가 없어요.</p>`;
   })();
 
   render();
