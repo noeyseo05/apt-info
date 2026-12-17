@@ -118,32 +118,46 @@ def build_complex_index(complexes):
     return idx
 
 
+def core(name, dong):
+    """비교용 핵심 이름: 동 이름, 차수 표기, 흔한 접두어를 뺀다. '삼성래미안2' -> '래미안2', '래미안상도2차' -> '래미안2'"""
+    n = norm(name)
+    stem = re.sub(r"(\d+가)?동$|\d*동$|\d+가$", "", dong or "")
+    for w in filter(None, [stem, "삼성", "단지", "차", "제"]):
+        n = n.replace(w, "")
+    return n
+
+
 def match_complex(gu, dong, apt_name, build_year, idx, overrides):
+    key = f"{gu}|{dong}|{apt_name}"
+    if key in overrides:
+        return overrides[key]
     if apt_name in overrides:
         return overrides[apt_name]
-    n = norm(apt_name)
+    n, k = norm(apt_name), core(apt_name, dong)
     best, best_score = None, 0.0
-    for scope in ((gu, dong), (gu, None)):
-        for c in idx.get(scope, []):
-            cn = norm(c.get("name"))
-            if not cn:
-                continue
-            if cn == n:
-                sc = 1.0
-            elif n in cn or cn in n:
-                sc = 0.85
-            else:
-                sc = difflib.SequenceMatcher(None, n, cn).ratio()
-            y = c.get("useDate", "")[:4]
-            if y.isdigit() and build_year and abs(int(y) - build_year) <= 1:
-                sc += 0.1
-            if scope[1] is None:
-                sc -= 0.1  # 동이 다르면 감점
-            if sc > best_score:
-                best, best_score = c, sc
-        if best_score >= 0.9:
-            break
-    return best if best_score >= 0.75 else None
+    # 1) 같은 동 안에서 이름 유사도로 찾기
+    for c in idx.get((gu, dong), []):
+        cn, ck = norm(c.get("name")), core(c.get("name"), dong)
+        if not cn:
+            continue
+        if cn == n or (ck and ck == k):
+            sc = 1.0
+        elif n in cn or cn in n:
+            sc = 0.85
+        else:
+            sc = max(difflib.SequenceMatcher(None, n, cn).ratio(), difflib.SequenceMatcher(None, k, ck).ratio())
+        y = (c.get("useDate") or "")[:4]
+        if y.isdigit() and build_year:
+            sc += 0.1 if abs(int(y) - build_year) <= 1 else -0.1
+        if sc > best_score:
+            best, best_score = c, sc
+    if best_score >= 0.75:
+        return best
+    # 2) 동이 다르게 적힌 경우: 이름이 완전히 같을 때만 인정
+    for c in idx.get((gu, None), []):
+        if norm(c.get("name")) == n:
+            return c
+    return None
 
 
 def builder_grade(builder, cfg):
@@ -245,9 +259,12 @@ def main():
         cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
         households = cx.get("households") if cx else None
         builder = cx.get("builder") if cx else None
-        if has_info and (households or 0) < f["min_households"]:
-            excluded["400세대 미만" if households else "단지 정보 없음(대부분 150세대 미만 소규모)"] += 1
+        if has_info and not cx:
+            excluded["단지 정보 없음(대부분 150세대 미만 소규모)"] += 1
             continue
+        if households is not None and households < f["min_households"]:
+            excluded["400세대 미만"] += 1
+            continue  # 연결은 됐지만 세대수를 아직 못 받은 단지는 "?"로 남겨 둔다
         kind = cx.get("kind") if cx else None
         parking = round(cx["parking"] / households, 2) if cx and cx.get("parking") and households else None
         far = cx.get("far") if cx else None

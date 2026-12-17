@@ -1,3 +1,17 @@
+(function guidePopup() {
+  const dlg = document.getElementById("guide");
+  const open = () => { dlg.showModal(); dlg.querySelector(".g-body").scrollTop = 0; };
+  const close = () => { dlg.close(); localStorage.setItem("guideSeen", "1"); };
+  document.getElementById("guideOpen").addEventListener("click", open);
+  document.getElementById("guideClose").addEventListener("click", close);
+  dlg.addEventListener("cancel", () => localStorage.setItem("guideSeen", "1"));  // Esc 키
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });  // 바깥 영역 클릭
+  dlg.querySelectorAll(".toc a").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault(); dlg.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: "smooth" });
+  }));
+  if (!localStorage.getItem("guideSeen")) open();  // 처음 방문하면 자동으로 띄움
+})();
+
 (async function () {
   const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
   const GU_COLOR = { "마포구": "--series-1", "용산구": "--series-2", "성동구": "--series-3", "동작구": "--series-4" };
@@ -62,7 +76,21 @@
     }).join("")}</tr>`).join("") + "</tbody></table>";
 
   // ---- 후보 목록
-  const fGu = document.getElementById("fGu"), fSort = document.getElementById("fSort"), fQ = document.getElementById("fQ");
+  const fGu = document.getElementById("fGu"), fSort = document.getElementById("fSort"),
+    fDong = document.getElementById("fDong"), fApt = document.getElementById("fApt");
+  const uniq = (arr) => [...new Set(arr)].sort((a, b) => a.localeCompare(b, "ko"));
+  const fill = (sel, values) => {
+    const keep = sel.value;
+    sel.innerHTML = `<option value="">전체</option>` + values.map((v) => `<option>${esc(v)}</option>`).join("");
+    sel.value = values.includes(keep) ? keep : "";
+  };
+  // 구 → 동 → 단지 순서로 선택지를 좁힌다 (지금 후보에 있는 것만)
+  function refreshOptions() {
+    const inGu = items.filter((i) => !fGu.value || i.gu === fGu.value);
+    fill(fDong, uniq(inGu.map((i) => i.umdNm)));
+    const inDong = inGu.filter((i) => !fDong.value || i.umdNm === fDong.value);
+    fill(fApt, uniq(inDong.map((i) => i.aptNm)));
+  }
   Object.keys(data.district).forEach((g) => fGu.insertAdjacentHTML("beforeend", `<option>${g}</option>`));
   const listEl = document.getElementById("list");
   let selected = null;
@@ -76,9 +104,8 @@
   }
 
   function render() {
-    const q = fQ.value.trim();
     const key = fSort.value;
-    let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!q || (i.aptNm + i.umdNm).includes(q)));
+    let rows = items.filter((i) => (!fGu.value || i.gu === fGu.value) && (!fDong.value || i.umdNm === fDong.value) && (!fApt.value || i.aptNm === fApt.value));
     rows = rows.slice().sort((a, b) => key === "total" ? b.total - a.total : key === "age" ? a.age - b.age : a[key] - b[key]);
     listEl.innerHTML = rows.map((i) => `
       <article class="apt ${selected === i.id ? "sel" : ""}" data-id="${esc(i.id)}" tabindex="0">
@@ -103,8 +130,12 @@
         ${breakdown(i)}
       </article>`).join("") || `<p class="small">조건에 맞는 단지가 없습니다.</p>`;
   }
-  [fGu, fSort].forEach((el) => el.addEventListener("change", render));
-  fQ.addEventListener("input", render);
+  [fGu, fDong, fApt].forEach((el) => el.addEventListener("change", () => { refreshOptions(); render(); }));
+  fSort.addEventListener("change", render);
+  document.getElementById("fReset").addEventListener("click", () => {
+    fGu.value = fDong.value = fApt.value = ""; fSort.value = "total"; refreshOptions(); render();
+  });
+  refreshOptions();
   listEl.addEventListener("click", (e) => {
     const card = e.target.closest("[data-id]");
     if (card) showDetail(card.dataset.id);
