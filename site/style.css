@@ -108,3 +108,6 @@ a { color: var(--accent); }
 .gsec h3 { font-size: 14px; margin: 14px 0 4px; }
 .gsec p, .gsec li { line-height: 1.7; font-size: 14px; }
 .gsec ul { padding-left: 20px; margin: 4px 0; }
+.callout { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); vertical-align: 2px; }
+.filter-label { display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; color: var(--text-primary); padding-right: 6px; margin-right: 2px; border-right: 1px solid var(--border); }
+.filters { align-items: center; }
