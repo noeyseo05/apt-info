@@ -175,8 +175,11 @@
     const ws = data.watch || [], W = cfg.watch || {}, F = cfg.filters;
     document.getElementById("watchNote").textContent =
       `${["서초구", "송파구", "동작구", "마포구", "용산구", "성동구"].join("·")} · 1년 전(9~15개월 전) 중개거래 중위가 대비 최근 3개월 중위가가 ${W.min_drop_pct ?? 5}% 이상 내린 단지·평형 (양쪽 모두 ${W.min_trades ?? 2}건 이상) · 조건: 전용 ${F.min_area_m2}㎡ 이상, ${F.min_households}세대 이상, 주차 ${F.min_parking_per_household}대/세대 이상, ${F.max_age_years}년 이내`;
+    // 중위가를 낸 거래들의 기간: 같은 날이면 하나, 아니면 처음~끝 (YY.MM.DD)
+    const fd = (d) => d.slice(2).replace(/-/g, ".");
+    const span = (r) => !r ? "" : r[0] === r[1] ? fd(r[0]) : `${fd(r[0])}~${fd(r[1])}`;
     const row = (w) => `<li data-id="${esc(w.id)}" tabindex="0"><span class="dr-name"><b>${esc(w.aptNm)}</b> <span class="small">${w.pyeong}평 · ${esc(w.gu)} ${esc(w.umdNm)}</span></span>` +
-      `<span class="wt-chg"><span class="small">${won(w.basePrice)} →</span> ${won(w.recentPrice)} <b>${w.change}%</b></span>` +
+      `<span class="wt-chg"><span class="small">${won(w.basePrice)} <span class="wt-d">${span(w.baseDates)}</span> →</span> <span>${won(w.recentPrice)} <span class="wt-d">${span(w.recentDates)}</span></span> <b class="wt-pct-in">${w.change}%</b></span><b class="wt-pct">${w.change}%</b>` +
       `<span class="small wt-meta">${w.households ? w.households.toLocaleString() + "세대" : "세대수 ?"} · 주차 ${w.parkingPerHousehold ?? "?"} · ${w.age}년차</span></li>`;
     const el = document.getElementById("watchList");
     el.innerHTML = ws.length ? `<ul class="drops watch">${ws.map(row).join("")}</ul>` : `<p class="small">지금은 조건에 맞는 곳이 없어요.</p>`;

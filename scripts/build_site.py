@@ -199,8 +199,9 @@ def build_watch(all_trades, areas, cfg, cidx, overrides):
             continue
         mark_suspicious(ts, f["suspicious_ratio"])
         market = [t for t in ts if not is_direct(t) and not t.get("suspicious")]
-        rec = [t["price"] for t in market if t["date"] >= recent_from]
-        base = [t["price"] for t in market if base_from <= t["date"] <= base_to]
+        rec_t = [t for t in market if t["date"] >= recent_from]
+        base_t = [t for t in market if base_from <= t["date"] <= base_to]
+        rec, base = [t["price"] for t in rec_t], [t["price"] for t in base_t]
         if len(rec) < min_n or len(base) < min_n:
             continue
         rm, bm = statistics.median(rec), statistics.median(base)
@@ -222,7 +223,8 @@ def build_watch(all_trades, areas, cfg, cidx, overrides):
             "id": f"w{cid}_{area_i}", "gu": last["gu"], "umdNm": last["umdNm"], "jibun": last["jibun"], "aptNm": last["aptNm"],
             "area": area, "pyeong": round(area / 3.3058, 1), "buildYear": last["buildYear"], "age": age,
             "households": households, "parkingPerHousehold": parking, "builder": cx.get("builder") if cx else None,
-            "basePrice": int(bm), "baseN": len(base), "recentPrice": int(rm), "recentN": len(rec), "change": change,
+            "basePrice": int(bm), "baseN": len(base), "baseDates": [base_t[0]["date"], base_t[-1]["date"]] if base_t else None,
+            "recentDates": [rec_t[0]["date"], rec_t[-1]["date"]] if rec_t else None, "recentPrice": int(rm), "recentN": len(rec), "change": change,
             "price": market[-1]["price"], "priceDate": market[-1]["date"],
             "recentCount": len(recent12), "recentMedian": int(statistics.median(t["price"] for t in recent12)) if recent12 else None,
             "locSource": "-", "monthly": monthly(market),
