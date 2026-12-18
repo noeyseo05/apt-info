@@ -2,7 +2,7 @@
   "_note": "가산점 기준. 대화하면서 계속 조정합니다. 총점 100점 만점.",
   "filters": {
     "max_price_manwon": 165000,
-    "min_area_m2": 50,
+    "min_area_m2": 59,
     "max_area_m2": null,
     "max_commute_min": 90,
     "max_age_years": 23,

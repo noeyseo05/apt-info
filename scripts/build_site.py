@@ -258,6 +258,7 @@ def main():
         last = ts[-1]
         area = round(statistics.median(t["area"] for t in ts), 2)
         if area < f["min_area_m2"] or (f["max_area_m2"] and area > f["max_area_m2"]):
+            why[gid] = f"전용 {f['min_area_m2']}㎡ 미만 ({area}㎡)" if area < f["min_area_m2"] else f"전용 {f['max_area_m2']}㎡ 초과 ({area}㎡)"
             continue  # 평형 조건 밖은 집계하지 않음
         # 직거래는 가족 간 거래 등 시세와 동떨어진 경우가 많아 가격 판단에서 뺀다(그래프에는 따로 표시)
         mark_suspicious(ts, f["suspicious_ratio"])
