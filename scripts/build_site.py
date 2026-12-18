@@ -176,6 +176,67 @@ def monthly(trades):
     return [{"m": m, "median": int(statistics.median(v)), "n": len(v)} for m, v in sorted(by.items())]
 
 
+def build_watch(all_trades, areas, cfg, cidx, overrides):
+    """눈여겨 볼 부동산: 1년 전(9~15개월 전) 대비 최근 3개월 중개거래 중위가가 5% 이상 내린 단지·평형.
+    가격 상한은 없고 평수·주차·연식·세대수 조건만 적용한다."""
+    f, wcfg = cfg["filters"], cfg.get("watch", {})
+    gus = set(areas.get("watch_gus", []))
+    today_d = date.fromisoformat(os.environ["AS_OF"]) if os.environ.get("AS_OF") else date.today()
+    iso = lambda days: (today_d - timedelta(days=days)).isoformat()
+    recent_from = iso(wcfg.get("recent_days", 91))
+    base_from, base_to = iso(wcfg.get("base_from_days", 455)), iso(wcfg.get("base_to_days", 275))
+    min_n, min_drop = wcfg.get("min_trades", 2), wcfg.get("min_drop_pct", 5)
+    groups = defaultdict(list)
+    for t in all_trades:
+        if t["gu"] in gus:
+            groups[(t.get("aptSeq") or f"{t['gu']}|{t['umdNm']}|{t['aptNm']}", int(t["area"]))].append(t)
+    out = []
+    for (cid, area_i), ts in groups.items():
+        ts.sort(key=lambda t: t["date"])
+        last = ts[-1]
+        area = round(statistics.median(t["area"] for t in ts), 2)
+        if area < f["min_area_m2"] or (f["max_area_m2"] and area > f["max_area_m2"]):
+            continue
+        mark_suspicious(ts, f["suspicious_ratio"])
+        market = [t for t in ts if not is_direct(t) and not t.get("suspicious")]
+        rec = [t["price"] for t in market if t["date"] >= recent_from]
+        base = [t["price"] for t in market if base_from <= t["date"] <= base_to]
+        if len(rec) < min_n or len(base) < min_n:
+            continue
+        rm, bm = statistics.median(rec), statistics.median(base)
+        change = round((rm / bm - 1) * 100, 1)
+        if change > -min_drop:
+            continue
+        age = this_year_of(today_d) - last["buildYear"] if last["buildYear"] else 99
+        if age > f["max_age_years"]:
+            continue
+        cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
+        households = cx.get("households") if cx else None
+        if households is not None and households < f["min_households"]:
+            continue
+        parking = round(cx["parking"] / households, 2) if cx and cx.get("parking") and households else None
+        if parking is not None and parking < f["min_parking_per_household"]:
+            continue
+        recent12 = [t for t in market if t["date"] >= iso(30 * f["recent_months_for_price"])]
+        out.append({
+            "id": f"w{cid}_{area_i}", "gu": last["gu"], "umdNm": last["umdNm"], "jibun": last["jibun"], "aptNm": last["aptNm"],
+            "area": area, "pyeong": round(area / 3.3058, 1), "buildYear": last["buildYear"], "age": age,
+            "households": households, "parkingPerHousehold": parking, "builder": cx.get("builder") if cx else None,
+            "basePrice": int(bm), "baseN": len(base), "recentPrice": int(rm), "recentN": len(rec), "change": change,
+            "price": market[-1]["price"], "priceDate": market[-1]["date"],
+            "recentCount": len(recent12), "recentMedian": int(statistics.median(t["price"] for t in recent12)) if recent12 else None,
+            "locSource": "-", "monthly": monthly(market),
+            "trades": [{"d": t["date"], "p": t["price"], "f": t["floor"], "a": t["area"], "direct": is_direct(t), "sus": bool(t.get("suspicious"))} for t in ts[-30:]],
+            "suspiciousCount": sum(1 for t in ts if t.get("suspicious")),
+        })
+    out.sort(key=lambda w: w["change"])
+    return out
+
+
+def this_year_of(d):
+    return d.year
+
+
 DROP_STATE = ROOT / "data" / "candidate_state.json"
 DROP_KEEP_DAYS = 90
 
@@ -206,6 +267,8 @@ def main():
     f = cfg["filters"]
     rides = {k: v for k, v in areas["station_to_yangjae_min"].items() if not k.startswith("_")}
     lawd_to_gu = areas["districts"]
+    watch_districts = {k: v for k, v in areas.get("watch_districts", {}).items() if not k.startswith("_")}
+    all_gu = {**lawd_to_gu, **watch_districts}
     dong_filter = {k: v for k, v in areas.get("dong_filter", {}).items() if not k.startswith("_")}
     # AS_OF=YYYY-MM-DD 로 실행하면 그날까지의 거래만으로 계산(과거 후보 목록 재현용, 결과 파일은 쓰지 않음)
     as_of = os.environ.get("AS_OF")
@@ -215,7 +278,9 @@ def main():
 
     trades = []
     for p in sorted((ROOT / "data" / "trades").glob("*.json")):
-        gu = lawd_to_gu.get(p.stem.split("_")[0])
+        gu = all_gu.get(p.stem.split("_")[0])
+        if gu is None:
+            continue
         for t in load_json(p, []):
             if t.get("cancelled") or not t.get("price"):
                 continue
@@ -227,6 +292,9 @@ def main():
             trades.append(t)
     if not trades:
         sys.exit("data/trades 에 데이터가 없습니다. fetch_trades.py 를 먼저 실행하세요.")
+    all_trades = trades
+    main_gus = set(lawd_to_gu.values())
+    trades = [t for t in all_trades if t["gu"] in main_gus]
 
     # 구별 추세(59~85㎡)
     district = {}
@@ -369,6 +437,7 @@ def main():
         items.append(item)
 
     items.sort(key=lambda i: -i["total"])
+    watch = build_watch(all_trades, areas, cfg, cidx, overrides)
     if as_of:
         json.dump({"items": [{k: i[k] for k in ("id", "aptNm", "gu", "umdNm", "area", "pyeong")} for i in items], "why": why},
                   sys.stdout, ensure_ascii=False)
@@ -386,6 +455,7 @@ def main():
         "district": district,
         "items": items,
         "recentDrops": recent_drops,
+        "watch": watch,
     }
     (ROOT / "site" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(f"후보 {len(items)}개 (거래 {len(trades)}건, 최신 거래일 {latest_trade}), 제외: {dict(excluded)}")

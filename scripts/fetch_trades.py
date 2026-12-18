@@ -94,7 +94,7 @@ def main():
     ms = list(months(MONTHS_BACK))
     recent = set(ms[:RECENT_REFRESH])
     failures = 0
-    for lawd, gu in areas["districts"].items():
+    for lawd, gu in {**areas["districts"], **{k: v for k, v in areas.get("watch_districts", {}).items() if not k.startswith("_")}}.items():
         for ymd in ms:
             f = OUT / f"{lawd}_{ymd}.json"
             if f.exists() and ymd not in recent:

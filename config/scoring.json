@@ -134,5 +134,13 @@
   "trend_area_m2": [
     59,
     85
-  ]
+  ],
+  "watch": {
+    "_comment": "눈여겨 볼 부동산: 1년 전(9~15개월 전) 대비 최근 3개월 중위가 하락률",
+    "min_drop_pct": 5,
+    "recent_days": 91,
+    "base_from_days": 455,
+    "base_to_days": 275,
+    "min_trades": 2
+  }
 }

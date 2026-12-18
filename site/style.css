@@ -193,3 +193,14 @@ details.more[open] > summary { margin-bottom: 8px; }
 }
 .dr-date-s { font-size: 10.5px; }
 .dr-pr { white-space: nowrap; }
+
+/* 눈여겨 볼 부동산 */
+.watch li { cursor: pointer; grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr); }
+.watch li:hover { background: var(--row-hover); }
+.wt-chg { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wt-chg b { color: #2a6fd6; margin-left: 4px; }
+.wt-meta { text-align: right; }
+@media (max-width: 760px) {
+  .watch li { grid-template-columns: minmax(0, 1fr); }
+  .wt-meta { text-align: left; }
+}

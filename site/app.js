@@ -170,6 +170,20 @@
       : `<p class="small">최근 3개월 동안 후보에서 빠진 단지가 없어요.</p>`;
   })();
 
+  // ---- 눈여겨 볼 부동산
+  (function watch() {
+    const ws = data.watch || [], W = cfg.watch || {}, F = cfg.filters;
+    document.getElementById("watchNote").textContent =
+      `${["서초구", "송파구", "동작구", "마포구", "용산구", "성동구"].join("·")} · 1년 전(9~15개월 전) 중개거래 중위가 대비 최근 3개월 중위가가 ${W.min_drop_pct ?? 5}% 이상 내린 단지·평형 (양쪽 모두 ${W.min_trades ?? 2}건 이상) · 조건: 전용 ${F.min_area_m2}㎡ 이상, ${F.min_households}세대 이상, 주차 ${F.min_parking_per_household}대/세대 이상, ${F.max_age_years}년 이내`;
+    const row = (w) => `<li data-id="${esc(w.id)}" tabindex="0"><span class="dr-name"><b>${esc(w.aptNm)}</b> <span class="small">${w.pyeong}평 · ${esc(w.gu)} ${esc(w.umdNm)}</span></span>` +
+      `<span class="wt-chg"><span class="small">${won(w.basePrice)} →</span> ${won(w.recentPrice)} <b>${w.change}%</b></span>` +
+      `<span class="small wt-meta">${w.households ? w.households.toLocaleString() + "세대" : "세대수 ?"} · 주차 ${w.parkingPerHousehold ?? "?"} · ${w.age}년차</span></li>`;
+    const el = document.getElementById("watchList");
+    el.innerHTML = ws.length ? `<ul class="drops watch">${ws.map(row).join("")}</ul>` : `<p class="small">지금은 조건에 맞는 곳이 없어요.</p>`;
+    el.addEventListener("click", (e) => { const r = e.target.closest("[data-id]"); if (r) showDetail(r.dataset.id); });
+    el.addEventListener("keydown", (e) => { const r = e.target.closest("[data-id]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showDetail(r.dataset.id); } });
+  })();
+
   render();
   if (location.hash.length > 1) setTimeout(() => showDetail(decodeURIComponent(location.hash.slice(1))), 0);
 
@@ -180,7 +194,7 @@
   // ---- 상세
   let detailChart;
   function showDetail(id) {
-    const i = items.find((x) => x.id === id);
+    const i = items.find((x) => x.id === id) || (data.watch || []).find((x) => x.id === id);
     if (!i) return;
     selected = id; render();
     history.replaceState(null, "", "#" + encodeURIComponent(id));
@@ -196,6 +210,11 @@
     document.getElementById("dMeta").textContent =
       `${i.gu} ${i.umdNm} ${i.jibun} · ${i.buildYear}년 준공 · 최근 ${cfg.filters.recent_months_for_price}개월 중개거래 ${i.recentCount}건, 중위 ${won(i.recentMedian)} · 위치 정보: ${i.locSource}`;
     const w = cfg.weights;
+    if (!i.scores) {  // 눈여겨 볼 부동산: 점수 대신 하락 정보
+      document.getElementById("dMeta").textContent = `${i.gu} ${i.umdNm} ${i.jibun} · ${i.buildYear}년 준공 · 최근 ${cfg.filters.recent_months_for_price}개월 중개거래 ${i.recentCount}건`;
+      document.getElementById("dScores").innerHTML =
+        `<span class="chip">1년 전 중위 <b>${won(i.basePrice)}</b> (${i.baseN}건)</span><span class="chip">최근 3개월 중위 <b>${won(i.recentPrice)}</b> (${i.recentN}건)</span><span class="chip">변동 <b>${i.change}%</b></span>`;
+    } else
     document.getElementById("dScores").innerHTML =
       Object.entries(i.scores).map(([k, v]) => `<span class="chip">${w[k].label} <b>${v}</b>/${w[k].max}</span>`).join("") +
       `<span class="chip">총점 <b>${i.total}</b>/100</span>`;

@@ -108,7 +108,7 @@ def main():
     # 1) 시군구별 단지 목록
     try:
         list_ep = None
-        for sgg, gu in areas["districts"].items():
+        for sgg, gu in {**areas["districts"], **{k: v for k, v in areas.get("watch_districts", {}).items() if not k.startswith("_")}}.items():
             page, n = 1, 0
             while True:
                 if list_ep is None:
