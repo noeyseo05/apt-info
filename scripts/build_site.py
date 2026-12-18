@@ -206,6 +206,7 @@ def main():
     f = cfg["filters"]
     rides = {k: v for k, v in areas["station_to_yangjae_min"].items() if not k.startswith("_")}
     lawd_to_gu = areas["districts"]
+    dong_filter = {k: v for k, v in areas.get("dong_filter", {}).items() if not k.startswith("_")}
     # AS_OF=YYYY-MM-DD 로 실행하면 그날까지의 거래만으로 계산(과거 후보 목록 재현용, 결과 파일은 쓰지 않음)
     as_of = os.environ.get("AS_OF")
     today_d = date.fromisoformat(as_of) if as_of else date.today()
@@ -218,6 +219,8 @@ def main():
         for t in load_json(p, []):
             if t.get("cancelled") or not t.get("price"):
                 continue
+            if gu in dong_filter and t.get("umdNm") not in dong_filter[gu]:
+                continue  # 일부 동만 보는 구(예: 강서구 마곡동)
             if as_of and t["date"] > as_of:
                 continue
             t["gu"] = gu

@@ -101,6 +101,7 @@ def main():
     if not key:
         sys.exit("MOLIT_API_KEY 환경변수가 없습니다.")
     areas = json.loads((ROOT / "config" / "areas.json").read_text(encoding="utf-8"))
+    dong_filter = {k: v for k, v in areas.get("dong_filter", {}).items() if not k.startswith("_")}
     db = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     today = date.today()
 
@@ -118,6 +119,8 @@ def main():
                     code = it.get("kaptCode")
                     if not code:
                         continue
+                    if gu in dong_filter and (it.get("as3") or it.get("as4") or "") not in dong_filter[gu]:
+                        continue  # 일부 동만 보는 구는 그 동 단지만
                     rec = db.setdefault(code, {})
                     rec.update({"kaptCode": code, "name": it.get("kaptName", ""), "gu": gu,
                                 "dong": it.get("as3") or it.get("as4") or "", "bjdCode": str(it.get("bjdCode", ""))})
