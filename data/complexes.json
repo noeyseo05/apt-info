@@ -13561,7 +13561,9 @@
   "dongCount": "5",
   "kind": "아파트",
   "addr": "서울특별시 서초구 서초동 1346 서초현대1,2차",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": null,
+  "farChecked": true
  },
  "A13788003": {
   "kaptCode": "A13788003",
@@ -13844,7 +13846,9 @@
   "addr": "서울특별시 송파구 잠실동 187-10 잠실 센트럴파크",
   "infoDate": "2026-12-19",
   "parking": 136,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 678.0,
+  "farChecked": true
  },
  "A10023599": {
   "kaptCode": "A10023599",
@@ -13861,7 +13865,9 @@
   "addr": "서울특별시 송파구 잠실동 208-4 잠실엘타워",
   "infoDate": "2026-12-19",
   "parking": 86,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 599.5,
+  "farChecked": true
  },
  "A10027523": {
   "kaptCode": "A10027523",
@@ -13897,7 +13903,9 @@
   "dongCount": "35",
   "kind": "아파트",
   "addr": "서울특별시 송파구 잠실동 44 잠실레이크팰리스",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": 273.3,
+  "farChecked": true
  },
  "A13822002": {
   "kaptCode": "A13822002",
@@ -13933,7 +13941,9 @@
   "addr": "서울특별시 송파구 잠실동 22 잠실리센츠",
   "infoDate": "2026-12-19",
   "parking": 7876,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 275.2,
+  "farChecked": true
  },
  "A13822004": {
   "kaptCode": "A13822004",
@@ -14026,7 +14036,9 @@
   "addr": "서울특별시 송파구 잠실동 320 잠실우성4차",
   "infoDate": "2026-12-19",
   "parking": 568,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13879102": {
   "kaptCode": "A13879102",
@@ -14442,7 +14454,9 @@
   "addr": "서울특별시 송파구 풍납동 391 풍납극동",
   "infoDate": "2026-12-19",
   "parking": 268,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13804002": {
   "kaptCode": "A13804002",
@@ -14478,7 +14492,9 @@
   "dongCount": "3",
   "kind": "아파트",
   "addr": "서울특별시 송파구 풍납동 509 풍납시티극동",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": 283.3,
+  "farChecked": true
  },
  "A13804004": {
   "kaptCode": "A13804004",
@@ -14495,7 +14511,9 @@
   "dongCount": "6",
   "kind": "아파트",
   "addr": "서울특별시 송파구 풍납동 413-1 풍납현대",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": 250.0,
+  "farChecked": true
  },
  "A13804206": {
   "kaptCode": "A13804206",
@@ -14550,7 +14568,9 @@
   "addr": "서울특별시 송파구 풍납동 506 풍납동아한가람",
   "infoDate": "2026-12-19",
   "parking": 668,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 342.7,
+  "farChecked": true
  },
  "A13887403": {
   "kaptCode": "A13887403",
@@ -14586,7 +14606,9 @@
   "addr": "서울특별시 송파구 풍납동 260 풍납 현대리버빌1차",
   "infoDate": "2026-12-19",
   "parking": 633,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 276.8,
+  "farChecked": true
  },
  "A13887702": {
   "kaptCode": "A13887702",
@@ -14641,7 +14663,9 @@
   "addr": "서울특별시 송파구 송파동 171- 잠실더샵루벤",
   "infoDate": "2026-12-19",
   "parking": 398,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 428.4,
+  "farChecked": true
  },
  "A10021504": {
   "kaptCode": "A10021504",
@@ -14810,7 +14834,9 @@
   "addr": "서울특별시 송파구 송파동 163-14 송파현대1차",
   "infoDate": "2026-12-19",
   "parking": 245,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 352.4,
+  "farChecked": true
  },
  "A13885303": {
   "kaptCode": "A13885303",
@@ -14827,7 +14853,9 @@
   "addr": "서울특별시 송파구 송파동 161 송파미성",
   "infoDate": "2026-12-19",
   "parking": 289,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13885304": {
   "kaptCode": "A13885304",
@@ -14844,7 +14872,9 @@
   "dongCount": "10",
   "kind": "아파트",
   "addr": "서울특별시 송파구 송파동 151 송파한양2차",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": null,
+  "farChecked": true
  },
  "A13885306": {
   "kaptCode": "A13885306",
@@ -15203,7 +15233,9 @@
   "dongCount": "2",
   "kind": "아파트",
   "addr": "서울특별시 송파구 가락동 120-4 가락우성2차아파트",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": 397.9,
+  "farChecked": true
  },
  "A13880603": {
   "kaptCode": "A13880603",
@@ -15277,7 +15309,9 @@
   "addr": "서울특별시 송파구 가락동 165 가락래미안파크팰리스",
   "infoDate": "2026-12-19",
   "parking": 1209,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 249.8,
+  "farChecked": true
  },
  "A13881103": {
   "kaptCode": "A13881103",
@@ -15294,7 +15328,9 @@
   "dongCount": "9",
   "kind": "아파트",
   "addr": "서울특별시 송파구 가락동 176 삼환가락",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "far": null,
+  "farChecked": true
  },
  "A13895501": {
   "kaptCode": "A13895501",
@@ -15349,7 +15385,9 @@
   "addr": "서울특별시 송파구 가락동 78-1 한화오벨리스크",
   "infoDate": "2026-12-19",
   "parking": 288,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 746.8,
+  "farChecked": true
  },
  "A10022030": {
   "kaptCode": "A10022030",
@@ -15385,7 +15423,9 @@
   "addr": "서울특별시 송파구 문정동 656 힐스테이트 e편한세상 문정아파트",
   "infoDate": "2026-12-20",
   "parking": 1427,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 246.5,
+  "farChecked": true
  },
  "A10022621": {
   "kaptCode": "A10022621",
@@ -15402,7 +15442,9 @@
   "addr": "서울특별시 송파구 문정동 55-6 문정동마에스트로청년주택",
   "infoDate": "2026-12-20",
   "parking": 224,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 786.1,
+  "farChecked": true
  },
  "A10022995": {
   "kaptCode": "A10022995",
@@ -15419,7 +15461,9 @@
   "addr": "서울특별시 송파구 문정동 58 문정동현대2차아파트",
   "infoDate": "2026-12-20",
   "parking": 80,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 314.0,
+  "farChecked": true
  },
  "A10024172": {
   "kaptCode": "A10024172",
@@ -15436,7 +15480,9 @@
   "addr": "서울특별시 송파구 문정동 62-5 문정현대아파트",
   "infoDate": "2026-12-20",
   "parking": 85,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 399.7,
+  "farChecked": true
  },
  "A10027346": {
   "kaptCode": "A10027346",
@@ -15453,7 +15499,9 @@
   "addr": "서울특별시 송파구 문정동 618 파크하비오푸르지오아파트",
   "infoDate": "2026-12-20",
   "parking": 1401,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 599.3,
+  "farChecked": true
  },
  "A13820001": {
   "kaptCode": "A13820001",
@@ -15462,7 +15510,17 @@
   "dong": "문정동",
   "bjdCode": "1171010800",
   "parking": 175,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 300,
+  "builder": "(주)대우건설",
+  "developer": "(주)대우",
+  "useDate": "20020813",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 문정동 117 문정3차푸르지오",
+  "infoDate": "2026-12-21",
+  "far": 341.2,
+  "farChecked": true
  },
  "A13820002": {
   "kaptCode": "A13820002",
@@ -15479,7 +15537,9 @@
   "addr": "서울특별시 송파구 문정동 146 문정세양청마루",
   "infoDate": "2026-12-20",
   "parking": 126,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 251.1,
+  "farChecked": true
  },
  "A13820004": {
   "kaptCode": "A13820004",
@@ -15488,7 +15548,17 @@
   "dong": "문정동",
   "bjdCode": "1171010800",
   "parking": 340,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 800,
+  "builder": "현대산업개발",
+  "developer": "한국도시개발(주)",
+  "useDate": "19841114",
+  "dongCount": "8",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 문정동 3 가락1차현대아파트",
+  "infoDate": "2026-12-21",
+  "far": null,
+  "farChecked": true
  },
  "A13820005": {
   "kaptCode": "A13820005",
@@ -15497,7 +15567,17 @@
   "dong": "문정동",
   "bjdCode": "1171010800",
   "parking": 453,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 1090,
+  "builder": "건영",
+  "developer": "7개주택조합연합",
+  "useDate": "19961010",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 문정동 72-3 문정건영",
+  "infoDate": "2026-12-21",
+  "far": 254.7,
+  "farChecked": true
  },
  "A13820006": {
   "kaptCode": "A13820006",
@@ -15514,7 +15594,9 @@
   "addr": "서울특별시 송파구 문정동 1 문정래미안",
   "infoDate": "2026-12-20",
   "parking": 3258,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 292.9,
+  "farChecked": true
  },
  "A13820007": {
   "kaptCode": "A13820007",
@@ -15531,7 +15613,9 @@
   "addr": "서울특별시 송파구 문정동 145 문정시영",
   "infoDate": "2026-12-20",
   "parking": 537,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13820201": {
   "kaptCode": "A13820201",
@@ -15548,7 +15632,9 @@
   "addr": "서울특별시 송파구 문정동 150 올림픽훼밀리타운",
   "infoDate": "2026-12-20",
   "parking": 4245,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13882401": {
   "kaptCode": "A13882401",
@@ -15563,7 +15649,11 @@
   "dongCount": "2",
   "kind": "아파트",
   "addr": "서울특별시 송파구 문정동 19 문정푸르지오2차",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "parking": 188,
+  "parkingChecked": true,
+  "far": 345.1,
+  "farChecked": true
  },
  "A13882402": {
   "kaptCode": "A13882402",
@@ -15597,7 +15687,11 @@
   "dongCount": "1",
   "kind": "아파트",
   "addr": "서울특별시 송파구 장지동 842-1 송파 해링턴타워",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "parking": 0,
+  "parkingChecked": true,
+  "far": 500.0,
+  "farChecked": true
  },
  "A10023296": {
   "kaptCode": "A10023296",
@@ -15614,7 +15708,9 @@
   "addr": "서울특별시 송파구 장지동 855 송파파인타운12단지",
   "infoDate": "2026-12-20",
   "parking": 169,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 197.7,
+  "farChecked": true
  },
  "A10023897": {
   "kaptCode": "A10023897",
@@ -15631,7 +15727,9 @@
   "addr": "서울특별시 송파구 장지동 896 위례중앙푸르지오아파트",
   "infoDate": "2026-12-20",
   "parking": 453,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 260.0,
+  "farChecked": true
  },
  "A10026682": {
   "kaptCode": "A10026682",
@@ -15686,7 +15784,9 @@
   "addr": "서울특별시 송파구 장지동 884 위례2차아이파크아파트",
   "infoDate": "2026-12-20",
   "parking": 873,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 300.0,
+  "farChecked": true
  },
  "A10027632": {
   "kaptCode": "A10027632",
@@ -15703,7 +15803,9 @@
   "addr": "서울특별시 송파구 장지동 895 송파 와이즈더샵",
   "infoDate": "2026-12-20",
   "parking": 631,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 274.8,
+  "farChecked": true
  },
  "A10027744": {
   "kaptCode": "A10027744",
@@ -15720,7 +15822,9 @@
   "addr": "서울특별시 송파구 장지동 894 위례아이파크아파트",
   "infoDate": "2026-12-20",
   "parking": 663,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 274.9,
+  "farChecked": true
  },
  "A10028086": {
   "kaptCode": "A10028086",
@@ -15737,7 +15841,9 @@
   "addr": "서울특별시 송파구 장지동 878 위례 송파푸르지오",
   "infoDate": "2026-12-20",
   "parking": 1103,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 209.9,
+  "farChecked": true
  },
  "A13821001": {
   "kaptCode": "A13821001",
@@ -15754,7 +15860,9 @@
   "addr": "서울특별시 송파구 장지동 837 송파파인타운4단지",
   "infoDate": "2026-12-20",
   "parking": 200,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 147.1,
+  "farChecked": true
  },
  "A13821002": {
   "kaptCode": "A13821002",
@@ -15771,7 +15879,9 @@
   "addr": "서울특별시 송파구 장지동 854 송파파인타운11단지",
   "infoDate": "2026-12-20",
   "parking": 363,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 199.2,
+  "farChecked": true
  },
  "A13821003": {
   "kaptCode": "A13821003",
@@ -15788,7 +15898,9 @@
   "addr": "서울특별시 송파구 장지동 845 송파파인타운5단지",
   "infoDate": "2026-12-20",
   "parking": 492,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 239.7,
+  "farChecked": true
  },
  "A13821004": {
   "kaptCode": "A13821004",
@@ -15805,7 +15917,9 @@
   "addr": "서울특별시 송파구 장지동 844 송파파인타운7단지",
   "infoDate": "2026-12-20",
   "parking": 579,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13821005": {
   "kaptCode": "A13821005",
@@ -15822,7 +15936,9 @@
   "addr": "서울특별시 송파구 장지동 856 송파파인타운10단지",
   "infoDate": "2026-12-20",
   "parking": 549,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 197.9,
+  "farChecked": true
  },
  "A13821006": {
   "kaptCode": "A13821006",
@@ -15839,7 +15955,9 @@
   "addr": "서울특별시 송파구 장지동 842 송파파인타운8단지",
   "infoDate": "2026-12-20",
   "parking": 705,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 238.7,
+  "farChecked": true
  },
  "A13821007": {
   "kaptCode": "A13821007",
@@ -15848,7 +15966,17 @@
   "dong": "장지동",
   "bjdCode": "1171010900",
   "parking": 822,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 1134,
+  "builder": "신일산업",
+  "developer": "sh공사",
+  "useDate": "20071224",
+  "dongCount": "7",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 장지동 843 송파파인타운9단지",
+  "infoDate": "2026-12-21",
+  "far": 234.0,
+  "farChecked": true
  },
  "A13876108": {
   "kaptCode": "A13876108",
@@ -15882,7 +16010,11 @@
   "dongCount": "9",
   "kind": "아파트",
   "addr": "서울특별시 송파구 장지동 835 송파파인타운2단지",
-  "infoDate": "2026-12-20"
+  "infoDate": "2026-12-20",
+  "parking": 395,
+  "parkingChecked": true,
+  "far": 146.5,
+  "farChecked": true
  },
  "A13876110": {
   "kaptCode": "A13876110",
@@ -15937,7 +16069,9 @@
   "addr": "서울특별시 송파구 장지동 857 송파파인타운13단지",
   "infoDate": "2026-12-20",
   "parking": 225,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 186.6,
+  "farChecked": true
  },
  "A13876113": {
   "kaptCode": "A13876113",
@@ -15954,7 +16088,9 @@
   "addr": "서울특별시 송파구 장지동 879 송파더센트레아파트",
   "infoDate": "2026-12-20",
   "parking": 1232,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 203.6,
+  "farChecked": true
  },
  "A13876114": {
   "kaptCode": "A13876114",
@@ -15971,7 +16107,9 @@
   "addr": "서울특별시 송파구 장지동 901 송파꿈에그린아파트",
   "infoDate": "2026-12-20",
   "parking": 2075,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 194.1,
+  "farChecked": true
  },
  "A10019957": {
   "kaptCode": "A10019957",
@@ -15988,7 +16126,9 @@
   "addr": "서울특별시 송파구 방이동 39-2 신동아타워아파트",
   "infoDate": "2026-12-20",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 144.9,
+  "farChecked": true
  },
  "A10021457": {
   "kaptCode": "A10021457",
@@ -16005,7 +16145,9 @@
   "addr": "서울특별시 송파구 방이동 157- 방이금호어울림아파트",
   "infoDate": "2026-12-20",
   "parking": 156,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 284.1,
+  "farChecked": true
  },
  "A10022027": {
   "kaptCode": "A10022027",
@@ -16014,7 +16156,17 @@
   "dong": "방이동",
   "bjdCode": "1171011100",
   "parking": 107,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 166,
+  "builder": "효성건설",
+  "developer": "효성건설",
+  "useDate": "20030930",
+  "dongCount": "1",
+  "kind": "주상복합",
+  "addr": "서울특별시 송파구 방이동 51-4 효성올림픽카운티",
+  "infoDate": "2026-12-21",
+  "far": 962.9,
+  "farChecked": true
  },
  "A10026209": {
   "kaptCode": "A10026209",
@@ -16031,14 +16183,28 @@
   "addr": "서울특별시 송파구 방이동 171 올림픽베어스타운",
   "infoDate": "2026-12-20",
   "parking": 160,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 399.2,
+  "farChecked": true
  },
  "A13805001": {
   "kaptCode": "A13805001",
   "name": "방이대림가락",
   "gu": "송파구",
   "dong": "방이동",
-  "bjdCode": "1171011100"
+  "bjdCode": "1171011100",
+  "households": 480,
+  "builder": "대림건설",
+  "developer": "대림건설",
+  "useDate": "19850223",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 방이동 217 방이대림가락",
+  "infoDate": "2026-12-21",
+  "parking": 511,
+  "parkingChecked": true,
+  "far": 121.7,
+  "farChecked": true
  },
  "A13805002": {
   "kaptCode": "A13805002",
@@ -16055,7 +16221,9 @@
   "addr": "서울특별시 송파구 방이동 89 올림픽선수기자촌아파트",
   "infoDate": "2026-12-20",
   "parking": 5003,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13805003": {
   "kaptCode": "A13805003",
@@ -16081,356 +16249,968 @@
   "name": "잠실한양3차",
   "gu": "송파구",
   "dong": "방이동",
-  "bjdCode": "1171011100"
+  "bjdCode": "1171011100",
+  "households": 252,
+  "builder": "(주)한양",
+  "developer": "(주)한양",
+  "useDate": "19850221",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 방이동 225 잠실한양3차",
+  "infoDate": "2026-12-21",
+  "parking": 150,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13883602": {
   "kaptCode": "A13883602",
   "name": "방이코오롱",
   "gu": "송파구",
   "dong": "방이동",
-  "bjdCode": "1171011100"
+  "bjdCode": "1171011100",
+  "households": 1516,
+  "builder": "코오롱건설",
+  "developer": "성북전화국 외 10개 조합",
+  "useDate": "19911018",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 방이동 212-8 방이코오롱",
+  "infoDate": "2026-12-21",
+  "parking": 593,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10021425": {
   "kaptCode": "A10021425",
   "name": "오금쌍용스윗닷홈1차",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 220,
+  "builder": "남광토건",
+  "developer": "오금쌍용1차입주자대표회의",
+  "useDate": "20050913",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 29- 오금쌍용스윗닷홈1차",
+  "infoDate": "2026-12-21",
+  "parking": 126,
+  "parkingChecked": true,
+  "far": 270.9,
+  "farChecked": true
  },
  "A10022649": {
   "kaptCode": "A10022649",
   "name": "송파더플래티넘",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 447,
+  "builder": "주식회사쌍용",
+  "developer": "아남아파트리모델링주택조합",
+  "useDate": "20240130",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 67 송파더플래티넘",
+  "infoDate": "2026-12-21",
+  "parking": 334,
+  "parkingChecked": true,
+  "far": 430.6,
+  "farChecked": true
  },
  "A10023333": {
   "kaptCode": "A10023333",
   "name": "오금쌍용스윗닷홈2.3.4",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 73,
+  "builder": "남광토건",
+  "developer": "(주)한백티엔시4488",
+  "useDate": "20050913",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 30-2 오금쌍용스윗닷홈2.3.4",
+  "infoDate": "2026-12-21",
+  "parking": 140,
+  "parkingChecked": true,
+  "far": 298.9,
+  "farChecked": true
  },
  "A10025657": {
   "kaptCode": "A10025657",
   "name": "송파 두산위브아파트",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 323,
+  "builder": "두산건설",
+  "developer": "천강개발",
+  "useDate": "20190227",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 135 송파 두산위브아파트",
+  "infoDate": "2026-12-21",
+  "parking": 283,
+  "parkingChecked": true,
+  "far": 386.0,
+  "farChecked": true
  },
  "A10026249": {
   "kaptCode": "A10026249",
   "name": "송파레미니스2단지",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 1207,
+  "builder": "한신공영(주), 한양산업개발(주",
+  "developer": "서울주택도시공사",
+  "useDate": "20180605",
+  "dongCount": "7",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 617 송파레미니스2단지",
+  "infoDate": "2026-12-21",
+  "parking": 886,
+  "parkingChecked": true,
+  "far": 216.2,
+  "farChecked": true
  },
  "A10026362": {
   "kaptCode": "A10026362",
   "name": "송파호반베르디움더퍼스트",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 220,
+  "builder": "(주)호반건설",
+  "developer": "(주)티에스주택",
+  "useDate": "20180223",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 619 송파호반베르디움더퍼스트",
+  "infoDate": "2026-12-21",
+  "parking": 397,
+  "parkingChecked": true,
+  "far": 224.0,
+  "farChecked": true
  },
  "A10026734": {
   "kaptCode": "A10026734",
   "name": "송파레미니스아파트",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 819,
+  "builder": "한신공영(주)",
+  "developer": "서울도시주택공사",
+  "useDate": "20171102",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 616 송파레미니스아파트",
+  "infoDate": "2026-12-21",
+  "parking": 612,
+  "parkingChecked": true,
+  "far": 218.8,
+  "farChecked": true
  },
  "A13813002": {
   "kaptCode": "A13813002",
   "name": "오금우방",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 220,
+  "builder": "우방",
+  "developer": "신범화연립재건축조합",
+  "useDate": "20010312",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 138 오금우방",
+  "infoDate": "2026-12-21",
+  "parking": 235,
+  "parkingChecked": true,
+  "far": 359.5,
+  "farChecked": true
  },
  "A13813003": {
   "kaptCode": "A13813003",
   "name": "오금삼성",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 430,
+  "builder": "삼성물산",
+  "developer": "삼성주택조합",
+  "useDate": "19890515",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 160 오금삼성",
+  "infoDate": "2026-12-21",
+  "parking": 93,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13813005": {
   "kaptCode": "A13813005",
   "name": "가락우창",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 312,
+  "builder": "(주)우창건설",
+  "developer": "(주)우창건설",
+  "useDate": "19851007",
+  "dongCount": "4",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 164 가락우창",
+  "infoDate": "2026-12-21",
+  "parking": 274,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13813006": {
   "kaptCode": "A13813006",
   "name": "오금현대백조",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 369,
+  "builder": "현대건설",
+  "developer": "오금제2구역 주택개량재개발조합",
+  "useDate": "19970124",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 11 오금현대백조",
+  "infoDate": "2026-12-21",
+  "parking": 195,
+  "parkingChecked": true,
+  "far": 264.4,
+  "farChecked": true
  },
  "A13813008": {
   "kaptCode": "A13813008",
   "name": "오금대림",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 1109,
+  "builder": "대림산업(주)",
+  "developer": "오금재개발조합",
+  "useDate": "19881210",
+  "dongCount": "7",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 19 오금대림",
+  "infoDate": "2026-12-21",
+  "parking": 765,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13813010": {
   "kaptCode": "A13813010",
   "name": "오금현대아파트",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 1316,
+  "builder": "현대산업개발(주)",
+  "developer": "현대산업개발(주)",
+  "useDate": "19841226",
+  "dongCount": "21",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 43 오금현대아파트",
+  "infoDate": "2026-12-21",
+  "parking": 1153,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13873701": {
   "kaptCode": "A13873701",
   "name": "오금현대백조(임대)",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 153,
+  "builder": "현대건설",
+  "developer": "현대건설",
+  "useDate": "19970124",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 11 오금현대백조(임대)",
+  "infoDate": "2026-12-21",
+  "parking": 60,
+  "parkingChecked": true,
+  "far": 264.4,
+  "farChecked": true
  },
  "A13886009": {
   "kaptCode": "A13886009",
   "name": "상아2차아파트",
   "gu": "송파구",
   "dong": "오금동",
-  "bjdCode": "1171011200"
+  "bjdCode": "1171011200",
+  "households": 996,
+  "builder": "동성개발",
+  "developer": "동성개발",
+  "useDate": "19881102",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 오금동 165 상아2차아파트",
+  "infoDate": "2026-12-21",
+  "parking": 276,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10021407": {
   "kaptCode": "A10021407",
   "name": "어울림거여동아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 156,
+  "builder": "어울림거여동아파트관리사무소",
+  "developer": "어울림거여동아파트관리사무소",
+  "useDate": "20031129",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 593- 어울림거여동아파트",
+  "infoDate": "2026-12-21",
+  "parking": 209,
+  "parkingChecked": true,
+  "far": 321.1,
+  "farChecked": true
  },
  "A10022033": {
   "kaptCode": "A10022033",
   "name": " 삼호아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 218,
+  "builder": "삼호",
+  "developer": "거여동 비둘기재건축 조합",
+  "useDate": "19990612",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 136-  삼호아파트",
+  "infoDate": "2026-12-21",
+  "parking": 0,
+  "parkingChecked": true,
+  "far": 345.3,
+  "farChecked": true
  },
  "A10023887": {
   "kaptCode": "A10023887",
   "name": "송파 시그니처 롯데캐슬아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1945,
+  "builder": "(주)롯데건설",
+  "developer": "거여2재정비촉진구역1지구 주택재개발정비사업조합",
+  "useDate": "20211231",
+  "dongCount": "17",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 697 송파 시그니처 롯데캐슬아파트",
+  "infoDate": "2026-12-21",
+  "parking": 2448,
+  "parkingChecked": true,
+  "far": 273.3,
+  "farChecked": true
  },
  "A10023922": {
   "kaptCode": "A10023922",
   "name": "송파레이크파크 호반 써밋2",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 700,
+  "builder": "호반건설( 주)",
+  "developer": "호반건설(주)",
+  "useDate": "20220128",
+  "dongCount": "11",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 607 송파레이크파크 호반 써밋2",
+  "infoDate": "2026-12-21",
+  "parking": 1719,
+  "parkingChecked": true,
+  "far": 209.5,
+  "farChecked": true
  },
  "A10023927": {
   "kaptCode": "A10023927",
   "name": "송파레이크파크호반써밋1차",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1378,
+  "builder": "호반산업(주)",
+  "developer": "호반산업(주)",
+  "useDate": "20220128",
+  "dongCount": "10",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 597 송파레이크파크호반써밋1차",
+  "infoDate": "2026-12-21",
+  "parking": 1692,
+  "parkingChecked": true,
+  "far": 190.0,
+  "farChecked": true
  },
  "A10024085": {
   "kaptCode": "A10024085",
   "name": "송파위례리슈빌",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 494,
+  "builder": "계룡건설산업(주)",
+  "developer": "(주)에스떠블유산업개발",
+  "useDate": "20211012",
+  "dongCount": "8",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 654 송파위례리슈빌",
+  "infoDate": "2026-12-21",
+  "parking": 911,
+  "parkingChecked": true,
+  "far": 210.0,
+  "farChecked": true
  },
  "A10024152": {
   "kaptCode": "A10024152",
   "name": "포레나송파",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 2564,
+  "builder": "한화건설외",
+  "developer": "서울주택도시공사",
+  "useDate": "20210806",
+  "dongCount": "18",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 651 포레나송파",
+  "infoDate": "2026-12-21",
+  "parking": 1623,
+  "parkingChecked": true,
+  "far": 212.9,
+  "farChecked": true
  },
  "A10024197": {
   "kaptCode": "A10024197",
   "name": "송파레이크힐아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 788,
+  "builder": "진흥기업",
+  "developer": "서울주택공사",
+  "useDate": "20210810",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 606 송파레이크힐아파트",
+  "infoDate": "2026-12-21",
+  "parking": 501,
+  "parkingChecked": true,
+  "far": 195.8,
+  "farChecked": true
  },
  "A10024492": {
   "kaptCode": "A10024492",
   "name": "위례포레샤인13단지아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1120,
+  "builder": "계룡건설외",
+  "developer": "SH공사",
+  "useDate": "20201222",
+  "dongCount": "8",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 599 위례포레샤인13단지아파트",
+  "infoDate": "2026-12-21",
+  "parking": 591,
+  "parkingChecked": true,
+  "far": 186.9,
+  "farChecked": true
  },
  "A10024577": {
   "kaptCode": "A10024577",
   "name": "위례포레샤인18단지",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1370,
+  "builder": "대명건설",
+  "developer": "SH공사",
+  "useDate": "20201028",
+  "dongCount": "13",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 648 위례포레샤인18단지",
+  "infoDate": "2026-12-21",
+  "parking": 863,
+  "parkingChecked": true,
+  "far": 222.7,
+  "farChecked": true
  },
  "A10024655": {
   "kaptCode": "A10024655",
   "name": "쌍용스윗닷홈거여역1차아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 95,
+  "builder": "쌍용건설",
+  "developer": "(주)선월드",
+  "useDate": "20060418",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 28 쌍용스윗닷홈거여역1차아파트",
+  "infoDate": "2026-12-21",
+  "parking": 136,
+  "parkingChecked": true,
+  "far": 199.9,
+  "farChecked": true
  },
  "A10024787": {
   "kaptCode": "A10024787",
   "name": "이편한세상 송파파크센트럴",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1199,
+  "builder": "대림산업(주)",
+  "developer": "거여2재정비촉진구역 제2지구 주택재개발정비사업조합",
+  "useDate": "20210517",
+  "dongCount": "12",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 696 이편한세상 송파파크센트럴",
+  "infoDate": "2026-12-21",
+  "parking": 1479,
+  "parkingChecked": true,
+  "far": 276.2,
+  "farChecked": true
  },
  "A10025284": {
   "kaptCode": "A10025284",
   "name": "거여리본타운 아파트",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 256,
+  "builder": "서일종합건설",
+  "developer": "서울주택도시공사",
+  "useDate": "20180510",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 12-1 거여리본타운 아파트",
+  "infoDate": "2026-12-21",
+  "parking": 98,
+  "parkingChecked": true,
+  "far": 176.0,
+  "farChecked": true
  },
  "A13811001": {
   "kaptCode": "A13811001",
   "name": "거여6단지",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1320,
+  "builder": "삼우종합건설",
+  "developer": "SH공사",
+  "useDate": "19970410",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 295 거여6단지",
+  "infoDate": "2026-12-21",
+  "parking": 304,
+  "parkingChecked": true,
+  "far": 277.9,
+  "farChecked": true
  },
  "A13811202": {
   "kaptCode": "A13811202",
   "name": "동아효성아파트(거여2단지)",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 478,
+  "builder": "동아,효성",
+  "developer": "동아. 효성",
+  "useDate": "19971215",
+  "dongCount": "11",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 291 동아효성아파트(거여2단지)",
+  "infoDate": "2026-12-21",
+  "parking": 915,
+  "parkingChecked": true,
+  "far": 235.1,
+  "farChecked": true
  },
  "A13811203": {
   "kaptCode": "A13811203",
   "name": "거여4단지",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 741,
+  "builder": "삼익주택(주)",
+  "developer": "서울시 도시개발공사",
+  "useDate": "19970703",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 293 거여4단지",
+  "infoDate": "2026-12-21",
+  "parking": 312,
+  "parkingChecked": true,
+  "far": 240.5,
+  "farChecked": true
  },
  "A13811204": {
   "kaptCode": "A13811204",
   "name": "거여3단지",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1196,
+  "builder": "자유건설",
+  "developer": "sh공사",
+  "useDate": "20001009",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 292 거여3단지",
+  "infoDate": "2026-12-21",
+  "parking": 430,
+  "parkingChecked": true,
+  "far": 216.7,
+  "farChecked": true
  },
  "A13811205": {
   "kaptCode": "A13811205",
   "name": "거여5단지",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 1210,
+  "builder": "라이프주택",
+  "developer": "도시개발공사",
+  "useDate": "19970703",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 294 거여5단지",
+  "infoDate": "2026-12-21",
+  "parking": 446,
+  "parkingChecked": true,
+  "far": 344.1,
+  "farChecked": true
  },
  "A13811206": {
   "kaptCode": "A13811206",
   "name": "거여1단지",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 2008,
+  "builder": "미주실업주식회사",
+  "developer": "도시개발공사",
+  "useDate": "19971125",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 290 거여1단지",
+  "infoDate": "2026-12-21",
+  "parking": 577,
+  "parkingChecked": true,
+  "far": 275.6,
+  "farChecked": true
  },
  "A13881302": {
   "kaptCode": "A13881302",
   "name": "거여현대3차",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 606,
+  "builder": "현대건설",
+  "developer": "현대건설",
+  "useDate": "19930719",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 46 거여현대3차",
+  "infoDate": "2026-12-21",
+  "parking": 198,
+  "parkingChecked": true,
+  "far": 324.0,
+  "farChecked": true
  },
  "A13881401": {
   "kaptCode": "A13881401",
   "name": "거여현대2차",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 560,
+  "builder": "현대건설",
+  "developer": "현대건설",
+  "useDate": "19920420",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 44 거여현대2차",
+  "infoDate": "2026-12-21",
+  "parking": 205,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A13881601": {
   "kaptCode": "A13881601",
   "name": "거여우방",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 293,
+  "builder": "(주)우방",
+  "developer": "(주)우방",
+  "useDate": "19990909",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 356 거여우방",
+  "infoDate": "2026-12-21",
+  "parking": 266,
+  "parkingChecked": true,
+  "far": 324.2,
+  "farChecked": true
  },
  "A13881603": {
   "kaptCode": "A13881603",
   "name": "거여현대1차",
   "gu": "송파구",
   "dong": "거여동",
-  "bjdCode": "1171011300"
+  "bjdCode": "1171011300",
+  "households": 994,
+  "builder": "남산직장조합",
+  "developer": "남산직장조합",
+  "useDate": "19920326",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 거여동 362 거여현대1차",
+  "infoDate": "2026-12-21",
+  "parking": 318,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10020176": {
   "kaptCode": "A10020176",
   "name": "마천 삼익아파트",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 96,
+  "builder": "삼익주택",
+  "developer": "삼익주택",
+  "useDate": "19961115",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 573 마천 삼익아파트",
+  "infoDate": "2026-12-21",
+  "parking": 90,
+  "parkingChecked": true,
+  "far": 360.7,
+  "farChecked": true
  },
  "A10021237": {
   "kaptCode": "A10021237",
   "name": "송파건원여미지아파트",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 214,
+  "builder": "(주)건원건설",
+  "developer": "(주)건원건설",
+  "useDate": "20181008",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 21- 송파건원여미지아파트",
+  "infoDate": "2026-12-21",
+  "parking": 92,
+  "parkingChecked": true,
+  "far": 250.0,
+  "farChecked": true
  },
  "A10022249": {
   "kaptCode": "A10022249",
   "name": "아남아파트",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 122,
+  "builder": "마천아남(주)",
+  "developer": "마천아남(주)",
+  "useDate": "19921214",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 9- 아남아파트",
+  "infoDate": "2026-12-21",
+  "parking": 90,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10026717": {
   "kaptCode": "A10026717",
   "name": "마천동신동아아파트",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 208,
+  "builder": "신동아건설(주), 재건축 조합",
+  "developer": "신동아건설(주)",
+  "useDate": "20010529",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 20 마천동신동아아파트",
+  "infoDate": "2026-12-21",
+  "parking": 141,
+  "parkingChecked": true,
+  "far": 274.6,
+  "farChecked": true
  },
  "A10026961": {
   "kaptCode": "A10026961",
   "name": "송파파크데일3단지아파트",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 190,
+  "builder": "서일종합건설(주)",
+  "developer": "서울주택도시공사",
+  "useDate": "20170327",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 605 송파파크데일3단지아파트",
+  "infoDate": "2026-12-21",
+  "parking": 81,
+  "parkingChecked": true,
+  "far": 184.6,
+  "farChecked": true
  },
  "A13812001": {
   "kaptCode": "A13812001",
   "name": "마천금호어울림2차",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 173,
+  "builder": "금호건설",
+  "developer": "금호건설",
+  "useDate": "20060424",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 319 마천금호어울림2차",
+  "infoDate": "2026-12-21",
+  "parking": 210,
+  "parkingChecked": true,
+  "far": 226.4,
+  "farChecked": true
  },
  "A13812002": {
   "kaptCode": "A13812002",
   "name": "마천금호",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 298,
+  "builder": "금호산업",
+  "developer": "지하철공사직장조합외연합주택조합",
+  "useDate": "19980529",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 304 마천금호",
+  "infoDate": "2026-12-21",
+  "parking": 201,
+  "parkingChecked": true,
+  "far": 303.5,
+  "farChecked": true
  },
  "A13812003": {
   "kaptCode": "A13812003",
   "name": "금호어울림1차",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 278,
+  "builder": "금호산업주식회사",
+  "developer": "금호산업주식회사",
+  "useDate": "20020326",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 575 금호어울림1차",
+  "infoDate": "2026-12-21",
+  "parking": 296,
+  "parkingChecked": true,
+  "far": 352.8,
+  "farChecked": true
  },
  "A13812004": {
   "kaptCode": "A13812004",
   "name": "마천우방",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 266,
+  "builder": "(주)우방",
+  "developer": "우신연립 재건축조합",
+  "useDate": "20021129",
+  "dongCount": "4",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 576 마천우방",
+  "infoDate": "2026-12-21",
+  "parking": 266,
+  "parkingChecked": true,
+  "far": 347.0,
+  "farChecked": true
  },
  "A13812005": {
   "kaptCode": "A13812005",
   "name": "송파파크데일2단지",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 999,
+  "builder": "(주)신일건업",
+  "developer": "SH공사",
+  "useDate": "20110127",
+  "dongCount": "13",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 607 송파파크데일2단지",
+  "infoDate": "2026-12-21",
+  "parking": 963,
+  "parkingChecked": true,
+  "far": 190.4,
+  "farChecked": true
  },
  "A13881701": {
   "kaptCode": "A13881701",
   "name": "송파파크데일1단지",
   "gu": "송파구",
   "dong": "마천동",
-  "bjdCode": "1171011400"
+  "bjdCode": "1171011400",
+  "households": 913,
+  "builder": "우방건설",
+  "developer": "SH",
+  "useDate": "20110127",
+  "dongCount": "15",
+  "kind": "아파트",
+  "addr": "서울특별시 송파구 마천동 582 송파파크데일1단지",
+  "infoDate": "2026-12-21",
+  "parking": 887,
+  "parkingChecked": true,
+  "far": 192.0,
+  "farChecked": true
  }
 }
