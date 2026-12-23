@@ -17805,7 +17805,15 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 184,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 272,
+  "builder": "아이씨건설",
+  "developer": "현대산업개발",
+  "useDate": "20050722",
+  "dongCount": "1",
+  "kind": "",
+  "addr": "서울특별시 강서구 염창동 282-19 염창현대아이파크아파트",
+  "infoDate": "2026-12-23"
  },
  "A10024436": {
   "kaptCode": "A10024436",
@@ -17877,7 +17885,9 @@
   "addr": "서울특별시 강서구 염창동 308 강서쌍용예가아파트",
   "infoDate": "2026-12-23",
   "parking": 191,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 249.2,
+  "farChecked": true
  },
  "A15704001": {
   "kaptCode": "A15704001",
@@ -18099,7 +18109,9 @@
   "addr": "서울특별시 강서구 염창동 240-1 염창강변월드메르디앙",
   "infoDate": "2026-12-23",
   "far": 239.0,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 231,
+  "parkingChecked": true
  },
  "A15776002": {
   "kaptCode": "A15776002",
@@ -18653,7 +18665,9 @@
   "addr": "서울특별시 강서구 등촌동 564-7 삼형그레이스빌아파트",
   "infoDate": "2026-12-23",
   "far": 351.1,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 115,
+  "parkingChecked": true
  },
  "A15703001": {
   "kaptCode": "A15703001",
@@ -19133,7 +19147,9 @@
   "dongCount": "3",
   "kind": "아파트",
   "addr": "서울특별시 강서구 등촌동 632-4 등촌삼성한사랑",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "parking": 254,
+  "parkingChecked": true
  },
  "A15783907": {
   "kaptCode": "A15783907",
@@ -19203,7 +19219,9 @@
   "dongCount": "1",
   "kind": "아파트",
   "addr": "서울특별시 강서구 등촌동 655-27 등촌현대1차(한마음)",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "parking": 165,
+  "parkingChecked": true
  },
  "A15784402": {
   "kaptCode": "A15784402",
