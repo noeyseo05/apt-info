@@ -5,224 +5,288 @@
    "gu": "강서구",
    "umdNm": "마곡동",
    "area": 59.99,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-07-07",
+   "lastPrice": 157000
   },
   "11590-126_84": {
    "aptNm": "아이파크",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 84.96,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-07-11",
+   "lastPrice": 148000
   },
   "11590-102_84": {
    "aptNm": "삼성래미안2",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 84.8,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-07-06",
+   "lastPrice": 148000
   },
   "11590-130_59": {
    "aptNm": "삼성래미안",
    "gu": "동작구",
    "umdNm": "본동",
    "area": 59.98,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-08-13",
+   "lastPrice": 153000
   },
   "11500-6900_114": {
    "aptNm": "마곡엠밸리4단지",
    "gu": "강서구",
    "umdNm": "마곡동",
    "area": 114.86,
-   "pyeong": 34.7
+   "pyeong": 34.7,
+   "lastDate": "2026-05-07",
+   "lastPrice": 150000
   },
   "11500-6908_84": {
    "aptNm": "마곡엠밸리5단지",
    "gu": "강서구",
    "umdNm": "마곡동",
    "area": 84.92,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-02-02",
+   "lastPrice": 160000
   },
   "11500-7419_59": {
    "aptNm": "마곡엠밸리8단지",
    "gu": "강서구",
    "umdNm": "마곡동",
    "area": 59.79,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-07-28",
+   "lastPrice": 154000
   },
   "11590-102_59": {
    "aptNm": "삼성래미안2",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 59.89,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-09-19",
+   "lastPrice": 140500
   },
   "11590-22_59": {
    "aptNm": "상도동래미안1차",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 59.83,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-30",
+   "lastPrice": 146000
   },
   "11500-465_59": {
    "aptNm": "염창1차한화꿈에그린",
    "gu": "강서구",
    "umdNm": "염창동",
    "area": 59.94,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-02",
+   "lastPrice": 149000
   },
   "11500-465_67": {
    "aptNm": "염창1차한화꿈에그린",
    "gu": "강서구",
    "umdNm": "염창동",
    "area": 67.43,
-   "pyeong": 20.4
+   "pyeong": 20.4,
+   "lastDate": "2026-09-07",
+   "lastPrice": 150500
   },
   "11200-90_59": {
    "aptNm": "왕십리금호어울림",
    "gu": "성동구",
    "umdNm": "마장동",
    "area": 59.97,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-07-09",
+   "lastPrice": 115000
   },
   "11590-4948_59": {
    "aptNm": "사당롯데캐슬골든포레",
    "gu": "동작구",
    "umdNm": "사당동",
    "area": 59.99,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-07",
+   "lastPrice": 155000
   },
   "11590-81_78": {
    "aptNm": "신대방경남",
    "gu": "동작구",
    "umdNm": "신대방동",
    "area": 78.19,
-   "pyeong": 23.7
+   "pyeong": 23.7,
+   "lastDate": "2026-08-16",
+   "lastPrice": 115000
   },
   "11590-81_109": {
    "aptNm": "신대방경남",
    "gu": "동작구",
    "umdNm": "신대방동",
    "area": 109.38,
-   "pyeong": 33.1
+   "pyeong": 33.1,
+   "lastDate": "2026-05-21",
+   "lastPrice": 129000
   },
   "11590-5189_59": {
    "aptNm": "상도푸르지오클라베뉴",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 59.82,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-02",
+   "lastPrice": 154000
   },
   "11590-126_114": {
    "aptNm": "아이파크",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 114.83,
-   "pyeong": 34.7
+   "pyeong": 34.7,
+   "lastDate": "2026-01-03",
+   "lastPrice": 153000
   },
   "11590-81_112": {
    "aptNm": "신대방경남",
    "gu": "동작구",
    "umdNm": "신대방동",
    "area": 112.05,
-   "pyeong": 33.9
+   "pyeong": 33.9,
+   "lastDate": "2026-05-19",
+   "lastPrice": 125000
   },
   "11590-100_59": {
    "aptNm": "중앙하이츠빌",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 59.94,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-30",
+   "lastPrice": 144500
   },
   "11440-151_59": {
    "aptNm": "강변힐스테이트",
    "gu": "마포구",
    "umdNm": "현석동",
    "area": 59.78,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-07-25",
+   "lastPrice": 161500
   },
   "11590-127_59": {
    "aptNm": "래미안상도3차",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 59.97,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-01",
+   "lastPrice": 161000
   },
   "11590-100_84": {
    "aptNm": "중앙하이츠빌",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 84.99,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-11-07",
+   "lastPrice": 155000
   },
   "11500-465_84": {
    "aptNm": "염창1차한화꿈에그린",
    "gu": "강서구",
    "umdNm": "염창동",
    "area": 84.93,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-09-07",
+   "lastPrice": 163000
   },
   "11590-102_114": {
    "aptNm": "삼성래미안2",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 114.74,
-   "pyeong": 34.7
+   "pyeong": 34.7,
+   "lastDate": "2026-07-31",
+   "lastPrice": 160000
   },
   "11590-5189_74": {
    "aptNm": "상도푸르지오클라베뉴",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 75.0,
-   "pyeong": 22.7
+   "pyeong": 22.7,
+   "lastDate": "2026-10-30",
+   "lastPrice": 165000
   },
   "11440-4038_84": {
    "aptNm": "상암월드컵파크4단지",
    "gu": "마포구",
    "umdNm": "상암동",
    "area": 84.76,
-   "pyeong": 25.6
+   "pyeong": 25.6,
+   "lastDate": "2026-10-28",
+   "lastPrice": 165000
   },
   "11590-100_123": {
    "aptNm": "중앙하이츠빌",
    "gu": "동작구",
    "umdNm": "상도동",
    "area": 123.6,
-   "pyeong": 37.4
+   "pyeong": 37.4,
+   "lastDate": "2026-05-01",
+   "lastPrice": 154500
   },
   "11440-3929_84": {
    "aptNm": "상암월드컵파크5단지",
    "gu": "마포구",
    "umdNm": "상암동",
    "area": 84.73,
-   "pyeong": 25.6
+   "pyeong": 25.6,
+   "lastDate": "2026-10-14",
+   "lastPrice": 154000
   },
   "11440-3929_104": {
    "aptNm": "상암월드컵파크5단지",
    "gu": "마포구",
    "umdNm": "상암동",
    "area": 104.69,
-   "pyeong": 31.7
+   "pyeong": 31.7,
+   "lastDate": "2026-08-07",
+   "lastPrice": 154000
   },
   "11440-4800_84": {
    "aptNm": "상암월드컵파크9단지",
    "gu": "마포구",
    "umdNm": "상암동",
    "area": 84.94,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-10-03",
+   "lastPrice": 122000
   },
   "11440-4772_84": {
    "aptNm": "상암월드컵파크10단지",
    "gu": "마포구",
    "umdNm": "상암동",
    "area": 84.89,
-   "pyeong": 25.7
+   "pyeong": 25.7,
+   "lastDate": "2026-10-20",
+   "lastPrice": 120000
   },
   "11440-4772_59": {
    "aptNm": "상암월드컵파크10단지",
    "gu": "마포구",
    "umdNm": "상암동",
    "area": 59.73,
-   "pyeong": 18.1
+   "pyeong": 18.1,
+   "lastDate": "2026-10-01",
+   "lastPrice": 100000
   }
  },
  "drops": [

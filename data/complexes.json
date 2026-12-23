@@ -19238,6 +19238,8 @@
   "addr": "서울특별시 강서구 등촌동 676 등촌태진아름",
   "infoDate": "2026-12-23",
   "parking": 212,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 239.7,
+  "farChecked": true
  }
 }
