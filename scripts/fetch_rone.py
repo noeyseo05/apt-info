@@ -81,32 +81,20 @@ def weekly_gu(key, start_year):
                 cls[parts[-1]] = r["CLS_ID"]
         print(f"구 분류 ID {len(cls)}개 확인 ({time.time() - t0:.1f}초), 예시 행:",
               [{k: r.get(k) for k in ("CLS_ID", "CLS_FULLNM", "WRTTIME_IDTFR_ID", "WRTTIME_DESC", "DTA_VAL")} for r in rows[:2]])
+    failed = []
     for gu, cid in sorted(cls.items()):
-        have = data.setdefault(gu, {})
-        first = min((v[0] for v in have.values()), default="9999")
-        start = str(year) if first[:4] <= str(start_year) else str(start_year)
-        t0 = time.time()
-        rows = []
-        page = 1
-        while True:
-            body = get({"KEY": key, "Type": "json", "pIndex": page, "pSize": PAGE, "STATBL_ID": WEEKLY,
-                        "DTACYCLE_CD": "WK", "START_WRTTIME": start, "CLS_ID": cid})
-            total = int(body[0]["head"][0]["list_total_count"])
-            chunk = body[1]["row"] if total and len(body) > 1 else []
-            rows += chunk
-            if not chunk or len(rows) >= total:
-                break
-            page += 1
-        for r in rows:
-            ym = _ym(r)
-            try:
-                v = float(r["DTA_VAL"])
-            except (KeyError, TypeError, ValueError):
-                continue
-            if ym:
-                have[str(r.get("WRTTIME_IDTFR_ID"))] = [ym, v]
+        try:
+            _fetch_gu(key, gu, cid, data, start_year, year)
+        except Exception as e:  # noqa: BLE001  한 구가 실패해도 나머지와 저장된 값은 쓴다
+            failed.append(gu)
+            print(f"  {gu}: 실패, 저장된 값 사용 ({e})", flush=True)
         CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-        print(f"  {gu}: {len(rows)}행 ({time.time() - t0:.1f}초)", flush=True)
+    if failed:
+        print(f"::warning::주간 구별 지수 {len(failed)}개 구는 이번에 못 받아 저장된 값을 씀: {', '.join(failed)}")
+    return monthly(data)
+
+
+def monthly(data):
     out = {}
     for gu, have in data.items():
         d = {}
@@ -115,6 +103,33 @@ def weekly_gu(key, start_year):
             d[ym] = v  # 같은 달은 나중 주가 덮어씀 = 월말 값
         out[gu] = d
     return out
+
+
+def _fetch_gu(key, gu, cid, data, start_year, year):
+    have = data.setdefault(gu, {})
+    first = min((v[0] for v in have.values()), default="9999")
+    start = str(year) if first[:4] <= str(start_year) else str(start_year)
+    t0 = time.time()
+    rows = []
+    page = 1
+    while True:
+        body = get({"KEY": key, "Type": "json", "pIndex": page, "pSize": PAGE, "STATBL_ID": WEEKLY,
+                    "DTACYCLE_CD": "WK", "START_WRTTIME": start, "CLS_ID": cid})
+        total = int(body[0]["head"][0]["list_total_count"])
+        chunk = body[1]["row"] if total and len(body) > 1 else []
+        rows += chunk
+        if not chunk or len(rows) >= total:
+            break
+        page += 1
+    for r in rows:
+        ym = _ym(r)
+        try:
+            v = float(r["DTA_VAL"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if ym:
+            have[str(r.get("WRTTIME_IDTFR_ID"))] = [ym, v]
+    print(f"  {gu}: {len(rows)}행 ({time.time() - t0:.1f}초)", flush=True)
 
 
 def main():
@@ -147,7 +162,10 @@ def main():
         for g, d in weekly_gu(key, int(start[:4])).items():
             series.setdefault(g, d)
     except Exception as e:  # noqa: BLE001  구 단위 실패해도 서울 지수는 쓴다
-        print(f"::warning::주간 구별 지수 실패: {e}")
+        print(f"::warning::주간 구별 지수 실패, 저장된 값 사용: {e}")
+        if CACHE.exists():
+            for g, d in monthly(json.loads(CACHE.read_text(encoding="utf-8")).get("data", {})).items():
+                series.setdefault(g, d)
     save(series)
 
 

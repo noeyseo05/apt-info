@@ -260,35 +260,46 @@
     let mode = R ? "rone" : "ppy", on = ["서울", "마포구", "송파구"];
     const avail = (g) => mode === "rone" ? !!(R && R.series[g]) : (g === "서울" || has(g));
     // 공식 지수는 서울(월간 표)과 구(주간 표)의 기준시점이 달라서, 그래프 첫 달을 100으로 맞춰 비교한다
-    const rebased = (d) => { const b = d.find((x) => x.m >= R.series["서울"].data[0].m) || d[0]; return d.map((x) => ({ m: x.m, y: x.v / b.v * 100 })); };
-    const series = (g) => mode === "rone" ? rebased(R.series[g].data) : (g === "서울" ? S : G[g]).monthly.map((x) => ({ m: x.m, y: x.ppy }));
+    // 보이는 구간의 첫 달을 100으로 맞춘다
+    const rebased = (d, from) => { const b = d.find((x) => x.m >= from) || d[0]; return d.map((x) => ({ m: x.m, y: x.v / b.v * 100 })); };
+    const series = (g, from) => mode === "rone" ? rebased(R.series[g].data, from) : (g === "서울" ? S : G[g]).monthly.map((x) => ({ m: x.m, y: x.ppy }));
     const months = S.monthly.map((x) => x.m);
     const modeEl = document.getElementById("trMode"), chipsEl = document.getElementById("trChips");
-    let pc;
+    const RANGES = [["all", "3년"], ["12", "1년"], ["9", "9개월"], ["6", "6개월"], ["3", "3개월"]];
+    let range = "all";
+    const rangeEl = document.getElementById("trRange");
+    const cut = (labels) => range === "all" ? labels : labels.slice(-(+range + 1));  // N개월 변화를 보려면 N+1개 점
+    let pc, vc;
     function draw() {
+      rangeEl.innerHTML = RANGES.map(([k, l]) => `<button data-r="${k}" class="${range === k ? "on" : ""}">${l}</button>`).join("");
       modeEl.innerHTML = `<button data-m="rone" class="${mode === "rone" ? "on" : ""}" ${R ? "" : "disabled"}>공식 지수</button><button data-m="ppy" class="${mode === "ppy" ? "on" : ""}">평당 중위가</button>`;
       on = on.filter(avail);
       chipsEl.innerHTML = ["서울", ...ALL].map((g) => { const i = on.indexOf(g); return `<span class="${i >= 0 ? "on" : ""} ${avail(g) ? "" : "off"}" data-g="${g}">${i >= 0 ? `<i style="background:${SER[i]}"></i>` : ""}${g === "서울" ? "서울 전체" : g}</span>`; }).join("");
-      const labels = mode === "rone" ? R.series["서울"].data.map((x) => x.m) : months;
+      // 공식 지수는 발표가 늦어 실거래보다 끝 달이 이를 수 있다. 각 그래프는 자기 데이터의 마지막 달까지 보여준다
+      const all = mode === "rone" ? [...new Set(on.flatMap((g) => R.series[g].data.map((x) => x.m)))].sort() : months;
+      const labels = cut(all), short = range !== "all" && +range <= 6;
       if (pc) pc.destroy();
       pc = new Chart(document.getElementById("trPrice"), {
         type: "line",
-        data: { labels, datasets: on.map((g, i) => { const d = Object.fromEntries(series(g).map((x) => [x.m, x.y])); return { label: g === "서울" ? "서울 전체" : g, data: labels.map((m) => d[m] ?? null), borderColor: SER[i], backgroundColor: SER[i], borderWidth: 2, pointRadius: 0, tension: .25, spanGaps: true, segment: mode === "ppy" ? { borderDash: (c) => (labels[c.p1DataIndex] === T.current ? [4, 4] : undefined) } : {} }; }) },
+        data: { labels, datasets: on.map((g, i) => { const d = Object.fromEntries(series(g, labels[0]).map((x) => [x.m, x.y])); return { label: g === "서울" ? "서울 전체" : g, data: labels.map((m) => d[m] ?? null), borderColor: SER[i], backgroundColor: SER[i], borderWidth: 2, pointRadius: short ? 4 : range === "all" ? 0 : 2.5, pointHoverRadius: 6, tension: .25, spanGaps: true, segment: mode === "ppy" ? { borderDash: (c) => (labels[c.p1DataIndex] === T.current ? [4, 4] : undefined) } : {} }; }) },
         options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => mode === "rone" ? `${c.dataset.label} ${c.parsed.y.toFixed(2)}` : `${c.dataset.label} ${Math.round(c.parsed.y).toLocaleString()}만/평` } } },
-          scales: { x: { ticks: { maxTicksLimit: 5, maxRotation: 0 }, grid: { display: false } }, y: { ticks: { callback: (v) => mode === "rone" ? v : v.toLocaleString() + "만" }, grid: { color: css("--grid") } } } },
+          scales: { x: { ticks: { maxTicksLimit: short ? 7 : 6, maxRotation: 0, callback: function (v) { const m = this.getLabelForValue(v); return short ? m.slice(2).replace("-", ".") : m; } }, grid: { display: false } }, y: { grace: "5%", ticks: { callback: (v) => mode === "rone" ? v : v.toLocaleString() + "만" }, grid: { color: css("--grid") } } } },
+      });
+      const vm = cut(months);
+      if (vc) vc.destroy();
+      vc = new Chart(document.getElementById("trVol"), {
+        type: "bar",
+        data: { labels: vm, datasets: [{ data: vm.map((m) => S.monthly.find((x) => x.m === m)?.n ?? null), backgroundColor: vm.map((m) => (m === T.current ? "#c9c9c9" : "#9db4cf")), borderRadius: 3, maxBarThickness: 40 }] },
+        options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed.y.toLocaleString()}건` } } }, scales: { x: { ticks: { maxTicksLimit: short ? 7 : 6, maxRotation: 0, callback: function (v) { const m = this.getLabelForValue(v); return short ? m.slice(2).replace("-", ".") : m; } }, grid: { display: false } }, y: { ticks: { maxTicksLimit: 3 }, grid: { color: css("--grid") } } } },
       });
       document.getElementById("trChartNote").textContent = mode === "rone"
-        ? `위: 한국부동산원 아파트 매매가격지수 (그래프 첫 달=100으로 맞춤, 구는 주간 지수의 월말 값) · 아래: 실거래 기준 서울 월별 거래량 · 마지막 막대(회색)는 집계 중`
+        ? `위: 한국부동산원 아파트 매매가격지수 (보이는 구간의 첫 달=100으로 맞춤, 구는 주간 지수의 월말 값)${on.includes("서울") && R.series["서울"].data.at(-1).m < labels.at(-1) ? ` · 서울 전체는 월간 발표라 ${R.series["서울"].data.at(-1).m}까지` : ""} · 아래: 실거래 기준 서울 월별 거래량 · 마지막 막대(회색)는 집계 중`
         : `위: 월별 평당 중위가 (그달 거래된 단지 구성에 따라 출렁일 수 있어요) · 아래: 서울 월별 거래량 · 마지막 달은 집계 중`;
     }
     modeEl.addEventListener("click", (e) => { const m = e.target.closest("[data-m]"); if (m && !m.disabled) { mode = m.dataset.m; draw(); } });
     chipsEl.addEventListener("click", (e) => { const g = e.target.closest("[data-g]")?.dataset.g; if (!g || !avail(g)) return; on = on.includes(g) ? on.filter((x) => x !== g) : [...on, g].slice(-5); draw(); });
+    rangeEl.addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (b) { range = b.dataset.r; draw(); } });
     draw();
-    new Chart(document.getElementById("trVol"), {
-      type: "bar",
-      data: { labels: months, datasets: [{ data: S.monthly.map((x) => x.n), backgroundColor: months.map((m) => (m === T.current ? "#c9c9c9" : "#9db4cf")), borderRadius: 3 }] },
-      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed.y.toLocaleString()}건` } } }, scales: { x: { ticks: { maxTicksLimit: 5, maxRotation: 0 }, grid: { display: false } }, y: { ticks: { maxTicksLimit: 3 }, grid: { color: css("--grid") } } } },
-    });
 
   })();
 
