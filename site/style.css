@@ -12,6 +12,7 @@
   --series-3: #00b894;
   --series-4: #f2a600;
   --series-5: #ee7fac;
+  --series-6: #008a17;
   --row-hover: #f0f5fc;
 }
 @media (prefers-color-scheme: dark) {
@@ -29,6 +30,7 @@
     --series-3: #00a888;
     --series-4: #d28e05;
     --series-5: #e24d8b;
+    --series-6: #0aac23;
     --row-hover: #1f2733;
   }
 }
