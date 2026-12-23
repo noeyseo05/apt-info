@@ -17492,7 +17492,9 @@
   "addr": "서울특별시 영등포구 양평동3가 24 양평동삼천리아파트",
   "infoDate": "2026-12-23",
   "parking": 215,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 333.6,
+  "farChecked": true
  },
  "A15010304": {
   "kaptCode": "A15010304",
@@ -17754,7 +17756,9 @@
   "addr": "서울특별시 강서구 염창동 262-2 염창대림아파트",
   "infoDate": "2026-12-23",
   "parking": 125,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 248.0,
+  "farChecked": true
  },
  "A10022108": {
   "kaptCode": "A10022108",
@@ -17928,7 +17932,9 @@
   "addr": "서울특별시 강서구 염창동 297 염창월드메르디앙",
   "infoDate": "2026-12-23",
   "far": 282.6,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 184,
+  "parkingChecked": true
  },
  "A15704006": {
   "kaptCode": "A15704006",
@@ -17937,7 +17943,15 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 131,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 392,
+  "builder": "우성건설(주)",
+  "developer": "우성건설",
+  "useDate": "19930115",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 272-28 염창우성3차",
+  "infoDate": "2026-12-23"
  },
  "A15704007": {
   "kaptCode": "A15704007",
@@ -17946,7 +17960,15 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 275,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 202,
+  "builder": "보람건설(주)",
+  "developer": "보람건설(주)",
+  "useDate": "20080110",
+  "dongCount": "4",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 305 염창1차보람더하임아파트",
+  "infoDate": "2026-12-23"
  },
  "A15704009": {
   "kaptCode": "A15704009",
@@ -18075,7 +18097,9 @@
   "dongCount": "3",
   "kind": "아파트",
   "addr": "서울특별시 강서구 염창동 240-1 염창강변월드메르디앙",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "far": 239.0,
+  "farChecked": true
  },
  "A15776002": {
   "kaptCode": "A15776002",
@@ -18084,7 +18108,17 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 74,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 130,
+  "builder": "태진산업개발(주)",
+  "developer": "태진산업개발(주)",
+  "useDate": "20030328",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 296 태진드림피아",
+  "infoDate": "2026-12-23",
+  "far": 215.0,
+  "farChecked": true
  },
  "A15776003": {
   "kaptCode": "A15776003",
@@ -18184,7 +18218,17 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 278,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 419,
+  "builder": "금호건설",
+  "developer": "금호건설",
+  "useDate": "19990402",
+  "dongCount": "4",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 240-32 염창금호",
+  "infoDate": "2026-12-23",
+  "far": 347.4,
+  "farChecked": true
  },
  "A15786118": {
   "kaptCode": "A15786118",
@@ -18193,7 +18237,17 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 321,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 660,
+  "builder": "삼성물산건설부문",
+  "developer": "삼성물산건설부문",
+  "useDate": "19950708",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 244-2 염창한마음삼성",
+  "infoDate": "2026-12-23",
+  "far": 243.6,
+  "farChecked": true
  },
  "A15786213": {
   "kaptCode": "A15786213",
@@ -18202,7 +18256,17 @@
   "dong": "염창동",
   "bjdCode": "1150010100",
   "parking": 293,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 309,
+  "builder": "무학건설",
+  "developer": "해촌연립재건축",
+  "useDate": "19990331",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 255 염창무학",
+  "infoDate": "2026-12-23",
+  "far": 312.2,
+  "farChecked": true
  },
  "A15786222": {
   "kaptCode": "A15786222",
@@ -18340,7 +18404,19 @@
   "name": "염창신동아",
   "gu": "강서구",
   "dong": "염창동",
-  "bjdCode": "1150010100"
+  "bjdCode": "1150010100",
+  "households": 520,
+  "builder": "신동아건설",
+  "developer": "조흥은행 주택조합",
+  "useDate": "19951213",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 염창동 289 염창신동아",
+  "infoDate": "2026-12-23",
+  "parking": 291,
+  "parkingChecked": true,
+  "far": 264.6,
+  "farChecked": true
  },
  "A15786424": {
   "kaptCode": "A15786424",
@@ -18550,7 +18626,17 @@
   "name": "아임2030(청년주택)",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 285,
+  "builder": "(주)대명이십일",
+  "developer": "대호주택건설",
+  "useDate": "20200501",
+  "dongCount": "1",
+  "kind": "주상복합",
+  "addr": "서울특별시 강서구 등촌동 648-5 아임2030(청년주택)",
+  "infoDate": "2026-12-23",
+  "parking": 106,
+  "parkingChecked": true
  },
  "A10025703": {
   "kaptCode": "A10025703",
@@ -18565,7 +18651,9 @@
   "dongCount": "1",
   "kind": "아파트",
   "addr": "서울특별시 강서구 등촌동 564-7 삼형그레이스빌아파트",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "far": 351.1,
+  "farChecked": true
  },
  "A15703001": {
   "kaptCode": "A15703001",
@@ -18612,7 +18700,17 @@
   "dong": "등촌동",
   "bjdCode": "1150010200",
   "parking": 759,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 1424,
+  "builder": "동광주택(주)",
+  "developer": "동광주택(주)",
+  "useDate": "19941207",
+  "dongCount": "7",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 691-3 등촌부영",
+  "infoDate": "2026-12-23",
+  "far": 219.9,
+  "farChecked": true
  },
  "A15703005": {
   "kaptCode": "A15703005",
@@ -18705,7 +18803,9 @@
   "addr": "서울특별시 강서구 등촌동 701 등촌미주진로",
   "infoDate": "2026-12-23",
   "parking": 518,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 219.5,
+  "farChecked": true
  },
  "A15703304": {
   "kaptCode": "A15703304",
@@ -18714,7 +18814,15 @@
   "dong": "등촌동",
   "bjdCode": "1150010200",
   "parking": 198,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 535,
+  "builder": "신태진건설",
+  "developer": "대한주택공사",
+  "useDate": "19950605",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 687 등촌주공2단지",
+  "infoDate": "2026-12-23"
  },
  "A15703306": {
   "kaptCode": "A15703306",
@@ -18759,7 +18867,19 @@
   "name": "등촌3단지주공아파트",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 1854,
+  "builder": "LH공사",
+  "developer": "LH공사",
+  "useDate": "19951010",
+  "dongCount": "9",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 688 등촌3단지주공아파트",
+  "infoDate": "2026-12-23",
+  "parking": 615,
+  "parkingChecked": true,
+  "far": 226.3,
+  "farChecked": true
  },
  "A15703309": {
   "kaptCode": "A15703309",
@@ -18768,7 +18888,17 @@
   "dong": "등촌동",
   "bjdCode": "1150010200",
   "parking": 646,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 1852,
+  "builder": "대한주택공사",
+  "developer": "대한주택공사",
+  "useDate": "19951010",
+  "dongCount": "9",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 695 등촌주공5단지",
+  "infoDate": "2026-12-23",
+  "far": 219.3,
+  "farChecked": true
  },
  "A15703313": {
   "kaptCode": "A15703313",
@@ -18832,7 +18962,17 @@
   "name": "등촌우성102동",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 220,
+  "builder": "우성건설",
+  "developer": "우성건설",
+  "useDate": "19920527",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 630-3 등촌우성102동",
+  "infoDate": "2026-12-23",
+  "parking": 72,
+  "parkingChecked": true
  },
  "A15776414": {
   "kaptCode": "A15776414",
@@ -18892,7 +19032,19 @@
   "name": "등촌주공9단지",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 1445,
+  "builder": "LH",
+  "developer": "LH",
+  "useDate": "19941104",
+  "dongCount": "7",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 704 등촌주공9단지",
+  "infoDate": "2026-12-23",
+  "parking": 331,
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15783701": {
   "kaptCode": "A15783701",
@@ -18937,55 +19089,137 @@
   "name": "등촌라인",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 317,
+  "builder": "라인건설",
+  "developer": "공군,유진 재건축주택조합",
+  "useDate": "19971029",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 628-15 등촌라인",
+  "infoDate": "2026-12-23",
+  "parking": 342,
+  "parkingChecked": true,
+  "far": 309.0,
+  "farChecked": true
  },
  "A15783902": {
   "kaptCode": "A15783902",
   "name": "등촌태영",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 226,
+  "builder": "태영건설(주)",
+  "developer": "등촌동 해바라기 재건축 주택조합",
+  "useDate": "19980625",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 632-2 등촌태영",
+  "infoDate": "2026-12-23",
+  "parking": 181,
+  "parkingChecked": true
  },
  "A15783905": {
   "kaptCode": "A15783905",
   "name": "등촌삼성한사랑",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 488,
+  "builder": "삼성중공업",
+  "developer": "삼성중공업",
+  "useDate": "19971217",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 632-4 등촌삼성한사랑",
+  "infoDate": "2026-12-23"
  },
  "A15783907": {
   "kaptCode": "A15783907",
   "name": "한사랑2차삼성아파트(등촌동)",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 678,
+  "builder": "삼성중공업(주)",
+  "developer": "등촌동 연합주택조합",
+  "useDate": "19990629",
+  "dongCount": "5",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 634-2 한사랑2차삼성아파트(등촌동)",
+  "infoDate": "2026-12-23",
+  "parking": 351,
+  "parkingChecked": true,
+  "far": 313.4,
+  "farChecked": true
  },
  "A15784003": {
   "kaptCode": "A15784003",
   "name": "등촌코오롱오투빌1차",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 382,
+  "builder": "코오롱건설",
+  "developer": "제일아파트 재건축조합",
+  "useDate": "19990614",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 642 등촌코오롱오투빌1차",
+  "infoDate": "2026-12-23",
+  "parking": 191,
+  "parkingChecked": true
  },
  "A15784008": {
   "kaptCode": "A15784008",
   "name": "등촌서광",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 633,
+  "builder": "서광건설",
+  "developer": "서광건설",
+  "useDate": "19990401",
+  "dongCount": "6",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 638 등촌서광",
+  "infoDate": "2026-12-23",
+  "parking": 455,
+  "parkingChecked": true,
+  "far": 291.4,
+  "farChecked": true
  },
  "A15784201": {
   "kaptCode": "A15784201",
   "name": "등촌현대1차(한마음)",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 340,
+  "builder": "현대건설",
+  "developer": "한마음주택조합",
+  "useDate": "19950713",
+  "dongCount": "1",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 655-27 등촌현대1차(한마음)",
+  "infoDate": "2026-12-23"
  },
  "A15784402": {
   "kaptCode": "A15784402",
   "name": "등촌태진아름",
   "gu": "강서구",
   "dong": "등촌동",
-  "bjdCode": "1150010200"
+  "bjdCode": "1150010200",
+  "households": 251,
+  "builder": "태진건설",
+  "developer": "신성주택,성우주택",
+  "useDate": "19950915",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 강서구 등촌동 676 등촌태진아름",
+  "infoDate": "2026-12-23",
+  "parking": 212,
+  "parkingChecked": true
  }
 }
