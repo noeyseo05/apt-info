@@ -232,7 +232,9 @@
     const SER = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5"].map(css);
     let mode = R ? "rone" : "ppy", on = ["서울", "마포구", "송파구"];
     const avail = (g) => mode === "rone" ? !!(R && R.series[g]) : (g === "서울" || has(g));
-    const series = (g) => mode === "rone" ? R.series[g].data.map((x) => ({ m: x.m, y: x.v })) : (g === "서울" ? S : G[g]).monthly.map((x) => ({ m: x.m, y: x.ppy }));
+    // 공식 지수는 서울(월간 표)과 구(주간 표)의 기준시점이 달라서, 그래프 첫 달을 100으로 맞춰 비교한다
+    const rebased = (d) => { const b = d.find((x) => x.m >= R.series["서울"].data[0].m) || d[0]; return d.map((x) => ({ m: x.m, y: x.v / b.v * 100 })); };
+    const series = (g) => mode === "rone" ? rebased(R.series[g].data) : (g === "서울" ? S : G[g]).monthly.map((x) => ({ m: x.m, y: x.ppy }));
     const months = S.monthly.map((x) => x.m);
     const modeEl = document.getElementById("trMode"), chipsEl = document.getElementById("trChips");
     let pc;
@@ -249,7 +251,7 @@
           scales: { x: { ticks: { maxTicksLimit: 5, maxRotation: 0 }, grid: { display: false } }, y: { ticks: { callback: (v) => mode === "rone" ? v : v.toLocaleString() + "만" }, grid: { color: css("--grid") } } } },
       });
       document.getElementById("trChartNote").textContent = mode === "rone"
-        ? `위: 한국부동산원 월간 아파트 매매가격지수 (기준시점=100) · 아래: 실거래 기준 서울 월별 거래량 · 마지막 막대(회색)는 집계 중`
+        ? `위: 한국부동산원 아파트 매매가격지수 (그래프 첫 달=100으로 맞춤, 구는 주간 지수의 월말 값) · 아래: 실거래 기준 서울 월별 거래량 · 마지막 막대(회색)는 집계 중`
         : `위: 월별 평당 중위가 (그달 거래된 단지 구성에 따라 출렁일 수 있어요) · 아래: 서울 월별 거래량 · 마지막 달은 집계 중`;
     }
     modeEl.addEventListener("click", (e) => { const m = e.target.closest("[data-m]"); if (m && !m.disabled) { mode = m.dataset.m; draw(); } });

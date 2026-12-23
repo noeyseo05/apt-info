@@ -52,33 +52,69 @@ def fetch_all(key, statbl, cycle, start):
     return rows
 
 
+CACHE = ROOT / "data" / "rone_weekly.json"
+
+
+def _ym(r):
+    m = re.search(r"(20\d{2})\D{0,3}(\d{1,2})", str(r.get("WRTTIME_DESC") or ""))
+    wid = str(r.get("WRTTIME_IDTFR_ID", ""))
+    if m:
+        return f"{m.group(1)}-{int(m.group(2)):02d}"
+    return f"{wid[:4]}-{wid[4:6]}" if len(wid) == 8 else None
+
+
 def weekly_gu(key, start_year):
-    """주간 지수에서 서울 각 구를 뽑아, 달마다 그달 마지막 주 값을 그달 값으로 쓴다."""
-    rows = fetch_all(key, WEEKLY, "WK", str(start_year))
-    samples = [r for r in rows if (r.get("CLS_FULLNM") or "").startswith("서울")][:3]
-    print("주간 표 예시:", [{k: r.get(k) for k in ("CLS_FULLNM", "WRTTIME_IDTFR_ID", "WRTTIME_DESC", "DTA_VAL")} for r in samples])
+    """주간 지수에서 서울 각 구만 받는다. 표 전체는 너무 커서, 구별 분류 ID(CLS_ID)를 한 번 찾아 두고
+    구마다 따로 요청한다. 받은 값은 data/rone_weekly.json 에 쌓아 두고 다음부터는 올해 것만 다시 받는다.
+    달마다 그달 마지막 주 값을 그달 값으로 쓴다."""
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    cls, data = cache.setdefault("cls", {}), cache.setdefault("data", {})
+    year = date.today().year
+    if len(cls) < 25:
+        t0 = time.time()
+        body = get({"KEY": key, "Type": "json", "pIndex": 1, "pSize": PAGE, "STATBL_ID": WEEKLY,
+                    "DTACYCLE_CD": "WK", "START_WRTTIME": str(year)})
+        rows = body[1]["row"] if len(body) > 1 else []
+        for r in rows:
+            parts = (r.get("CLS_FULLNM") or "").replace(" ", "").split(">")
+            if parts[0] == "서울" and len(parts) > 1 and parts[-1].endswith("구"):
+                cls[parts[-1]] = r["CLS_ID"]
+        print(f"구 분류 ID {len(cls)}개 확인 ({time.time() - t0:.1f}초), 예시 행:",
+              [{k: r.get(k) for k in ("CLS_ID", "CLS_FULLNM", "WRTTIME_IDTFR_ID", "WRTTIME_DESC", "DTA_VAL")} for r in rows[:2]])
+    for gu, cid in sorted(cls.items()):
+        have = data.setdefault(gu, {})
+        first = min((v[0] for v in have.values()), default="9999")
+        start = str(year) if first[:4] <= str(start_year) else str(start_year)
+        t0 = time.time()
+        rows = []
+        page = 1
+        while True:
+            body = get({"KEY": key, "Type": "json", "pIndex": page, "pSize": PAGE, "STATBL_ID": WEEKLY,
+                        "DTACYCLE_CD": "WK", "START_WRTTIME": start, "CLS_ID": cid})
+            total = int(body[0]["head"][0]["list_total_count"])
+            chunk = body[1]["row"] if total and len(body) > 1 else []
+            rows += chunk
+            if not chunk or len(rows) >= total:
+                break
+            page += 1
+        for r in rows:
+            ym = _ym(r)
+            try:
+                v = float(r["DTA_VAL"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if ym:
+                have[str(r.get("WRTTIME_IDTFR_ID"))] = [ym, v]
+        CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        print(f"  {gu}: {len(rows)}행 ({time.time() - t0:.1f}초)", flush=True)
     out = {}
-    for r in rows:
-        parts = (r.get("CLS_FULLNM") or r.get("CLS_NM") or "").replace(" ", "").split(">")
-        if parts[0] != "서울" or len(parts) == 1 or not parts[-1].endswith("구"):
-            continue
-        m = re.search(r"(20\d{2})\D{0,3}(\d{1,2})", str(r.get("WRTTIME_DESC") or ""))
-        wid = str(r.get("WRTTIME_IDTFR_ID", ""))
-        if m:
-            ym = f"{m.group(1)}-{int(m.group(2)):02d}"
-        elif len(wid) == 8:
-            ym = f"{wid[:4]}-{wid[4:6]}"
-        else:
-            continue
-        try:
-            v = float(r["DTA_VAL"])
-        except (KeyError, TypeError, ValueError):
-            continue
-        d = out.setdefault(parts[-1], {})
-        if ym not in d or wid >= d[ym][0]:
-            d[ym] = (wid, v)
-    print(f"주간 지수: {len(rows)}행, 서울 구 {len(out)}개")
-    return {g: {ym: v for ym, (_, v) in d.items()} for g, d in out.items()}
+    for gu, have in data.items():
+        d = {}
+        for wid in sorted(have):
+            ym, v = have[wid]
+            d[ym] = v  # 같은 달은 나중 주가 덮어씀 = 월말 값
+        out[gu] = d
+    return out
 
 
 def main():
@@ -104,17 +140,22 @@ def main():
         except (KeyError, TypeError, ValueError):
             continue
         series.setdefault(name, {})[f"{p[:4]}-{p[4:6]}"] = v
+    if "서울" not in series:
+        sys.exit(f"서울 지수를 찾지 못했어요 (받은 행 {len(rows)}개, 예: {rows[:1]})")
+    save(series)
     try:
         for g, d in weekly_gu(key, int(start[:4])).items():
             series.setdefault(g, d)
     except Exception as e:  # noqa: BLE001  구 단위 실패해도 서울 지수는 쓴다
         print(f"::warning::주간 구별 지수 실패: {e}")
-    if "서울" not in series:
-        sys.exit(f"서울 지수를 찾지 못했어요 (받은 행 {len(rows)}개, 예: {rows[:1]})")
+    save(series)
+
+
+def save(series):
     out = {"fetched": date.today().isoformat(), "table": "(월) 지역별 매매지수_아파트 · 구별은 (주) 매매가격지수의 월말 값",
            "series": {k: [{"m": m, "v": v} for m, v in sorted(d.items())] for k, d in series.items()}}
     OUT.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(f"R-ONE 지수: {len(rows)}행, 서울 포함 {len(series)}개 지역, 최신 {out['series']['서울'][-1]}")
+    print(f"R-ONE 지수 저장: {len(series)}개 지역, 서울 최신 {out['series']['서울'][-1]}", flush=True)
 
 
 if __name__ == "__main__":

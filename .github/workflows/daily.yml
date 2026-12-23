@@ -42,7 +42,7 @@ jobs:
         continue-on-error: true
         env:
           REB_API_KEY: ${{ secrets.REB_API_KEY }}
-        timeout-minutes: 5
+        timeout-minutes: 15
         run: python -u scripts/fetch_rone.py
       - name: 단지 정보 수집 (세대수·시공사)
         continue-on-error: true
