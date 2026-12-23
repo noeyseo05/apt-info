@@ -62,6 +62,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data site/data.json
           git diff --cached --quiet || git commit -m "data: $(TZ=Asia/Seoul date +%F) 실거래가 업데이트"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" || git pull --rebase -q --unshallow origin "${GITHUB_REF_NAME}"
           git push
       - name: 브라우저 캐시 무효화 (css·js 주소에 버전 붙이기)
         run: |

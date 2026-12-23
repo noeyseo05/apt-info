@@ -56,7 +56,7 @@
       datasets: Object.entries(data.district).map(([gu, rows]) => {
         const map = Object.fromEntries(rows.map((r) => [r.m, r]));
         return {
-          label: gu === "강서구" ? "강서구(마곡동)" : gu === "영등포구" ? "영등포구(양평동)" : gu, borderColor: css(GU_COLOR[gu]), backgroundColor: css(GU_COLOR[gu]),
+          label: gu === "강서구" ? "강서구(마곡·염창·등촌)" : gu === "영등포구" ? "영등포구(양평동)" : gu, borderColor: css(GU_COLOR[gu]), backgroundColor: css(GU_COLOR[gu]),
           borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: true,
           data: months.map((m) => ({ x: m, y: map[m] ? map[m].median : null, n: map[m] ? map[m].n : 0 })),
         };
@@ -355,7 +355,7 @@
     ["건물 유형", `${F.exclude_kinds.join("·")} 제외`, "공동주택 단지 정보의 단지 분류 기준", exN("주상복합")],
     ["양재 출퇴근", `편도 ${F.max_commute_min}분 이내`, "도보+전철 추정", exN("출퇴근")],
     ["연식", `${F.max_age_years}년 이하`, "준공 연도 기준 (20년 내외)", exN("연식")],
-    ["지역", "마포·용산·성동·동작구 + 마곡동·양평동", "", "-"],
+    ["지역", "마포·용산·성동·동작구 + 마곡·염창·등촌·양평동", "", "-"],
   ];
   document.getElementById("filters").innerHTML =
     `<div class="pills">${filterRows.map(([a, b]) => `<span class="pill"><span>${a}</span><b>${b}</b></span>`).join("")}</div>` +
