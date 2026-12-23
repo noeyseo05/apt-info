@@ -252,3 +252,16 @@ details.more[open] > summary { margin-bottom: 8px; }
   .tile b { font-size: 9.5px; letter-spacing: -.5px; } .tile span { font-size: 9.5px; letter-spacing: -.3px; }
   .rk .hm { display: none; }
 }
+
+.tr-ctrl { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 10px; align-items: center; }
+.tr-ctrl .tr-mode { margin: 0; }
+.tr-mode button small { font-size: 10px; opacity: .7; font-weight: 400; }
+.tr-warn { flex-basis: 100%; margin: 2px 0 0; color: #7a5200; }
+.tile.few { opacity: .45; }
+.rk tr.few td { color: var(--text-secondary); }
+.rk tr.few td span { opacity: .7; }
+.pairs { font-size: 10.5px; color: var(--text-secondary); margin-left: 2px; }
+@media (max-width: 760px) {
+  .tr-mode button { padding: 4px 8px; font-size: 12px; }
+  .tr-mode button small { display: none; }
+}

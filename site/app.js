@@ -211,22 +211,49 @@
       (nGu < 25 ? ` · 실거래는 지금 ${nGu}/25개 구가 3년치 수집을 마쳤고, 나머지는 매일 이어서 받아요` : "") +
       (R ? ` · 공식 지수: 한국부동산원 ${R.table}` : " · 공식 지수는 아직 받지 못했어요");
 
-    // 타일 지도: 같은 단지 비교 1년 변동
-    document.getElementById("trMapHint").textContent = `같은 단지·평형 비교 · ${ym(T.window[0])}~${ym(T.window[1])} vs 1년 전`;
+    // 기간·평형 선택 → 지도·순위표
+    const PER = [["12", "1년"], ["9", "9개월"], ["6", "6개월"], ["3", "3개월"], ["1", "1개월"]];
+    const SIZE = [["all", "전체"], ["20", "20평대", "전용 50~75㎡"], ["30", "30평대", "전용 75~99㎡"], ["40", "40평대 이상", "전용 99㎡ 이상"]];
+    let per = "12", size = "all";
+    const ctrl = document.getElementById("trCtrl");
     const POS = { "은평구": [2, 0], "종로구": [3, 0], "성북구": [4, 0], "강북구": [5, 0], "도봉구": [6, 0], "강서구": [0, 1], "마포구": [1, 1], "서대문구": [2, 1], "중구": [3, 1], "동대문구": [4, 1], "중랑구": [5, 1], "노원구": [6, 1], "양천구": [0, 2], "영등포구": [1, 2], "용산구": [2, 2], "성동구": [3, 2], "광진구": [4, 2], "강동구": [5, 2], "구로구": [0, 3], "동작구": [1, 3], "관악구": [2, 3], "서초구": [3, 3], "강남구": [4, 3], "송파구": [5, 3], "금천구": [1, 4] };
-    const STEPS = [[-Infinity, -5, "#4f86d9"], [-5, -2, "#9dbbe9"], [-2, 2, "#efefef"], [2, 5, "#f4b7ae"], [5, 10, "#ea8476"], [10, 20, "#d9564a"], [20, Infinity, "#b3302a"]];
-    const col = (v) => STEPS.find(([a, b]) => v >= a && v < b)[2];
+    const BASE = [-5, -2, 2, 5, 10, 20], SCALE = { "12": 1, "9": .75, "6": .5, "3": .3, "1": .15 };
+    const PAL = ["#4f86d9", "#9dbbe9", "#efefef", "#f4b7ae", "#ea8476", "#d9564a", "#b3302a"];
     const short = (g) => ({ "서대문구": "서대문", "동대문구": "동대문", "영등포구": "영등포" })[g] || g.replace(/구$/, "");
-    let tg = "";
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
-      const g = Object.keys(POS).find((k) => POS[k][0] === c && POS[k][1] === r);
-      if (!g) { tg += "<div></div>"; continue; }
-      const v = has(g) ? G[g].yoy : null;
-      tg += v == null ? `<div class="tile na" title="${g}: 수집 중"><b>${short(g)}</b><span>수집 중</span></div>`
-        : `<div class="tile" style="background:${col(v)};${Math.abs(v) >= 10 ? "color:#fff" : ""}" title="${g} ${v}% (${G[g].yoyPairs}쌍)"><b>${short(g)}</b><span>${v > 0 ? "+" : ""}${v}%</span></div>`;
+    const MIN_PAIRS = 10;
+    const winText = () => per === "1" ? `${ym(T.last)} vs 1개월 전` : `${ym(T.window[0])}~${ym(T.window[1])} vs ${PER.find((x) => x[0] === per)[1]} 전`;
+    function renderCmp() {
+      ctrl.innerHTML = `<div class="tr-mode">${PER.map(([k, l]) => `<button data-p="${k}" class="${per === k ? "on" : ""}">${l}</button>`).join("")}</div>` +
+        `<div class="tr-mode">${SIZE.map(([k, l, r]) => `<button data-s="${k}" class="${size === k ? "on" : ""}" ${r ? `title="${r}"` : ""}>${l}${r ? `<small> ${r}</small>` : ""}</button>`).join("")}</div>` +
+        (per === "1" || per === "3" ? `<p class="note tr-warn">⚠ ${per}개월 비교는 거래가 적고 최근 달은 신고(최대 30일)가 덜 끝나서 값이 크게 흔들릴 수 있어요. 비교 쌍이 ${MIN_PAIRS}개 미만인 구는 흐리게 표시해요.</p>` : "");
+      const thr = BASE.map((x) => Math.round(x * SCALE[per] * 10) / 10);
+      const col = (v) => PAL[thr.findIndex((t) => v < t) === -1 ? 6 : thr.findIndex((t) => v < t)];
+      const sizeLabel = SIZE.find((x) => x[0] === size);
+      document.getElementById("trMapHint").textContent = `같은 단지·평형 비교 · ${winText()} · ${sizeLabel[1]}${sizeLabel[2] ? ` (${sizeLabel[2]})` : ""}`;
+      let tg = "";
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
+        const g = Object.keys(POS).find((k) => POS[k][0] === c && POS[k][1] === r);
+        if (!g) { tg += "<div></div>"; continue; }
+        const [v, n] = has(g) ? G[g].size[size].chg[per] : [null, 0];
+        tg += v == null ? `<div class="tile na" title="${g}: 비교할 거래 부족 (${n}쌍)"><b>${short(g)}</b><span>${has(g) ? "거래 부족" : "수집 중"}</span></div>`
+          : `<div class="tile ${n < MIN_PAIRS ? "few" : ""}" style="background:${col(v)};${Math.abs(v) >= thr[4] ? "color:#fff" : ""}" title="${g} ${v}% (${n}쌍)"><b>${short(g)}</b><span>${v > 0 ? "+" : ""}${v}%</span></div>`;
+      }
+      document.getElementById("trMap").innerHTML = tg;
+      const lab = (a, b) => a == null ? `${b}% 미만` : b == null ? `+${a}% 이상` : `${a > 0 ? "+" : ""}${a}~${b > 0 ? "+" : ""}${b}%`;
+      document.getElementById("trLeg").innerHTML = PAL.map((c, i) => `<span><i style="background:${c}"></i> ${lab(i ? thr[i - 1] : null, i < 6 ? thr[i] : null)}</span>`).join("");
+      // 순위표
+      document.getElementById("trRankHint").textContent = `${winText()} · ${sizeLabel[1]} · 변동 순`;
+      const rows = ALL.map((g) => [g, has(g) ? G[g].size[size] : null]).sort((a, b) => (b[1]?.chg[per][0] ?? -999) - (a[1]?.chg[per][0] ?? -999));
+      const pl = PER.find((x) => x[0] === per)[1];
+      document.getElementById("trRank").innerHTML = `<thead><tr><th>구</th><th>평당가(만원)</th><th>중위가</th><th>${pl}(같은 단지)</th>${R ? `<th>${pl}(공식 지수${size === "all" ? "" : "·전체 면적"})</th>` : ""}<th>16.5억 이하</th><th class="hm">거래량</th></tr></thead><tbody>` +
+        rows.map(([g, r], k) => {
+          if (!r) return `<tr class="na"><td>${g}</td><td colspan="${R ? 6 : 5}" style="text-align:left">수집 중</td></tr>`;
+          const [v, n] = r.chg[per];
+          return `<tr class="${v == null || n < MIN_PAIRS ? "few" : ""}"><td>${k + 1}. ${g}</td><td>${r.ppy?.toLocaleString() ?? "-"}</td><td>${eok(r.price)}</td><td>${pct(v)} <span class="pairs">${n}쌍</span></td>${R ? `<td>${pct(R.series[g]?.chg?.[per], 2)}</td>` : ""}<td>${r.under ?? "-"}%</td><td class="hm">${r.n3}</td></tr>`;
+        }).join("") + "</tbody>";
     }
-    document.getElementById("trMap").innerHTML = tg;
-    document.getElementById("trLeg").innerHTML = STEPS.map(([a, b, c]) => `<span><i style="background:${c}"></i> ${a === -Infinity ? "−5% 미만" : b === Infinity ? "+20% 이상" : (a > 0 ? "+" : "") + a + "~" + (b > 0 ? "+" : "") + b + "%"}</span>`).join("");
+    ctrl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.p) per = b.dataset.p; if (b.dataset.s) size = b.dataset.s; renderCmp(); });
+    renderCmp();
 
     // 추이 그래프
     const SER = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5"].map(css);
@@ -263,12 +290,6 @@
       options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `${c.parsed.y.toLocaleString()}건` } } }, scales: { x: { ticks: { maxTicksLimit: 5, maxRotation: 0 }, grid: { display: false } }, y: { ticks: { maxTicksLimit: 3 }, grid: { color: css("--grid") } } } },
     });
 
-    // 순위표
-    document.getElementById("trRankHint").textContent = `${ym(T.window[0])}~${ym(T.window[1])} · 1년 변동 순`;
-    const rows = ALL.map((g) => [g, has(g) ? G[g] : null]).sort((a, b) => (b[1]?.yoy ?? -999) - (a[1]?.yoy ?? -999));
-    document.getElementById("trRank").innerHTML = `<thead><tr><th>구</th><th>평당가(만원)</th><th class="hm">59㎡</th><th>84㎡</th><th>1년(같은 단지)</th>${R ? "<th>1년(공식 지수)</th>" : ""}<th>16.5억 이하</th><th class="hm">거래량</th></tr></thead><tbody>` +
-      rows.map(([g, r], k) => r ? `<tr><td>${k + 1}. ${g}</td><td>${r.ppy?.toLocaleString() ?? "-"}</td><td class="hm">${eok(r.p59)}</td><td>${eok(r.p84)}</td><td>${pct(r.yoy)}</td>${R ? `<td>${pct(R.series[g]?.yoy, 2)}</td>` : ""}<td>${r.under ?? "-"}%</td><td class="hm">${r.n3}</td></tr>`
-        : `<tr class="na"><td>${g}</td><td colspan="${R ? 7 : 6}" style="text-align:left">수집 중</td></tr>`).join("") + "</tbody>";
   })();
 
   render();

@@ -272,6 +272,9 @@ def build_trend(seoul_trades, today_d, f):
     first_m = _ym_shift(cur_m, -35)
     ppy = lambda t: t["price"] / (t["area"] / 3.3058)
 
+    PERIODS = (12, 9, 6, 3, 1)
+    SIZES = {"all": (0, 999), "20": (50, 75), "30": (75, 99), "40": (99, 999)}  # 공급 20평대≈전용 50~75㎡, 30평대≈75~99㎡
+
     def summary(ts):
         by = defaultdict(list)
         for t in ts:
@@ -284,6 +287,22 @@ def build_trend(seoul_trades, today_d, f):
         mom, mpairs = same_unit_change(by.get(last, []), by.get(before, []))
         t59 = [t["price"] for t in cur if 59 <= t["area"] < 61]
         t84 = [t["price"] for t in cur if 84 <= t["area"] < 86]
+        # 기간 × 평형별: 같은 단지·평형 비교 변동률과 최근 구간 지표
+        size = {}
+        for sk, (lo, hi) in SIZES.items():
+            fit = lambda L: [t for t in L if lo <= t["area"] < hi]
+            c3 = fit(cur)
+            row = {"ppy": int(statistics.median(ppy(t) for t in c3)) if c3 else None,
+                   "price": int(statistics.median(t["price"] for t in c3)) if c3 else None,
+                   "under": round(sum(1 for t in c3 if t["price"] <= f["max_price_manwon"]) / len(c3) * 100) if c3 else None,
+                   "n3": len(c3), "chg": {}}
+            for p in PERIODS:
+                ms_now = [last] if p == 1 else win
+                ms_then = [_ym_shift(m, -p) for m in ms_now]
+                a = fit([t for m in ms_now for t in by.get(m, [])])
+                b = fit([t for m in ms_then for t in by.get(m, [])])
+                row["chg"][str(p)] = list(same_unit_change(a, b))
+            size[sk] = row
         return {
             "monthly": monthly,
             "ppy": int(statistics.median(ppy(t) for t in cur)) if cur else None,
@@ -291,13 +310,13 @@ def build_trend(seoul_trades, today_d, f):
             "p84": int(statistics.median(t84)) if t84 else None,
             "under": round(sum(1 for t in cur if t["price"] <= f["max_price_manwon"]) / len(cur) * 100) if cur else None,
             "n3": len(cur), "yoy": yoy, "yoyPairs": pairs, "mom": mom, "momPairs": mpairs,
-            "months": len({m for m in by if m < cur_m}),
+            "months": len({m for m in by if m < cur_m}), "size": size,
         }
 
     by_gu = defaultdict(list)
     for t in market:
         by_gu[t["gu"]].append(t)
-    out = {"window": [win[0], win[-1]], "prevWindow": [prev_win[0], prev_win[-1]], "current": cur_m,
+    out = {"window": [win[0], win[-1]], "last": last, "prevWindow": [prev_win[0], prev_win[-1]], "current": cur_m,
            "seoul": summary(market), "gus": {g: summary(v) for g, v in by_gu.items()}}
     rone = load_json(ROOT / "data" / "rone_index.json", {})
     if rone.get("series"):
@@ -310,7 +329,8 @@ def build_trend(seoul_trades, today_d, f):
             if not s:
                 continue
             lm = s[-1]["m"]
-            out["rone"]["series"][name] = {"data": s, "last": lm, "mom": chg(s, lm, _ym_shift(lm, -1)), "yoy": chg(s, lm, _ym_shift(lm, -12))}
+            out["rone"]["series"][name] = {"data": s, "last": lm, "mom": chg(s, lm, _ym_shift(lm, -1)), "yoy": chg(s, lm, _ym_shift(lm, -12)),
+                                           "chg": {str(p): chg(s, lm, _ym_shift(lm, -p)) for p in (12, 9, 6, 3, 1)}}
     return out
 
 
