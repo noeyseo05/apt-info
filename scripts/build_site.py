@@ -338,24 +338,82 @@ DROP_STATE = ROOT / "data" / "candidate_state.json"
 DROP_KEEP_DAYS = 90
 
 
+NEWS_STATE = ROOT / "data" / "news.json"
+NEWS_KEEP_DAYS = 60
+
+
+def track_news(items, prev_cands, drops):
+    """새 소식: 새로 후보가 된 단지, 후보 단지의 새 중개거래, 후보에서 빠진 단지, 기능 변경(config/changelog.json).
+    새 후보·새 거래는 data/news.json 에 쌓아 두고(60일), 빠진 단지는 최근에 제외된 곳 기록에서 가져온다."""
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    cutoff = (datetime.now(KST) - timedelta(days=NEWS_KEEP_DAYS)).strftime("%Y-%m-%d")
+    first_run = not NEWS_STATE.exists()
+    news = [n for n in load_json(NEWS_STATE, []) if n["date"] >= cutoff]
+    seen = {(n["kind"], n.get("id"), n.get("tradeDate")) for n in news}
+    label = lambda i: f'{i["aptNm"]} {i["pyeong"]:.0f}평 · {i["gu"]} {i["umdNm"]}'  # noqa: E731
+    for i in items:
+        p = (prev_cands or {}).get(i["id"])
+        if prev_cands is not None and p is None and ("new", i["id"], None) not in seen:
+            news.append({"date": today, "kind": "new", "id": i["id"], "text": f'{label(i)} 후보로 들어옴 ({i["total"]}점, {won(i["price"])})'})
+        ts = [t for t in i["trades"] if not t.get("direct")]
+        last = ts[-1] if ts else None
+        if first_run:  # 처음 만들 때는 최근 30일 계약 거래로 채운다 (날짜 = 계약일)
+            for k, t in enumerate(ts):
+                if t["d"] >= (datetime.now(KST) - timedelta(days=30)).strftime("%Y-%m-%d") and k:
+                    news.append(_trade_news(i, t, ts[k - 1]["p"], t["d"], label))
+            continue
+        if p and last and p.get("lastDate") and last["d"] > p["lastDate"] and ("trade", i["id"], last["d"]) not in seen:
+            news.append(_trade_news(i, last, p.get("lastPrice"), today, label))
+    NEWS_STATE.write_text(json.dumps(news, ensure_ascii=False, indent=1), encoding="utf-8")
+    out = list(news)
+    for d in drops:
+        if d["date"] >= cutoff:
+            out.append({"date": d["date"], "kind": "drop", "id": d["id"], "text": f'{d["aptNm"]} {d["pyeong"]:.0f}평 · {d["gu"]} {d["umdNm"]} 후보에서 빠짐: {d["reason"]}'})
+    for e in load_json(ROOT / "config" / "changelog.json", {}).get("entries", []):
+        if e["date"] >= cutoff:
+            out.append({"date": e["date"], "kind": "feature", "text": e["text"]})
+    order = {"new": 0, "drop": 1, "trade": 2, "feature": 3}
+    out.sort(key=lambda n: (n["date"], -order[n["kind"]]), reverse=True)
+    return out[:80]
+
+
+def _trade_news(i, t, before, day, label):
+    diff = f' (직전 {won(before)}, {(t["p"] / before - 1) * 100:+.1f}%)' if before else ""
+    return {"date": day, "kind": "trade", "id": i["id"], "tradeDate": t["d"],
+            "text": f'{label(i)} 새 거래 {won(t["p"])} · {t["d"][5:].replace("-", ".")} 계약{diff}'}
+
+
+def won(m):
+    if m is None:
+        return "-"
+    eok, rest = divmod(int(m), 10000)
+    return (f"{eok}억" if eok else "") + (f" {rest:,}" if rest else "")
+
+
 def track_drops(items, why, last_trade):
     """어제까지 후보였다가 오늘 빠진 단지를 사유와 함께 기록(최근 90일 보관). 다시 후보가 되면 목록에서 지운다."""
     today = datetime.now(KST).strftime("%Y-%m-%d")
     state = load_json(DROP_STATE, {})
     prev = state.get("candidates")
-    cur = {i["id"]: {k: i[k] for k in ("aptNm", "gu", "umdNm", "area", "pyeong")} for i in items}
+    cur = {}
+    for i in items:
+        cur[i["id"]] = {k: i[k] for k in ("aptNm", "gu", "umdNm", "area", "pyeong")}
+        ts = [t for t in i["trades"] if not t.get("direct")]
+        if ts:
+            cur[i["id"]].update(lastDate=ts[-1]["d"], lastPrice=ts[-1]["p"])
     drops = [d for d in state.get("drops", []) if d["id"] not in cur]
     if prev is not None:
         known = {d["id"] for d in drops}
         for gid, info in prev.items():
             if gid not in cur and gid not in known:
+                info = {k: v for k, v in info.items() if k not in ("lastDate", "lastPrice")}
                 drops.append({"id": gid, **info, "date": today, "reason": why.get(gid, "평형 범위 밖 또는 거래 자료에서 빠짐")})
     cutoff = (datetime.now(KST) - timedelta(days=DROP_KEEP_DAYS)).strftime("%Y-%m-%d")
     for d in drops:  # 마지막 중개거래가는 매일 최신값으로 갱신
         d.update(last_trade.get(d["id"], {}))
     drops = sorted((d for d in drops if d["date"] >= cutoff), key=lambda d: (d["date"], d["aptNm"]), reverse=True)
     DROP_STATE.write_text(json.dumps({"candidates": cur, "drops": drops}, ensure_ascii=False, indent=1), encoding="utf-8")
-    return drops
+    return drops, prev
 
 
 def main():
@@ -541,7 +599,8 @@ def main():
         json.dump({"items": [{k: i[k] for k in ("id", "aptNm", "gu", "umdNm", "area", "pyeong")} for i in items], "why": why},
                   sys.stdout, ensure_ascii=False)
         return
-    recent_drops = track_drops(items, why, last_trade)
+    recent_drops, prev_cands = track_drops(items, why, last_trade)
+    news = track_news(items, prev_cands, recent_drops)
 
     latest_trade = max(t["date"] for t in trades)
     out = {
@@ -556,6 +615,7 @@ def main():
         "recentDrops": recent_drops,
         "watch": watch,
         "trend": trend,
+        "news": news,
     }
     (ROOT / "site" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(f"후보 {len(items)}개 (거래 {len(trades)}건, 최신 거래일 {latest_trade}), 제외: {dict(excluded)}")

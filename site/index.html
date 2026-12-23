@@ -23,7 +23,12 @@
   <p class="meta" id="meta">불러오는 중…</p>
 </header>
 
-<div class="guide-bar"><button type="button" id="guideOpen">📖 이 보고서 보는 법</button></div>
+<div class="guide-bar"><button type="button" id="guideOpen">📖 이 보고서 보는 법</button><a class="gb-link" href="trend.html">📈 서울 시세 동향</a></div>
+<button type="button" class="news-bar" id="newsBar" hidden aria-haspopup="dialog">
+  <span class="nb-title">새 소식<i class="nb-badge" id="newsBadge" hidden></i></span>
+  <span class="nb-line" id="newsLine" aria-live="off"></span>
+  <span class="nb-more">전체 ›</span>
+</button>
 
 <section class="card">
   <h2>필수 조건 <span class="hint">하나라도 어기면 제외</span></h2>
@@ -88,23 +93,7 @@
   <div id="watchList"></div>
 </section>
 
-<section class="card" id="trendSec">
-  <h2>서울 시세 동향 <span class="hint">국토교통부 실거래가(중개거래) · 한국부동산원 공식 지수</span></h2>
-  <div class="kpis" id="trKpis"></div>
-  <p class="note" id="trNote"></p>
-  <h3 class="tr-h">구별 가격 변동 <span class="hint" id="trMapHint"></span></h3>
-  <div class="tr-ctrl" id="trCtrl"></div>
-  <div class="tg" id="trMap"></div><div class="tr-leg" id="trLeg"></div>
-  <h3 class="tr-h">가격·거래량 추이 <span class="hint">최근 3년 · 구를 눌러 비교 (최대 5개)</span></h3>
-  <div class="tr-ctrl"><div class="tr-mode" id="trMode"></div><div class="tr-mode" id="trRange"></div></div>
-  <div class="chips" id="trChips"></div>
-  <div style="height:240px"><canvas id="trPrice"></canvas></div>
-  <div style="height:110px;margin-top:10px"><canvas id="trVol"></canvas></div>
-  <p class="note" id="trChartNote"></p>
-  <h3 class="tr-h">구별 순위표 <span class="hint" id="trRankHint"></span></h3>
-  <div class="scroll"><table class="rk" id="trRank"></table></div>
-  <p class="note">같은 단지: 두 기간에 모두 거래된 같은 단지·같은 평형끼리 중위가를 비교한 변동률의 중간값(쌍 = 비교한 단지·평형 수) · 1개월은 직전 달끼리, 나머지는 최근 3개월을 그만큼 앞선 3개월과 비교 · 평형은 공급면적 기준(20평대 ≈ 전용 50~75㎡, 30평대 ≈ 75~99㎡, 40평대 이상 ≈ 99㎡ 이상) · 16.5억 이하: 그 구 거래 중 16.5억 이하 비율</p>
-</section>
+
 
 
 <footer>
@@ -112,6 +101,13 @@
   실거래 신고는 계약 후 30일 이내라 최근 한 달 데이터는 계속 늘어납니다.
   역 도보·양재 출퇴근·평지 값은 추정치이며 직접 확인이 필요합니다. 매일 낮 12시(KST) 자동 갱신.
 </footer>
+<dialog id="news" aria-labelledby="newsTitle">
+  <div class="g-head">
+    <h2 id="newsTitle">새 소식 <span class="hint">최근 60일 · 매일 12시 갱신</span></h2>
+    <button type="button" class="g-close" id="newsClose" aria-label="새 소식 닫기">✕</button>
+  </div>
+  <div class="g-body" id="newsList"></div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="g-head">
     <h2 id="guideTitle">이 보고서 보는 법</h2>

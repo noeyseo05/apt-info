@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울 아파트 시세 동향</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/chart.umd.min.js"></script>
+</head>
+<body class="viz-root">
+<header class="report-head">
+  <div class="kicker" id="kicker">서울 아파트 시세 동향</div>
+  <h1>서울 아파트 시세 동향</h1>
+  <div class="rule"></div>
+  <div class="meta-grid">
+    <div>대상 지역<b>서울 25개 구</b></div>
+    <div>비교 방법<b>같은 단지·같은 평형끼리</b></div>
+    <div>자료<b>국토교통부 실거래가 · 한국부동산원</b></div>
+    <div>업데이트<b id="updated">매일 12:00</b></div>
+  </div>
+</header>
+
+<div class="guide-bar"><a class="gb-link" href="./">← 후보 단지 보고서</a></div>
+
+<section class="card" id="trendSec">
+  <h2>서울 시세 동향 <span class="hint">국토교통부 실거래가(중개거래) · 한국부동산원 공식 지수</span></h2>
+  <div class="kpis" id="trKpis"></div>
+  <p class="note" id="trNote"></p>
+  <h3 class="tr-h">구별 가격 변동 <span class="hint" id="trMapHint"></span></h3>
+  <div class="tr-ctrl" id="trCtrl"></div>
+  <div class="tg" id="trMap"></div><div class="tr-leg" id="trLeg"></div>
+  <h3 class="tr-h">가격·거래량 추이 <span class="hint">최근 3년 · 구를 눌러 비교 (최대 5개)</span></h3>
+  <div class="tr-ctrl"><div class="tr-mode" id="trMode"></div><div class="tr-mode" id="trRange"></div></div>
+  <div class="chips" id="trChips"></div>
+  <div style="height:240px"><canvas id="trPrice"></canvas></div>
+  <div style="height:110px;margin-top:10px"><canvas id="trVol"></canvas></div>
+  <p class="note" id="trChartNote"></p>
+  <h3 class="tr-h">구별 순위표 <span class="hint" id="trRankHint"></span></h3>
+  <div class="scroll"><table class="rk" id="trRank"></table></div>
+  <p class="note">같은 단지: 두 기간에 모두 거래된 같은 단지·같은 평형끼리 중위가를 비교한 변동률의 중간값(쌍 = 비교한 단지·평형 수) · 1개월은 직전 달끼리, 나머지는 최근 3개월을 그만큼 앞선 3개월과 비교 · 평형은 공급면적 기준(20평대 ≈ 전용 50~75㎡, 30평대 ≈ 75~99㎡, 40평대 이상 ≈ 99㎡ 이상) · 16.5억 이하: 그 구 거래 중 16.5억 이하 비율</p>
+</section>
+
+<footer>
+  실거래가는 국토교통부 아파트 매매 실거래가(공공데이터포털)의 중개거래 기준이며, 계약 해제 건은 제외합니다.
+  신고는 계약 후 30일 이내라 최근 한 달 데이터는 계속 늘어납니다. 공식 지수는 한국부동산원 R-ONE 통계입니다. 매일 낮 12시(KST) 자동 갱신.
+</footer>
+<script src="trend.js"></script>
+</body>
+</html>
