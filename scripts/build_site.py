@@ -239,6 +239,81 @@ def this_year_of(d):
     return d.year
 
 
+def _ym_shift(ym, k):
+    y, m = int(ym[:4]), int(ym[5:7]) + k
+    while m <= 0:
+        y, m = y - 1, m + 12
+    while m > 12:
+        y, m = y + 1, m - 12
+    return f"{y}-{m:02d}"
+
+
+def same_unit_change(cur, prev, min_pairs=5):
+    """같은 단지·같은 평형끼리 두 기간 중위가 비율의 중간값(%). 단지 구성 차이로 생기는 착시를 줄인다."""
+    def by_unit(ts):
+        d = defaultdict(list)
+        for t in ts:
+            d[(t.get("aptSeq") or f"{t['gu']}|{t['umdNm']}|{t['aptNm']}", int(t["area"]))].append(t["price"])
+        return d
+    a, b = by_unit(cur), by_unit(prev)
+    ratios = [statistics.median(a[k]) / statistics.median(b[k]) for k in a.keys() & b.keys()]
+    if len(ratios) < min_pairs:
+        return None, len(ratios)
+    return round((statistics.median(ratios) - 1) * 100, 1), len(ratios)
+
+
+def build_trend(seoul_trades, today_d, f):
+    """서울 시세 동향: 구별 월별 평당 중위가·거래량, 최근 3개월 지표, 같은 단지·평형 비교 변동률, R-ONE 공식 지수."""
+    market = [t for t in seoul_trades if not is_direct(t)]
+    cur_m = today_d.strftime("%Y-%m")             # 이번 달: 신고 기간이 남아 집계 중
+    win = [_ym_shift(cur_m, -k) for k in (3, 2, 1)]  # 직전 완결 3개월
+    prev_win = [_ym_shift(m, -12) for m in win]
+    last, before = win[-1], win[-2]
+    first_m = _ym_shift(cur_m, -35)
+    ppy = lambda t: t["price"] / (t["area"] / 3.3058)
+
+    def summary(ts):
+        by = defaultdict(list)
+        for t in ts:
+            if t["date"][:7] >= first_m:
+                by[t["date"][:7]].append(t)
+        monthly = [{"m": m, "ppy": int(statistics.median(ppy(t) for t in v)), "n": len(v)} for m, v in sorted(by.items())]
+        cur = [t for m in win for t in by.get(m, [])]
+        prev = [t for m in prev_win for t in by.get(m, [])]
+        yoy, pairs = same_unit_change(cur, prev)
+        mom, mpairs = same_unit_change(by.get(last, []), by.get(before, []))
+        t59 = [t["price"] for t in cur if 59 <= t["area"] < 61]
+        t84 = [t["price"] for t in cur if 84 <= t["area"] < 86]
+        return {
+            "monthly": monthly,
+            "ppy": int(statistics.median(ppy(t) for t in cur)) if cur else None,
+            "p59": int(statistics.median(t59)) if t59 else None,
+            "p84": int(statistics.median(t84)) if t84 else None,
+            "under": round(sum(1 for t in cur if t["price"] <= f["max_price_manwon"]) / len(cur) * 100) if cur else None,
+            "n3": len(cur), "yoy": yoy, "yoyPairs": pairs, "mom": mom, "momPairs": mpairs,
+            "months": len({m for m in by if m < cur_m}),
+        }
+
+    by_gu = defaultdict(list)
+    for t in market:
+        by_gu[t["gu"]].append(t)
+    out = {"window": [win[0], win[-1]], "prevWindow": [prev_win[0], prev_win[-1]], "current": cur_m,
+           "seoul": summary(market), "gus": {g: summary(v) for g, v in by_gu.items()}}
+    rone = load_json(ROOT / "data" / "rone_index.json", {})
+    if rone.get("series"):
+        def chg(s, a, b):
+            d = {x["m"]: x["v"] for x in s}
+            return round((d[a] / d[b] - 1) * 100, 2) if a in d and b in d else None
+        out["rone"] = {"fetched": rone.get("fetched"), "table": rone.get("table"), "series": {}}
+        for name, s in rone["series"].items():
+            s = [x for x in s if x["m"] >= first_m]
+            if not s:
+                continue
+            lm = s[-1]["m"]
+            out["rone"]["series"][name] = {"data": s, "last": lm, "mom": chg(s, lm, _ym_shift(lm, -1)), "yoy": chg(s, lm, _ym_shift(lm, -12))}
+    return out
+
+
 DROP_STATE = ROOT / "data" / "candidate_state.json"
 DROP_KEEP_DAYS = 90
 
@@ -270,7 +345,8 @@ def main():
     rides = {k: v for k, v in areas["station_to_yangjae_min"].items() if not k.startswith("_")}
     lawd_to_gu = areas["districts"]
     watch_districts = {k: v for k, v in areas.get("watch_districts", {}).items() if not k.startswith("_")}
-    all_gu = {**lawd_to_gu, **watch_districts}
+    trend_districts = {k: v for k, v in areas.get("trend_districts", {}).items() if not k.startswith("_")}
+    all_gu = {**lawd_to_gu, **watch_districts, **trend_districts}
     dong_filter = {k: v for k, v in areas.get("dong_filter", {}).items() if not k.startswith("_")}
     # AS_OF=YYYY-MM-DD 로 실행하면 그날까지의 거래만으로 계산(과거 후보 목록 재현용, 결과 파일은 쓰지 않음)
     as_of = os.environ.get("AS_OF")
@@ -286,16 +362,16 @@ def main():
         for t in load_json(p, []):
             if t.get("cancelled") or not t.get("price"):
                 continue
-            if gu in dong_filter and t.get("umdNm") not in dong_filter[gu]:
-                continue  # 일부 동만 보는 구(예: 강서구 마곡동)
             if as_of and t["date"] > as_of:
                 continue
             t["gu"] = gu
             trades.append(t)
     if not trades:
         sys.exit("data/trades 에 데이터가 없습니다. fetch_trades.py 를 먼저 실행하세요.")
-    all_trades = trades
+    seoul_trades = trades  # 서울 시세 동향: 구 전체
     main_gus = set(lawd_to_gu.values())
+    # 후보·눈여겨 볼 부동산: 일부 동만 보는 구(예: 강서구 마곡동)는 그 동만
+    all_trades = [t for t in seoul_trades if not (t["gu"] in dong_filter and t.get("umdNm") not in dong_filter[t["gu"]])]
     trades = [t for t in all_trades if t["gu"] in main_gus]
 
     # 구별 추세(59~85㎡)
@@ -440,6 +516,7 @@ def main():
 
     items.sort(key=lambda i: -i["total"])
     watch = build_watch(all_trades, areas, cfg, cidx, overrides)
+    trend = build_trend(seoul_trades, today_d, f)
     if as_of:
         json.dump({"items": [{k: i[k] for k in ("id", "aptNm", "gu", "umdNm", "area", "pyeong")} for i in items], "why": why},
                   sys.stdout, ensure_ascii=False)
@@ -458,6 +535,7 @@ def main():
         "items": items,
         "recentDrops": recent_drops,
         "watch": watch,
+        "trend": trend,
     }
     (ROOT / "site" / "data.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(f"후보 {len(items)}개 (거래 {len(trades)}건, 최신 거래일 {latest_trade}), 제외: {dict(excluded)}")

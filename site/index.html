@@ -88,6 +88,23 @@
   <div id="watchList"></div>
 </section>
 
+<section class="card" id="trendSec">
+  <h2>서울 시세 동향 <span class="hint">국토교통부 실거래가(중개거래) · 한국부동산원 공식 지수</span></h2>
+  <div class="kpis" id="trKpis"></div>
+  <p class="note" id="trNote"></p>
+  <h3 class="tr-h">구별 1년 변동 <span class="hint" id="trMapHint"></span></h3>
+  <div class="tg" id="trMap"></div><div class="tr-leg" id="trLeg"></div>
+  <h3 class="tr-h">가격·거래량 추이 <span class="hint">최근 3년 · 구를 눌러 비교 (최대 5개)</span></h3>
+  <div class="tr-mode" id="trMode"></div>
+  <div class="chips" id="trChips"></div>
+  <div style="height:240px"><canvas id="trPrice"></canvas></div>
+  <div style="height:110px;margin-top:10px"><canvas id="trVol"></canvas></div>
+  <p class="note" id="trChartNote"></p>
+  <h3 class="tr-h">구별 순위표 <span class="hint" id="trRankHint"></span></h3>
+  <div class="scroll"><table class="rk" id="trRank"></table></div>
+  <p class="note">1년 변동(같은 단지): 두 기간에 모두 거래된 같은 단지·같은 평형끼리 중위가를 비교한 변동률의 중간값 · 16.5억 이하: 그 구 거래 중 16.5억 이하 비율</p>
+</section>
+
 
 <footer>
   가격은 국토교통부 아파트 매매 실거래가(공공데이터포털)를 기준으로 하며, 계약 해제 건은 제외합니다.

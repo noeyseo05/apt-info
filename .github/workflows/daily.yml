@@ -36,8 +36,14 @@ jobs:
         continue-on-error: true
         env:
           MOLIT_API_KEY: ${{ secrets.MOLIT_API_KEY }}
-        timeout-minutes: 20
+        timeout-minutes: 45
         run: python -u scripts/fetch_trades.py
+      - name: 공식 가격지수 (한국부동산원 R-ONE)
+        continue-on-error: true
+        env:
+          REB_API_KEY: ${{ secrets.REB_API_KEY }}
+        timeout-minutes: 5
+        run: python -u scripts/fetch_rone.py
       - name: 단지 정보 수집 (세대수·시공사)
         continue-on-error: true
         env:
