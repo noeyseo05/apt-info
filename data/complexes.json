@@ -17813,7 +17813,9 @@
   "dongCount": "1",
   "kind": "",
   "addr": "서울특별시 강서구 염창동 282-19 염창현대아이파크아파트",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "far": 368.5,
+  "farChecked": true
  },
  "A10024436": {
   "kaptCode": "A10024436",
@@ -18538,7 +18540,9 @@
   "addr": "서울특별시 강서구 등촌동 711- 등촌월드메르디앙",
   "infoDate": "2026-12-23",
   "parking": 146,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 291.2,
+  "farChecked": true
  },
  "A10022233": {
   "kaptCode": "A10022233",
@@ -18555,7 +18559,9 @@
   "addr": "서울특별시 강서구 등촌동 640- 등촌2차보람아파트",
   "infoDate": "2026-12-23",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 298.7,
+  "farChecked": true
  },
  "A10022348": {
   "kaptCode": "A10022348",
@@ -18648,7 +18654,9 @@
   "addr": "서울특별시 강서구 등촌동 648-5 아임2030(청년주택)",
   "infoDate": "2026-12-23",
   "parking": 106,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 499.9,
+  "farChecked": true
  },
  "A10025703": {
   "kaptCode": "A10025703",
@@ -18836,7 +18844,9 @@
   "dongCount": "6",
   "kind": "아파트",
   "addr": "서울특별시 강서구 등촌동 687 등촌주공2단지",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "far": 229.3,
+  "farChecked": true
  },
  "A15703306": {
   "kaptCode": "A15703306",
@@ -18986,7 +18996,9 @@
   "addr": "서울특별시 강서구 등촌동 630-3 등촌우성102동",
   "infoDate": "2026-12-23",
   "parking": 72,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15776414": {
   "kaptCode": "A15776414",
@@ -19003,7 +19015,9 @@
   "addr": "서울특별시 강서구 등촌동 690 등촌주공4단지",
   "infoDate": "2026-12-23",
   "parking": 340,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 192.7,
+  "farChecked": true
  },
  "A15776617": {
   "kaptCode": "A15776617",
@@ -19039,7 +19053,9 @@
   "addr": "서울특별시 강서구 등촌동 707 등촌주공7단지",
   "infoDate": "2026-12-23",
   "parking": 260,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15776916": {
   "kaptCode": "A15776916",
@@ -19132,7 +19148,9 @@
   "addr": "서울특별시 강서구 등촌동 632-2 등촌태영",
   "infoDate": "2026-12-23",
   "parking": 181,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 331.1,
+  "farChecked": true
  },
  "A15783905": {
   "kaptCode": "A15783905",
@@ -19185,7 +19203,9 @@
   "addr": "서울특별시 강서구 등촌동 642 등촌코오롱오투빌1차",
   "infoDate": "2026-12-23",
   "parking": 191,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 347.5,
+  "farChecked": true
  },
  "A15784008": {
   "kaptCode": "A15784008",
@@ -19241,5 +19261,14 @@
   "parkingChecked": true,
   "far": 239.7,
   "farChecked": true
+ },
+ "A10019783": {
+  "kaptCode": "A10019783",
+  "name": "JH 타워",
+  "gu": "성동구",
+  "dong": "용답동",
+  "bjdCode": "1120012200",
+  "parking": 0,
+  "parkingChecked": true
  }
 }
