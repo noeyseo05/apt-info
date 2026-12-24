@@ -174,7 +174,7 @@
   (function watch() {
     const ws = data.watch || [], W = cfg.watch || {}, F = cfg.filters;
     document.getElementById("watchNote").textContent =
-      `${["서초구", "송파구", "동작구", "마포구", "용산구", "성동구"].join("·")} · 1년 전(9~15개월 전) 중개거래 중위가 대비 최근 3개월 중위가가 ${W.min_drop_pct ?? 5}% 이상 내린 단지·평형 (양쪽 모두 ${W.min_trades ?? 2}건 이상) · 조건: 전용 ${F.min_area_m2}㎡ 이상, ${F.min_households}세대 이상, 주차 ${F.min_parking_per_household}대/세대 이상, ${F.max_age_years}년 이내`;
+      `${["서초구", "송파구", "동작구", "마포구", "용산구", "성동구"].join("·")} · 1년 전(9~15개월 전) 중개거래 중위가 대비 최근 3개월 중위가가 ${W.min_drop_pct ?? 5}% 이상 내린 단지·평형 (양쪽 모두 ${W.min_trades ?? 2}건 이상) · 조건: 전용 ${F.min_area_m2}㎡ 이상, ${F.min_households}세대 이상, 주차 ${F.min_parking_per_household}대/세대 이상, ${F.min_build_year}년 이후 준공`;
     // 중위가를 낸 거래들의 기간: 같은 날이면 하나, 아니면 처음~끝 (YY.MM.DD)
     const fd = (d) => d.slice(2).replace(/-/g, ".");
     const span = (r) => !r ? "" : r[0] === r[1] ? fd(r[0]) : `${fd(r[0])}~${fd(r[1])}`;
@@ -328,7 +328,7 @@
     ["용적률", `${F.max_far_percent}% 이하`, "건축물대장 기준", exN("용적률")],
     ["건물 유형", `${F.exclude_kinds.join("·")} 제외`, "공동주택 단지 정보의 단지 분류 기준", exN("주상복합")],
     ["양재 출퇴근", `편도 ${F.max_commute_min}분 이내`, "도보+전철 추정", exN("출퇴근")],
-    ["연식", `${F.max_age_years}년 이하`, "준공 연도 기준 (20년 내외)", exN("연식")],
+    ["연식", `${F.min_build_year}년 이후 준공`, `준공 연도 기준 · ${W.age.old_until_year}년 이전 준공은 연식 점수 ${W.age.old_points}점`, exN("연식")],
     ["지역", "마포·용산·성동·동작구 + 마곡·염창·등촌·양평동", "", "-"],
   ];
   document.getElementById("filters").innerHTML =
@@ -341,7 +341,7 @@
     price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.target_price_manwon)}이면 만점 · 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점) · ${won(F.target_price_manwon)} 초과~${won(F.max_price_manwon)}는 ${W.price.max}점→${W.price.over_target_min_points}점으로 감점`,
     commute: `도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}`,
     builder: `10대 건설사 12.5점 · 20위권 7.5점 · 기타 2.5점 (공동주택 단지 정보의 시공사 기준)`,
-    age: fmtBands(W.age.bands, "년"),
+    age: `준공 ${fmtBands(W.age.bands, "년")} · 단, ${F.min_build_year}~${W.age.old_until_year}년 준공은 ${W.age.old_points}점`,
     flat: `동 단위 평지 등급(0~100%) × ${W.flat.max}`,
     size: `${fmtBands(W.size.bands)}${F.min_area_m2 < 59 ? ` · 59㎡ 미만은 1㎡당 ${W.size.below_per_m2}점 감점` : ""} · 85㎡ 초과는 1㎡당 ${W.size.above_per_m2}점 감점 (105㎡ ${10 - 20 * W.size.above_per_m2}점, ${85 + 10 / W.size.above_per_m2}㎡ 이상 0점)`,
   };

@@ -5,7 +5,8 @@
     "min_area_m2": 59,
     "max_area_m2": null,
     "max_commute_min": 90,
-    "max_age_years": 23,
+    "min_build_year": 2000,
+    "_build_year": "2000년 이후 준공만 후보. 2005년 이전(2000~2005년) 준공은 연식 점수 0점",
     "recent_months_for_price": 12,
     "min_households": 400,
     "min_parking_per_household": 1.0,
@@ -57,6 +58,9 @@
     "age": {
       "max": 12.5,
       "label": "건물 연식",
+      "old_until_year": 2005,
+      "old_points": 0,
+      "_old": "이 연도 이전(포함) 준공은 연차와 관계없이 old_points",
       "bands": [
         [
           10,

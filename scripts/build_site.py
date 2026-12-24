@@ -73,7 +73,7 @@ def score(item, cfg):
         "size": size_score(item["area"], w["size"]),
         "price": price_score(item["price"], {**w["price"], "target": cfg["filters"]["target_price_manwon"], "cap": cfg["filters"]["max_price_manwon"]}),
         "commute": band_score(item["commute"], w["commute"]["bands"]),
-        "age": band_score(item["age"], w["age"]["bands"]),
+        "age": w["age"]["old_points"] if item["buildYear"] and item["buildYear"] <= w["age"]["old_until_year"] else band_score(item["age"], w["age"]["bands"]),
         "builder": item["builderPoints"],
     }
     return s, round(sum(s.values()), 1)
@@ -209,7 +209,7 @@ def build_watch(all_trades, areas, cfg, cidx, overrides):
         if change > -min_drop:
             continue
         age = this_year_of(today_d) - last["buildYear"] if last["buildYear"] else 99
-        if age > f["max_age_years"]:
+        if not last["buildYear"] or last["buildYear"] < f["min_build_year"]:
             continue
         cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
         households = cx.get("households") if cx else None
@@ -498,8 +498,9 @@ def main():
         if price > f["max_price_manwon"]:
             excluded["16.5억 초과"] += 1; why[gid] = f"가격 16.5억 초과 ({price / 10000:.2f}억)"
             continue
-        if age > f["max_age_years"]:
-            excluded["연식 초과"] += 1; why[gid] = f"연식 {f['max_age_years']}년 초과 ({age}년차)"
+        if not last["buildYear"] or last["buildYear"] < f["min_build_year"]:
+            excluded["연식(2000년 이전 준공)"] += 1
+            why[gid] = f"{f['min_build_year']}년 이전 준공 ({last['buildYear']}년)" if last["buildYear"] else "준공 연도 정보 없음"
             continue
 
         cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
