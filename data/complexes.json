@@ -17980,7 +17980,9 @@
   "dongCount": "4",
   "kind": "아파트",
   "addr": "서울특별시 강서구 염창동 305 염창1차보람더하임아파트",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "far": 249.6,
+  "farChecked": true
  },
  "A15704009": {
   "kaptCode": "A15704009",
@@ -19167,7 +19169,9 @@
   "addr": "서울특별시 강서구 등촌동 632-4 등촌삼성한사랑",
   "infoDate": "2026-12-23",
   "parking": 254,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 265.3,
+  "farChecked": true
  },
  "A15783907": {
   "kaptCode": "A15783907",
