@@ -134,7 +134,7 @@
           <span class="small">${i.priceDate.slice(2).replace(/-/g, ".")} 중개</span>
           ${i.suspiciousCount ? `<div class="small warn">⚠ 직거래 의심 거래 ${i.suspiciousCount}건은 가격 판단에서 뺐어요</div>` : ""}</div>
         <dl class="apt-grid">
-          <div><dt>🚇 ${esc(i.station ?? "-")}</dt><dd>도보 ${i.walk}분</dd></div>
+          <div><dt>🚇 ${esc(i.station ?? "-")}${i.stationLight ? ` <small class="lr">경전철</small>` : ""}</dt><dd>도보 ${i.walk}분</dd></div>
           <div><dt>양재</dt><dd>${i.commute}분</dd></div>
           <div><dt>준공</dt><dd>${i.buildYear} (${i.age}년차)</dd></div>
           <div><dt>세대수</dt><dd>${i.households ? i.households.toLocaleString() : "?"}</dd></div>
@@ -337,7 +337,7 @@
     filterRows.map(([a, b, c, d]) => `<tr><td>${a}</td><td><b>${b}</b></td><td class="small">${c}</td><td class="r small">${d}</td></tr>`).join("") +
     `</tbody></table></div><p class="foot">값을 받지 못한 단지(주차·용적률 "?")는 확인될 때까지 제외하지 않고 남겨 둡니다.</p></details>`;
   const rowsC = {
-    station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")}`,
+    station: `가장 가까운 역까지 도보 ${fmtBands(W.station.bands, "분")} · 경전철(신림선·우이신설선)만 서는 역은 ${W.station.light_rail_factor * 100}%만 인정 (근처 일반 전철역 점수가 더 높으면 그 역 기준)`,
     price: `최근 실거래가 ${won(W.price.sweet_min_manwon)}~${won(F.target_price_manwon)}이면 만점 · 14억 아래로 1억마다 4점 감점 (${won(W.price.zero_at_manwon)} 이하 0점) · ${won(F.target_price_manwon)} 초과~${won(F.max_price_manwon)}는 ${W.price.max}점→${W.price.over_target_min_points}점으로 감점`,
     commute: `도보+전철 양재역까지 ${fmtBands(W.commute.bands, "분")}`,
     builder: `10대 건설사 12.5점 · 20위권 7.5점 · 기타 2.5점 (공동주택 단지 정보의 시공사 기준)`,

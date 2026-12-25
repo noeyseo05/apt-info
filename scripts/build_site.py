@@ -49,6 +49,11 @@ def nearby_stations(pt, stations, rides, n=5):
 
 
 # ---------- 점수 ----------
+def station_points(walk, light, w):
+    pts = band_score(walk, w["bands"])
+    return round(pts * w.get("light_rail_factor", 1), 2) if light else pts
+
+
 def band_score(value, bands):
     for limit, pts in bands:
         if value <= limit:
@@ -68,7 +73,7 @@ def size_score(area, w):
 def score(item, cfg):
     w = cfg["weights"]
     s = {
-        "station": band_score(item["walk"], w["station"]["bands"]),
+        "station": station_points(item["walk"], item.get("stationLight"), w["station"]),
         "flat": round(item["flat"] * w["flat"]["max"], 1),
         "size": size_score(item["area"], w["size"]),
         "price": price_score(item["price"], {**w["price"], "target": cfg["filters"]["target_price_manwon"], "cap": cfg["filters"]["max_price_manwon"]}),
@@ -422,6 +427,7 @@ def main():
     f = cfg["filters"]
     rides = {k: v for k, v in areas["station_to_yangjae_min"].items() if not k.startswith("_")}
     lawd_to_gu = areas["districts"]
+    light_rail = set(cfg["weights"]["station"].get("light_rail_stations", []))
     watch_districts = {k: v for k, v in areas.get("watch_districts", {}).items() if not k.startswith("_")}
     trend_districts = {k: v for k, v in areas.get("trend_districts", {}).items() if not k.startswith("_")}
     all_gu = {**lawd_to_gu, **watch_districts, **trend_districts}
@@ -538,7 +544,8 @@ def main():
         if near_list and near_list[0]["walk"] > 30:  # 역에서 너무 멀면 좌표 연결이 틀렸을 가능성
             near_list = []
         if near_list:
-            near = near_list[0]
+            # 경전철 역은 점수를 낮게 주므로, 근처 역 중 점수가 가장 높은 역(같으면 가까운 역)을 쓴다
+            near = max(near_list, key=lambda st: (station_points(st["walk"], st["name"] in light_rail, cfg["weights"]["station"]), -st["dist"]))
             best = min((s for s in near_list if s["ride"] is not None),
                        key=lambda s: s["walk"] + s["ride"], default=None)
             walk, station = near["walk"], near["name"]
@@ -548,7 +555,10 @@ def main():
                 ride = rides.get(dong["station"]) if dong["station"] else None
                 commute = dong["walk"] + ride if ride is not None else None
                 commute_via = dong["station"]
-            source = f"지도 좌표 기반 (가장 가까운 역 {near['name']} 직선 {near['dist']}m)"
+            source = f"지도 좌표 기반 ({'가장 가까운 역' if near is near_list[0] else '점수 기준 역'} {near['name']} 직선 {near['dist']}m"
+            if near is not near_list[0]:
+                source += f", 더 가까운 경전철 {near_list[0]['name']} {near_list[0]['walk']}분"
+            source += ")"
         else:
             walk, station = dong["walk"], dong["station"]
             ride = rides.get(station) if station else None
@@ -574,6 +584,7 @@ def main():
             "recentCount": len(recent),
             "station": station,
             "walk": walk,
+            "stationLight": station in light_rail,
             "commute": commute,
             "commuteVia": commute_via,
             "flat": dong["flat"],
