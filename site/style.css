@@ -306,3 +306,18 @@ details.more[open] > summary { margin-bottom: 8px; }
   .guide-bar button, .gb-link { font-size: 13px; padding: 6px 11px; }
 }
 .lr { font-size: 10.5px; font-weight: 500; color: var(--text-secondary); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; margin-left: 2px; }
+/* 알아두세요 말풍선 */
+.notice { position: relative; color: var(--text-primary); font-weight: 400; margin: 26px 0 8px; padding: 14px 16px 12px; border-radius: 14px; background: #fff8e6; border: 1px solid #f0dca4; font-size: 13.5px; line-height: 1.6; }
+.notice::before { content: ""; position: absolute; top: -9px; left: 28px; width: 16px; height: 16px; background: #fff8e6; border-left: 1px solid #f0dca4; border-top: 1px solid #f0dca4; transform: rotate(45deg); }
+.co-h { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14.5px; color: #8a5a00; }
+.co-ic { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; background: #e9a400; color: #fff; font-size: 12.5px; font-weight: 900; }
+.co-lead { margin: 6px 0 6px; font-weight: 500; }
+.notice ul { margin: 0; padding-left: 18px; }
+.notice li { margin: 3px 0; }
+.notice li b { font-weight: 700; }
+.notice li { color: var(--text-primary); }
+.co-src { margin: 8px 0 0; font-size: 11.5px; color: var(--text-secondary); }
+@media (prefers-color-scheme: dark) {
+  .notice, .notice::before { background: #2a2412; border-color: #5c4a1f; }
+  .co-h { color: #e3be6a; }
+}

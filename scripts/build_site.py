@@ -336,7 +336,37 @@ def build_trend(seoul_trades, today_d, f):
             lm = s[-1]["m"]
             out["rone"]["series"][name] = {"data": s, "last": lm, "mom": chg(s, lm, _ym_shift(lm, -1)), "yoy": chg(s, lm, _ym_shift(lm, -12)),
                                            "chg": {str(p): chg(s, lm, _ym_shift(lm, -p)) for p in (12, 9, 6, 3, 1)}}
+    wk = weekly_summary(load_json(ROOT / "data" / "rone_weekly.json", {}).get("data", {}))
+    if wk:
+        out["weekly"] = wk
     return out
+
+
+def weekly_summary(data):
+    """한국부동산원 주간 지수(구별, 있으면 서울 전체): 가장 최근 주의 전주 대비 변동률과 연속 하락·상승 주 수."""
+    def run(h):
+        ks = sorted(h)
+        if len(ks) < 2:
+            return None
+        ch = [round((h[ks[i]][1] / h[ks[i - 1]][1] - 1) * 100, 2) for i in range(1, len(ks))]
+        streak, sign = 0, (ch[-1] > 0) - (ch[-1] < 0)
+        for c in reversed(ch):
+            if sign and ((c > 0) - (c < 0)) == sign:
+                streak += 1
+            else:
+                break
+        return {"week": ks[-1], "date": h[ks[-1]][2] if len(h[ks[-1]]) > 2 else None, "chg": ch[-1], "streak": streak * sign,
+                "recent": ch[-4:]}
+    gus = {g: r for g, h in data.items() if g != "서울" and (r := run(h))}
+    if not gus:
+        return None
+    latest = max(r["week"] for r in gus.values())
+    gus = {g: r for g, r in gus.items() if r["week"] == latest}
+    seoul = run(data["서울"]) if "서울" in data else None
+    if seoul and seoul["week"] != latest:
+        seoul = None
+    date = next((r["date"] for r in [seoul, *gus.values()] if r and r["date"]), None)
+    return {"week": latest, "date": date, "seoul": seoul, "gus": {g: {"chg": r["chg"], "streak": r["streak"]} for g, r in gus.items()}}
 
 
 DROP_STATE = ROOT / "data" / "candidate_state.json"

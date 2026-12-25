@@ -70,7 +70,7 @@ def weekly_gu(key, start_year):
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     cls, data = cache.setdefault("cls", {}), cache.setdefault("data", {})
     year = date.today().year
-    if len(cls) < 25:
+    if len(cls) < 25 or "서울" not in cls:
         t0 = time.time()
         body = get({"KEY": key, "Type": "json", "pIndex": 1, "pSize": PAGE, "STATBL_ID": WEEKLY,
                     "DTACYCLE_CD": "WK", "START_WRTTIME": str(year)})
@@ -79,10 +79,16 @@ def weekly_gu(key, start_year):
             parts = (r.get("CLS_FULLNM") or "").replace(" ", "").split(">")
             if parts[0] == "서울" and len(parts) > 1 and parts[-1].endswith("구"):
                 cls[parts[-1]] = r["CLS_ID"]
+            elif parts == ["서울"]:
+                cls["서울"] = r["CLS_ID"]
+        if "서울" not in cls:
+            cls["서울"] = None  # 표에 서울 전체 행이 없으면 다음부터 다시 찾지 않는다
         print(f"구 분류 ID {len(cls)}개 확인 ({time.time() - t0:.1f}초), 예시 행:",
               [{k: r.get(k) for k in ("CLS_ID", "CLS_FULLNM", "WRTTIME_IDTFR_ID", "WRTTIME_DESC", "DTA_VAL")} for r in rows[:2]])
     failed = []
     for gu, cid in sorted(cls.items()):
+        if not cid:
+            continue
         try:
             _fetch_gu(key, gu, cid, data, start_year, year)
         except Exception as e:  # noqa: BLE001  한 구가 실패해도 나머지와 저장된 값은 쓴다
@@ -99,7 +105,7 @@ def monthly(data):
     for gu, have in data.items():
         d = {}
         for wid in sorted(have):
-            ym, v = have[wid]
+            ym, v = have[wid][:2]
             d[ym] = v  # 같은 달은 나중 주가 덮어씀 = 월말 값
         out[gu] = d
     return out
@@ -128,7 +134,7 @@ def _fetch_gu(key, gu, cid, data, start_year, year):
         except (KeyError, TypeError, ValueError):
             continue
         if ym:
-            have[str(r.get("WRTTIME_IDTFR_ID"))] = [ym, v]
+            have[str(r.get("WRTTIME_IDTFR_ID"))] = [ym, v, str(r.get("WRTTIME_DESC") or "")[:10]]
     print(f"  {gu}: {len(rows)}행 ({time.time() - t0:.1f}초)", flush=True)
 
 

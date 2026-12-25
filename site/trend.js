@@ -27,6 +27,40 @@
       (nGu < 25 ? ` · 실거래는 지금 ${nGu}/25개 구가 3년치 수집을 마쳤고, 나머지는 매일 이어서 받아요` : "") +
       (R ? ` · 공식 지수: 한국부동산원 ${R.table}` : " · 공식 지수는 아직 받지 못했어요");
 
+    // 알아두세요: 한국부동산원 주간·월간 지수와 실거래 거래량으로 지금 흐름을 읽는 법 (매일 자동 갱신)
+    (function alert() {
+      const W = T.weekly, el = document.getElementById("trAlert");
+      if (!W) return;
+      const sh = (g) => g.replace(/구$/, "");
+      const sp = (x) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x).toFixed(2)}%`;
+      const gs = Object.entries(W.gus).sort((a, b) => a[1].chg - b[1].chg);
+      const down = gs.filter(([, r]) => r.chg < 0).length, up = gs.filter(([, r]) => r.chg > 0).length, flat = gs.length - down - up;
+      const worst = gs.filter(([, r]) => r.chg < 0).slice(0, 3);
+      const GANGNAM = ["강남구", "서초구", "송파구", "강동구"];
+      const ledByGangnam = worst.length >= 2 && worst.slice(0, 2).every(([g]) => GANGNAM.includes(g));
+      const MINE = ["동작구", "성동구", "용산구", "마포구", "강서구", "영등포구"];
+      const when = W.date ? `${W.date.slice(5).replace("-", ".")} 기준` : `${W.week.slice(0, 4)}년 ${+W.week.slice(4)}번째 주`;
+      const s = W.seoul;
+      let head;
+      if (s && s.streak <= -3) head = `서울 아파트값이 주간 기준 ${-s.streak}주 연속 내렸어요. 약한 하락세에 들어선 초기로 볼 수 있지만, 서울 전체가 같이 내리는 건 아니에요.`;
+      else if (s && s.streak < 0) head = `서울 주간 지수가 최근 ${-s.streak}주 내렸어요. 아직 추세로 보기는 일러요.`;
+      else if (s && s.streak > 0) head = `서울 주간 지수는 ${s.streak}주째 오르고 있어요.`;
+      else head = down >= up ? `이번 주 내린 구가 오른 구${down > up ? "보다 많아" : "만큼 많아"} 하락 쪽으로 기울고 있지만, 구마다 흐름이 달라요.` : `이번 주는 오른 구가 더 많아요.`;
+      if (ledByGangnam) head += " 강남권이 하락을 이끌고 있어요.";
+      const lastM = S.monthly.filter((x) => x.m < T.current), m1 = lastM[lastM.length - 1], m0 = lastM[lastM.length - 2];
+      const vol = m1 && m0 && m0.n ? Math.round((m1.n / m0.n - 1) * 100) : null;
+      const li = [
+        `<b>주간 공식 지수</b> (${when}) ${s ? `서울 ${sp(s.chg)} · ` : ""}25개 구 중 내린 곳 ${down} · 오른 곳 ${up}${flat ? ` · 보합 ${flat}` : ""}`,
+        worst.length ? `<b>크게 내린 곳</b> ${worst.map(([g, r]) => `${sh(g)} ${sp(r.chg)}`).join(", ")} · <b>관심 지역</b> ${MINE.filter((g) => W.gus[g]).map((g) => `${sh(g)} ${sp(W.gus[g].chg)}`).join(", ")}` : "",
+        rs ? `<b>월간 공식 지수</b> 서울 ${ym(rs.last)} 전월 대비 ${sp(rs.mom)} · 월간 통계는 한 달 반쯤 늦게 나와요` : "",
+        vol != null ? `<b>거래량</b> ${+m1.m.slice(5)}월 ${m1.n.toLocaleString()}건, ${+m0.m.slice(5)}월보다 ${Math.abs(vol)}% ${vol < 0 ? "적어요" : "많아요"} · 신고 기한이 남아 늘 수 있고, 거래가 적으면 몇 건만으로도 평균이 흔들려요` : "",
+        `<b>사이트의 ‘전월 대비’만으로 판단하지 마세요.</b> 최근 달은 신고가 덜 끝났고, 평당 중위가는 그달 어떤 단지가 팔렸는지에 따라 움직여요. 같은 단지끼리 비교한 구별 변동률(위 지도, 아래 순위표)이 더 믿을 만해요.`,
+        `다음 달 월간 통계까지 마이너스면 하락 전환이 더 분명해져요.`,
+      ].filter(Boolean);
+      el.innerHTML = `<div class="co-h"><span class="co-ic" aria-hidden="true">!</span>알아두세요</div><p class="co-lead">${head}</p><ul>${li.map((x) => `<li>${x}</li>`).join("")}</ul><p class="co-src">한국부동산원 R-ONE 주간·월간 아파트 매매가격지수, 국토교통부 실거래가 · 매일 자동 갱신</p>`;
+      el.hidden = false;
+    })();
+
     // 기간·평형 선택 → 지도·순위표
     const PER = [["12", "1년"], ["9", "9개월"], ["6", "6개월"], ["3", "3개월"], ["1", "1개월"]];
     const SIZE = [["all", "전체"], ["20", "20평대", "전용 50~75㎡"], ["30", "30평대", "전용 75~99㎡"], ["40", "40평대 이상", "전용 99㎡ 이상"]];
