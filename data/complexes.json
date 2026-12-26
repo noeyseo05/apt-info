@@ -17342,7 +17342,9 @@
   "addr": "서울특별시 영등포구 양평동2가 45 양평상록수",
   "infoDate": "2026-12-23",
   "parking": 53,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 384.3,
+  "farChecked": true
  },
  "A15010202": {
   "kaptCode": "A15010202",
@@ -17870,7 +17872,9 @@
   "addr": "서울특별시 강서구 염창동 277-24 e편한세상 염창",
   "infoDate": "2026-12-23",
   "parking": 604,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A10027541": {
   "kaptCode": "A10027541",
@@ -17963,7 +17967,9 @@
   "dongCount": "2",
   "kind": "아파트",
   "addr": "서울특별시 강서구 염창동 272-28 염창우성3차",
-  "infoDate": "2026-12-23"
+  "infoDate": "2026-12-23",
+  "far": 120.2,
+  "farChecked": true
  },
  "A15704007": {
   "kaptCode": "A15704007",
@@ -19273,6 +19279,16 @@
   "dong": "용답동",
   "bjdCode": "1120012200",
   "parking": 0,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 228,
+  "builder": "(주)휴림건설",
+  "developer": "(주)로엔킴",
+  "useDate": "20261130",
+  "dongCount": "1",
+  "kind": "도시형 생활주택(주상복합)",
+  "addr": "서울특별시 성동구 용답동 68-3 JH 타워",
+  "infoDate": "2026-12-26",
+  "far": null,
+  "farChecked": true
  }
 }
