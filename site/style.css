@@ -257,7 +257,10 @@ details.more[open] > summary { margin-bottom: 8px; }
 .tr-ctrl .tr-mode { margin: 0; }
 .tr-mode button small { font-size: 10px; opacity: .7; font-weight: 400; }
 .tr-warn { flex-basis: 100%; margin: 2px 0 0; color: #7a5200; }
-.tile.few { opacity: .45; }
+.tile { position: relative; }
+.tile:has(.few-tag) { justify-content: flex-start; padding-top: 9%; }
+.few-tag { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 9.5px; line-height: 1; padding: 2px 4px; border-radius: 3px; background: rgba(255,255,255,.88); color: #555; white-space: nowrap; }
+@media (max-width: 560px) { .few-tag { font-size: 8px; padding: 1px 2px; bottom: 3px; letter-spacing: -.4px; } .tile:has(.few-tag) { padding-top: 5%; } }
 .rk tr.few td { color: var(--text-secondary); }
 .rk tr.few td span { opacity: .7; }
 .pairs { font-size: 10.5px; color: var(--text-secondary); margin-left: 2px; }

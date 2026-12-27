@@ -76,7 +76,7 @@
     function renderCmp() {
       ctrl.innerHTML = `<div class="tr-mode">${PER.map(([k, l]) => `<button data-p="${k}" class="${per === k ? "on" : ""}">${l}</button>`).join("")}</div>` +
         `<div class="tr-mode">${SIZE.map(([k, l, r]) => `<button data-s="${k}" class="${size === k ? "on" : ""}" ${r ? `title="${r}"` : ""}>${l}${r ? `<small> ${r}</small>` : ""}</button>`).join("")}</div>` +
-        (per === "1" || per === "3" ? `<p class="note tr-warn">⚠ ${per}개월 비교는 거래가 적고 최근 달은 신고(최대 30일)가 덜 끝나서 값이 크게 흔들릴 수 있어요. 비교 쌍이 ${MIN_PAIRS}개 미만인 구는 흐리게 표시해요.</p>` : "");
+        (per === "1" || per === "3" ? `<p class="note tr-warn">⚠ ${per}개월 비교는 거래가 적고 최근 달은 신고(최대 30일)가 덜 끝나서 값이 크게 흔들릴 수 있어요. 비교 쌍이 ${MIN_PAIRS}개 미만인 구는 "거래 적음"으로 표시해요.</p>` : "");
       const thr = BASE.map((x) => Math.round(x * SCALE[per] * 10) / 10);
       const col = (v) => PAL[thr.findIndex((t) => v < t) === -1 ? 6 : thr.findIndex((t) => v < t)];
       const sizeLabel = SIZE.find((x) => x[0] === size);
@@ -87,7 +87,7 @@
         if (!g) { tg += "<div></div>"; continue; }
         const [v, n] = has(g) ? G[g].size[size].chg[per] : [null, 0];
         tg += v == null ? `<div class="tile na" title="${g}: 비교할 거래 부족 (${n}쌍)"><b>${short(g)}</b><span>${has(g) ? "거래 부족" : "수집 중"}</span></div>`
-          : `<div class="tile ${n < MIN_PAIRS ? "few" : ""}" style="background:${col(v)};${Math.abs(v) >= thr[4] ? "color:#fff" : ""}" title="${g} ${v}% (${n}쌍)"><b>${short(g)}</b><span>${v > 0 ? "+" : ""}${v}%</span></div>`;
+          : `<div class="tile ${n < MIN_PAIRS ? "few" : ""}" style="background:${col(v)};${Math.abs(v) >= thr[4] ? "color:#fff" : ""}" title="${g} ${v}% (${n}쌍)"><b>${short(g)}</b><span>${v > 0 ? "+" : ""}${v}%</span>${n < MIN_PAIRS ? `<i class="few-tag">거래 적음</i>` : ""}</div>`;
       }
       document.getElementById("trMap").innerHTML = tg;
       const lab = (a, b) => a == null ? `${b}% 미만` : b == null ? `+${a}% 이상` : `${a > 0 ? "+" : ""}${a}~${b > 0 ? "+" : ""}${b}%`;
