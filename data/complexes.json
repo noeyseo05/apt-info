@@ -18176,7 +18176,9 @@
   "addr": "서울특별시 강서구 염창동 291 현대3",
   "infoDate": "2026-12-23",
   "parking": 108,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 288.8,
+  "farChecked": true
  },
  "A15785919": {
   "kaptCode": "A15785919",
