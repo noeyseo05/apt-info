@@ -321,3 +321,8 @@ details.more[open] > summary { margin-bottom: 8px; }
   .notice, .notice::before { background: #2a2412; border-color: #5c4a1f; }
   .co-h { color: #e3be6a; }
 }
+.idx-help { margin-top: 6px; }
+.idx-body { font-size: 13.5px; line-height: 1.65; background: var(--page); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.idx-body p { margin: 0 0 6px; }
+.idx-body ul { margin: 0; padding-left: 18px; }
+.idx-body li { margin: 4px 0; }

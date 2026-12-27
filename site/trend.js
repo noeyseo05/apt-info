@@ -57,7 +57,8 @@
         `<b>사이트의 ‘전월 대비’만으로 판단하지 마세요.</b> 최근 달은 신고가 덜 끝났고, 평당 중위가는 그달 어떤 단지가 팔렸는지에 따라 움직여요. 같은 단지끼리 비교한 구별 변동률(위 지도, 아래 순위표)이 더 믿을 만해요.`,
         `다음 달 월간 통계까지 마이너스면 하락 전환이 더 분명해져요.`,
       ].filter(Boolean);
-      el.innerHTML = `<div class="co-h"><span class="co-ic" aria-hidden="true">!</span>알아두세요</div><p class="co-lead">${head}</p><ul>${li.map((x) => `<li>${x}</li>`).join("")}</ul><p class="co-src">한국부동산원 R-ONE 주간·월간 아파트 매매가격지수, 국토교통부 실거래가 · 매일 자동 갱신</p>`;
+      el.innerHTML = `<div class="co-h"><span class="co-ic" aria-hidden="true">!</span>알아두세요</div><p class="co-lead">${head}</p><ul>${li.map((x) => `<li>${x}</li>`).join("")}</ul><p class="co-src">한국부동산원 R-ONE 주간·월간 아파트 매매가격지수, 국토교통부 실거래가 · 매일 자동 갱신 · <a href="#idxHelp" class="idx-link">공식 지수란?</a></p>`;
+      el.querySelector(".idx-link").addEventListener("click", () => { document.getElementById("idxHelp").open = true; });
       el.hidden = false;
     })();
 
