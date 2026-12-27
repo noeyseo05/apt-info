@@ -19251,7 +19251,9 @@
   "addr": "서울특별시 강서구 등촌동 655-27 등촌현대1차(한마음)",
   "infoDate": "2026-12-23",
   "parking": 165,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 306.6,
+  "farChecked": true
  },
  "A15784402": {
   "kaptCode": "A15784402",
