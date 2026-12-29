@@ -2,7 +2,9 @@ name: 매일 12시 실거래가 업데이트 및 배포
 
 on:
   schedule:
-    - cron: "0 3 * * *"   # UTC 03:00 = KST 12:00 (GitHub 사정으로 몇 분~수십 분 늦을 수 있음)
+    # 정각 예약은 GitHub 대기열이 몰려 몇 시간씩 늦게 도는 일이 잦아서 정각을 피하고, 늦어질 때를 대비해 한 번 더 돈다
+    - cron: "13 3 * * *"   # UTC 03:13 = KST 12:13
+    - cron: "43 5 * * *"   # UTC 05:43 = KST 14:43 (보조: 첫 실행이 늦거나 실패했을 때)
   workflow_dispatch: {}
   push:
     branches: [main]
