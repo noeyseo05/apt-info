@@ -2,7 +2,7 @@
 (async function () {
   const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
   const data = await (await fetch("data.json", { cache: "no-store" })).json();
-  document.getElementById("updated").textContent = `매일 12:00 (최근 ${data.generatedAt.slice(5, 16).replace("-", ".")})`;
+  document.getElementById("updated").textContent = (() => { const [d, t] = data.generatedAt.split(" "); const [, m, dd] = d.split("-"); return `${+m}월 ${+dd}일 ${t}`; })();
   document.getElementById("kicker").textContent = `서울 아파트 시세 동향 · ${data.generatedAt.slice(0, 10).replaceAll("-", ". ")}.`;
   (function trend() {
     const T = data.trend;

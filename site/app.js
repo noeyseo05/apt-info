@@ -24,7 +24,7 @@
 
   document.getElementById("meta").textContent =
     `최신 신고 계약일 ${data.latestTradeDate} · 출처: 국토교통부 실거래가 공개시스템(공공데이터포털)`;
-  document.getElementById("updated").textContent = `매일 12:00 (최근 ${data.generatedAt.slice(5, 16).replace("-", ".")})`;
+  document.getElementById("updated").textContent = (() => { const [d, t] = data.generatedAt.split(" "); const [, m, dd] = d.split("-"); return `${+m}월 ${+dd}일 ${t}`; })();
   document.getElementById("kicker").textContent = `서울 아파트 매수 검토 보고서 · ${data.generatedAt.slice(0, 10).replaceAll("-", ". ")}.`;
 
   // ---- 타일
