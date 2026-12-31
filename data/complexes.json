@@ -17741,7 +17741,9 @@
   "addr": "서울특별시 강서구 염창동 264-27 염창삼성한아름아파트",
   "infoDate": "2026-12-23",
   "parking": 133,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 235.5,
+  "farChecked": true
  },
  "A10022042": {
   "kaptCode": "A10022042",
@@ -18195,7 +18197,9 @@
   "addr": "서울특별시 강서구 염창동 66-9 염창우성1차",
   "infoDate": "2026-12-23",
   "parking": 163,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15786104": {
   "kaptCode": "A15786104",
@@ -18402,7 +18406,9 @@
   "addr": "서울특별시 강서구 염창동 287-1 염창우성2차",
   "infoDate": "2026-12-23",
   "parking": 180,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15786408": {
   "kaptCode": "A15786408",
