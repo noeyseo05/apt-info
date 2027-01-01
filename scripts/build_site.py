@@ -576,6 +576,9 @@ def main():
         cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides, last.get("jibun"))
         if cx and cx.get("kaptCode"):
             verify_targets.add(cx["kaptCode"])  # 단지 정보로 후보 여부가 갈리는 단지: 세대수 교차검증 대상
+        if cx and "kind" not in cx:  # 단지 목록에만 있고 세부 정보(세대수 등)를 아직 못 받은 단지는 받을 때까지 보류
+            excluded["단지 정보 수집 중"] += 1; why[gid] = "단지 정보 수집 중"
+            continue
         households = (cx.get("households") or None) if cx else None
         builder = cx.get("builder") if cx else None
         if has_info and not cx:
