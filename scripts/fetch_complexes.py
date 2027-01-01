@@ -136,9 +136,14 @@ def main():
 
     # 2) 단지별 상세 정보 - 바뀌지 않는 정보라 빠진 항목만 한 번씩 받는다
     #    기본(세대수·시공사·유형·주소), 상세(주차대수), 건축물대장(용적률)
+    # 세대수 교차검증은 후보 여부가 단지 정보로 갈리는 단지만 (build_site.py 가 적어 둔 목록)
+    vt_path = ROOT / "data" / "verify_targets.json"
+    targets = set(json.loads(vt_path.read_text(encoding="utf-8"))) if vt_path.exists() else set()
+
     def needs(r):
         return [k for k, done in (("basis", "kind" in r), ("detail", "parkingChecked" in r),
-                                  ("far", "farChecked" in r), ("verify", "verifyChecked" in r)) if not done]
+                                  ("far", "farChecked" in r),
+                                  ("verify", "verifyChecked" in r or r.get("kaptCode") not in targets)) if not done]
 
     # 기본 정보가 빠진 새 단지를 먼저, 검증용(verify)만 남은 단지는 나중에
     todo = sorted((c for c, r in db.items() if needs(r)), key=lambda c: needs(db[c]) == ["verify"])

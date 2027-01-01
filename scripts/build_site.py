@@ -545,6 +545,7 @@ def main():
     st_by_name = {st["name"]: st for st in geo_st}
 
     items, excluded, why, last_trade = [], defaultdict(int), {}, {}
+    verify_targets = set()
     for (cid, area_i), ts in groups.items():
         gid = f"{cid}_{area_i}"
         ts.sort(key=lambda t: t["date"])
@@ -573,7 +574,9 @@ def main():
             continue
 
         cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides, last.get("jibun"))
-        households = cx.get("households") if cx else None
+        if cx and cx.get("kaptCode"):
+            verify_targets.add(cx["kaptCode"])  # 단지 정보로 후보 여부가 갈리는 단지: 세대수 교차검증 대상
+        households = (cx.get("households") or None) if cx else None
         builder = cx.get("builder") if cx else None
         if has_info and not cx:
             excluded["단지 정보 없음(대부분 150세대 미만 소규모)"] += 1; why[gid] = "단지 정보 없음"
@@ -674,6 +677,7 @@ def main():
         json.dump({"items": [{k: i[k] for k in ("id", "aptNm", "gu", "umdNm", "area", "pyeong")} for i in items], "why": why},
                   sys.stdout, ensure_ascii=False)
         return
+    (ROOT / "data" / "verify_targets.json").write_text(json.dumps(sorted(verify_targets)), encoding="utf-8")
     recent_drops, prev_cands = track_drops(items, why, last_trade)
     news = track_news(items, prev_cands, recent_drops)
 
