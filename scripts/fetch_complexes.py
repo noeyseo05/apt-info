@@ -130,9 +130,10 @@ def main():
                 page += 1
             print(f"{gu} 단지 목록 {n}개")
     except Exception as e:  # noqa: BLE001
-        print(f"::warning::단지 목록 API 실패({e}). 공공데이터포털에서 '국토교통부_공동주택 단지 목록제공 서비스' 활용신청이 필요합니다.")
+        print(f"::warning::단지 목록 API 실패({e}). 이미 받은 목록으로 세부 정보 수집은 계속합니다.")
         OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
-        return
+        if not db:
+            return
 
     # 2) 단지별 상세 정보 - 바뀌지 않는 정보라 빠진 항목만 한 번씩 받는다
     #    기본(세대수·시공사·유형·주소), 상세(주차대수), 건축물대장(용적률)
