@@ -11450,7 +11450,17 @@
   "far": 519.8,
   "farChecked": true,
   "kaptdaCnt": 545,
-  "hoCnt": 545
+  "hoCnt": 545,
+  "bld": {
+   "src": "recap",
+   "hhld": 545,
+   "park": 1573,
+   "n": 1,
+   "names": [
+    "동작상떼빌"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15672001": {
   "kaptCode": "A15672001",
@@ -11792,7 +11802,19 @@
   "parking": 633,
   "parkingChecked": true,
   "far": 179.3,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 531,
+  "hoCnt": 531,
+  "bld": {
+   "src": "recap",
+   "hhld": 531,
+   "park": 633,
+   "n": 1,
+   "names": [
+    "마곡엠밸리8단지"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10027452": {
   "kaptCode": "A10027452",
@@ -20111,7 +20133,17 @@
   "far": 248.2,
   "farChecked": true,
   "kaptdaCnt": 135,
-  "hoCnt": 135
+  "hoCnt": 135,
+  "bld": {
+   "src": "recap",
+   "hhld": 135,
+   "park": 160,
+   "n": 1,
+   "names": [
+    "염창힐스테이트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10024353": {
   "kaptCode": "A10024353",
@@ -20317,7 +20349,17 @@
   "parking": 184,
   "parkingChecked": true,
   "kaptdaCnt": 286,
-  "hoCnt": 168
+  "hoCnt": 168,
+  "bld": {
+   "src": "recap",
+   "hhld": 168,
+   "park": 175,
+   "n": 1,
+   "names": [
+    "염창동월드메르디앙아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15704006": {
   "kaptCode": "A15704006",
@@ -20612,7 +20654,21 @@
   "far": 285.1,
   "farChecked": true,
   "kaptdaCnt": 105,
-  "hoCnt": 105
+  "hoCnt": 105,
+  "bld": {
+   "src": "title",
+   "hhld": 105,
+   "park": 678,
+   "n": 6,
+   "names": [
+    "이너스 내안에 아파트",
+    "이너스 내안에 아파트",
+    "이너스 내안에 아파트",
+    "이너스 내안에 아파트",
+    "이너스 내안에 아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15776004": {
   "kaptCode": "A15776004",
@@ -20690,7 +20746,17 @@
   "far": 366.6,
   "farChecked": true,
   "kaptdaCnt": 249,
-  "hoCnt": 249
+  "hoCnt": 249,
+  "bld": {
+   "src": "recap",
+   "hhld": 256,
+   "park": 292,
+   "n": 1,
+   "names": [
+    "극동아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15786116": {
   "kaptCode": "A15786116",
@@ -20882,7 +20948,17 @@
   "far": 277.0,
   "farChecked": true,
   "kaptdaCnt": 295,
-  "hoCnt": 206
+  "hoCnt": 206,
+  "bld": {
+   "src": "recap",
+   "hhld": 206,
+   "park": 287,
+   "n": 1,
+   "names": [
+    "삼정그린코아"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15786420": {
   "kaptCode": "A15786420",
@@ -21704,7 +21780,17 @@
   "far": 398.7,
   "farChecked": true,
   "kaptdaCnt": 202,
-  "hoCnt": 168
+  "hoCnt": 168,
+  "bld": {
+   "src": "recap",
+   "hhld": 168,
+   "park": 206,
+   "n": 1,
+   "names": [
+    "그린임광아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15783703": {
   "kaptCode": "A15783703",
@@ -21725,7 +21811,17 @@
   "far": 363.5,
   "farChecked": true,
   "kaptdaCnt": 286,
-  "hoCnt": 222
+  "hoCnt": 222,
+  "bld": {
+   "src": "recap",
+   "hhld": 222,
+   "park": 315,
+   "n": 1,
+   "names": [
+    "대림아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15783806": {
   "kaptCode": "A15783806",
@@ -21969,7 +22065,19 @@
   "parking": 0,
   "parkingChecked": true,
   "far": 434.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 200,
+  "hoCnt": 104,
+  "bld": {
+   "src": "title",
+   "hhld": 104,
+   "park": 211,
+   "n": 1,
+   "names": [
+    "목동신한"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10021824": {
   "kaptCode": "A10021824",
