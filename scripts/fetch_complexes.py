@@ -140,7 +140,8 @@ def main():
         return [k for k, done in (("basis", "kind" in r), ("detail", "parkingChecked" in r),
                                   ("far", "farChecked" in r), ("verify", "verifyChecked" in r)) if not done]
 
-    todo = [c for c, r in db.items() if needs(r)]
+    # 기본 정보가 빠진 새 단지를 먼저, 검증용(verify)만 남은 단지는 나중에
+    todo = sorted((c for c, r in db.items() if needs(r)), key=lambda c: needs(db[c]) == ["verify"])
     print(f"추가 정보가 필요한 단지 {len(todo)}개", flush=True)
     errors = defaultdict(int)
 

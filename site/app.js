@@ -11,7 +11,7 @@
 
 (async function () {
   const css = (v) => getComputedStyle(document.body).getPropertyValue(v).trim();
-  const GU_COLOR = { "마포구": "--series-1", "용산구": "--series-2", "성동구": "--series-3", "동작구": "--series-4", "강서구": "--series-5", "영등포구": "--series-6" };
+  const GU_COLOR = { "마포구": "--series-1", "용산구": "--series-2", "성동구": "--series-3", "동작구": "--series-4", "강서구": "--series-5", "영등포구": "--series-6", "양천구": "--series-7" };
   const won = (m) => {
     if (m == null) return "-";
     const eok = Math.floor(m / 10000), rest = m % 10000;
@@ -56,7 +56,7 @@
       datasets: Object.entries(data.district).map(([gu, rows]) => {
         const map = Object.fromEntries(rows.map((r) => [r.m, r]));
         return {
-          label: gu === "강서구" ? "강서구(마곡·염창·등촌)" : gu === "영등포구" ? "영등포구(양평동)" : gu, borderColor: css(GU_COLOR[gu]), backgroundColor: css(GU_COLOR[gu]),
+          label: gu === "강서구" ? "강서구(마곡·염창·등촌)" : gu === "영등포구" ? "영등포구(양평동)" : gu === "양천구" ? "양천구(목동)" : gu, borderColor: css(GU_COLOR[gu]), backgroundColor: css(GU_COLOR[gu]),
           borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: true,
           data: months.map((m) => ({ x: m, y: map[m] ? map[m].median : null, n: map[m] ? map[m].n : 0 })),
         };
@@ -329,7 +329,7 @@
     ["건물 유형", `${F.exclude_kinds.join("·")} 제외`, "공동주택 단지 정보의 단지 분류 기준", exN("주상복합")],
     ["양재 출퇴근", `편도 ${F.max_commute_min}분 이내`, "도보+전철 추정", exN("출퇴근")],
     ["연식", `${F.min_build_year}년 이후 준공`, `준공 연도 기준 · ${W.age.old_until_year}년 이전 준공은 연식 점수 ${W.age.old_points}점`, exN("연식")],
-    ["지역", "마포·용산·성동·동작구 + 마곡·염창·등촌·양평동", "", "-"],
+    ["지역", "마포·용산·성동·동작구 + 마곡·염창·등촌·양평·목동", "", "-"],
   ];
   document.getElementById("filters").innerHTML =
     `<div class="pills">${filterRows.map(([a, b]) => `<span class="pill"><span>${a}</span><b>${b}</b></span>`).join("")}</div>` +

@@ -38,7 +38,7 @@
       const worst = gs.filter(([, r]) => r.chg < 0).slice(0, 3);
       const GANGNAM = ["강남구", "서초구", "송파구", "강동구"];
       const ledByGangnam = worst.length >= 2 && worst.slice(0, 2).every(([g]) => GANGNAM.includes(g));
-      const MINE = ["동작구", "성동구", "용산구", "마포구", "강서구", "영등포구"];
+      const MINE = ["동작구", "성동구", "용산구", "마포구", "강서구", "영등포구", "양천구"];
       const when = W.date ? `${W.date.slice(5).replace("-", ".")} 기준` : `${W.week.slice(0, 4)}년 ${+W.week.slice(4)}번째 주`;
       const s = W.seoul;
       let head;
