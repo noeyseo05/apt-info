@@ -717,7 +717,17 @@
   "far": 487.4,
   "farChecked": true,
   "kaptdaCnt": 485,
-  "hoCnt": 628
+  "hoCnt": 628,
+  "bld": {
+   "src": "recap",
+   "hhld": 476,
+   "park": 942,
+   "n": 1,
+   "names": [
+    "펜트라우스"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12179005": {
   "kaptCode": "A12179005",
@@ -984,7 +994,17 @@
   "far": 234.0,
   "farChecked": true,
   "kaptdaCnt": 914,
-  "hoCnt": 914
+  "hoCnt": 914,
+  "bld": {
+   "src": "recap",
+   "hhld": 914,
+   "park": 1017,
+   "n": 1,
+   "names": [
+    "현대홈타운"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12181406": {
   "kaptCode": "A12181406",
@@ -2170,7 +2190,17 @@
   "far": 235.1,
   "farChecked": true,
   "kaptdaCnt": 791,
-  "hoCnt": 447
+  "hoCnt": 447,
+  "bld": {
+   "src": "recap",
+   "hhld": 447,
+   "park": 475,
+   "n": 1,
+   "names": [
+    "서강 해모로"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12119006": {
   "kaptCode": "A12119006",
@@ -2448,7 +2478,17 @@
   "far": 307.1,
   "farChecked": true,
   "kaptdaCnt": 258,
-  "hoCnt": 258
+  "hoCnt": 258,
+  "bld": {
+   "src": "recap",
+   "hhld": 258,
+   "park": 348,
+   "n": 1,
+   "names": [
+    "상수두산위브아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12115001": {
   "kaptCode": "A12115001",
@@ -2624,7 +2664,17 @@
   "far": 399.7,
   "farChecked": true,
   "kaptdaCnt": 447,
-  "hoCnt": 366
+  "hoCnt": 366,
+  "bld": {
+   "src": "title",
+   "hhld": 366,
+   "park": 502,
+   "n": 1,
+   "names": [
+    "서교동 대우미래사랑"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10027301": {
   "kaptCode": "A10027301",
@@ -2700,7 +2750,19 @@
   "parking": 117,
   "parkingChecked": true,
   "far": 297.4,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 186,
+  "hoCnt": 119,
+  "bld": {
+   "src": "recap",
+   "hhld": 119,
+   "park": 121,
+   "n": 1,
+   "names": [
+    "우림아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10023755": {
   "kaptCode": "A10023755",
@@ -2757,7 +2819,11 @@
   "kind": "아파트",
   "addr": "서울특별시 마포구 망원동 458-16 마포한강 아이파크",
   "far": null,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 466,
+  "hoCnt": 385,
+  "bld": null,
+  "verifyChecked": true
  },
  "A10027572": {
   "kaptCode": "A10027572",
@@ -2830,7 +2896,17 @@
   "far": 258.3,
   "farChecked": true,
   "kaptdaCnt": 202,
-  "hoCnt": 181
+  "hoCnt": 181,
+  "bld": {
+   "src": "recap",
+   "hhld": 185,
+   "park": 227,
+   "n": 1,
+   "names": [
+    "망원1차 대림 아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12182401": {
   "kaptCode": "A12182401",
@@ -2851,7 +2927,17 @@
   "far": 299.9,
   "farChecked": true,
   "kaptdaCnt": 271,
-  "hoCnt": 240
+  "hoCnt": 240,
+  "bld": {
+   "src": "recap",
+   "hhld": 242,
+   "park": 273,
+   "n": 1,
+   "names": [
+    "망원2차대림아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10024587": {
   "kaptCode": "A10024587",
@@ -3010,7 +3096,19 @@
   "parking": 366,
   "parkingChecked": true,
   "far": 249.9,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 354,
+  "hoCnt": 320,
+  "bld": {
+   "src": "recap",
+   "hhld": 320,
+   "park": 366,
+   "n": 1,
+   "names": [
+    "월드컵아이파크"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12185001": {
   "kaptCode": "A12185001",
@@ -3031,7 +3129,17 @@
   "far": 302.0,
   "farChecked": true,
   "kaptdaCnt": 210,
-  "hoCnt": 172
+  "hoCnt": 172,
+  "bld": {
+   "src": "recap",
+   "hhld": 172,
+   "park": 195,
+   "n": 1,
+   "names": [
+    "성사1차풍림아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12185003": {
   "kaptCode": "A12185003",
@@ -3109,7 +3217,9 @@
   "parking": 352,
   "parkingChecked": true,
   "far": 365.5,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 358,
+  "hoCnt": 282
  },
  "A12187901": {
   "kaptCode": "A12187901",
@@ -3128,7 +3238,9 @@
   "parking": 206,
   "parkingChecked": true,
   "far": 255.7,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 204,
+  "hoCnt": 180
  },
  "A12187902": {
   "kaptCode": "A12187902",
@@ -3230,7 +3342,17 @@
   "far": 287.7,
   "farChecked": true,
   "kaptdaCnt": 956,
-  "hoCnt": 499
+  "hoCnt": 499,
+  "bld": {
+   "src": "recap",
+   "hhld": 499,
+   "park": 567,
+   "n": 1,
+   "names": [
+    "월드컵참누리아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12127001": {
   "kaptCode": "A12127001",
@@ -3311,7 +3433,19 @@
   "parking": 653,
   "parkingChecked": true,
   "far": 215.5,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 1080,
+  "hoCnt": 540,
+  "bld": {
+   "src": "recap",
+   "hhld": 550,
+   "park": 657,
+   "n": 1,
+   "names": [
+    "상암월드컵파크 3단지"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12127004": {
   "kaptCode": "A12127004",
@@ -3361,7 +3495,19 @@
   "parking": 918,
   "parkingChecked": true,
   "far": 174.4,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 1466,
+  "hoCnt": 733,
+  "bld": {
+   "src": "recap",
+   "hhld": 742,
+   "park": 918,
+   "n": 1,
+   "names": [
+    "상암월드컵파크 7단지"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12127006": {
   "kaptCode": "A12127006",
@@ -3575,7 +3721,17 @@
   "parking": 434,
   "parkingChecked": true,
   "kaptdaCnt": 442,
-  "hoCnt": 380
+  "hoCnt": 380,
+  "bld": {
+   "src": "recap",
+   "hhld": 380,
+   "park": 434,
+   "n": 1,
+   "names": [
+    "상암월드컵파크12단지"
+   ]
+  },
+  "verifyChecked": true
  },
  "A12179508": {
   "kaptCode": "A12179508",
@@ -3596,7 +3752,17 @@
   "far": 177.3,
   "farChecked": true,
   "kaptdaCnt": 969,
-  "hoCnt": 861
+  "hoCnt": 861,
+  "bld": {
+   "src": "recap",
+   "hhld": 861,
+   "park": 987,
+   "n": 1,
+   "names": [
+    "상암월드컵파크10단지"
+   ]
+  },
+  "verifyChecked": true
  },
  "A14019001": {
   "kaptCode": "A14019001",
@@ -3781,7 +3947,17 @@
   "far": 215.7,
   "farChecked": true,
   "kaptdaCnt": 289,
-  "hoCnt": 289
+  "hoCnt": 289,
+  "bld": {
+   "src": "recap",
+   "hhld": 289,
+   "park": 242,
+   "n": 1,
+   "names": [
+    "한강타운"
+   ]
+  },
+  "verifyChecked": true
  },
  "A14004002": {
   "kaptCode": "A14004002",
@@ -3800,7 +3976,19 @@
   "parking": 1312,
   "parkingChecked": true,
   "far": 315.1,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 1392,
+  "hoCnt": 1102,
+  "bld": {
+   "src": "recap",
+   "hhld": 1102,
+   "park": 1415,
+   "n": 1,
+   "names": [
+    "리버힐삼성아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A14076401": {
   "kaptCode": "A14076401",
@@ -4087,7 +4275,19 @@
   "parking": 92,
   "parkingChecked": true,
   "far": 563.1,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 72,
+  "hoCnt": 72,
+  "bld": {
+   "src": "title",
+   "hhld": 72,
+   "park": 112,
+   "n": 1,
+   "names": [
+    "지오베르크"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10027901": {
   "kaptCode": "A10027901",
@@ -4106,7 +4306,9 @@
   "parking": 289,
   "parkingChecked": true,
   "far": 880.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 464,
+  "hoCnt": 232
  },
  "A14010001": {
   "kaptCode": "A14010001",
@@ -4543,7 +4745,9 @@
   "parking": 122,
   "parkingChecked": true,
   "far": 248.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 103,
+  "hoCnt": 103
  },
  "A10023360": {
   "kaptCode": "A10023360",
@@ -4999,7 +5203,19 @@
   "parking": 136,
   "parkingChecked": true,
   "far": 508.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 129,
+  "hoCnt": 129,
+  "bld": {
+   "src": "title",
+   "hhld": 129,
+   "park": 168,
+   "n": 1,
+   "names": [
+    "동원베네스트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10022228": {
   "kaptCode": "A10022228",
@@ -5037,7 +5253,19 @@
   "parking": 128,
   "parkingChecked": true,
   "far": 285.4,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 134,
+  "hoCnt": 119,
+  "bld": {
+   "src": "recap",
+   "hhld": 119,
+   "park": 128,
+   "n": 1,
+   "names": [
+    "리버탑아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10025192": {
   "kaptCode": "A10025192",
@@ -5094,7 +5322,9 @@
   "parking": 373,
   "parkingChecked": true,
   "far": 499.4,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 432,
+  "hoCnt": 371
  },
  "A14077901": {
   "kaptCode": "A14077901",
@@ -5341,7 +5571,19 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 하왕십리동 1002 서울 왕십리 KCC스위첸아파트",
   "far": 212.0,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 272,
+  "hoCnt": 272,
+  "bld": {
+   "src": "recap",
+   "hhld": 272,
+   "park": 277,
+   "n": 1,
+   "names": [
+    "왕십리KCC스위첸"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10027454": {
   "kaptCode": "A10027454",
@@ -5436,7 +5678,9 @@
   "parking": 304,
   "parkingChecked": true,
   "far": 263.3,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 315,
+  "hoCnt": 246
  },
  "A13302203": {
   "kaptCode": "A13302203",
@@ -5455,7 +5699,19 @@
   "parking": 457,
   "parkingChecked": true,
   "far": 336.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 414,
+  "hoCnt": 414,
+  "bld": {
+   "src": "recap",
+   "hhld": 425,
+   "park": 460,
+   "n": 1,
+   "names": [
+    "극동미라주 아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13302204": {
   "kaptCode": "A13302204",
@@ -5474,7 +5730,19 @@
   "parking": 534,
   "parkingChecked": true,
   "far": null,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 594,
+  "hoCnt": 458,
+  "bld": {
+   "src": "recap",
+   "hhld": 490,
+   "park": 531,
+   "n": 1,
+   "names": [
+    "금호 베스트빌"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13302206": {
   "kaptCode": "A13302206",
@@ -5493,7 +5761,19 @@
   "parking": 849,
   "parkingChecked": true,
   "far": 245.1,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 897,
+  "hoCnt": 758,
+  "bld": {
+   "src": "recap",
+   "hhld": 758,
+   "park": 848,
+   "n": 1,
+   "names": [
+    "왕십리풍림아이원"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13377301": {
   "kaptCode": "A13377301",
@@ -5626,7 +5906,19 @@
   "parking": 115,
   "parkingChecked": true,
   "far": 248.4,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 202,
+  "hoCnt": 101,
+  "bld": {
+   "src": "title",
+   "hhld": 101,
+   "park": 115,
+   "n": 1,
+   "names": [
+    "청계대주파크빌"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13370801": {
   "kaptCode": "A13370801",
@@ -5645,7 +5937,19 @@
   "parking": 445,
   "parkingChecked": true,
   "far": 535.8,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 684,
+  "hoCnt": 342,
+  "bld": {
+   "src": "recap",
+   "hhld": 455,
+   "park": 540,
+   "n": 1,
+   "names": [
+    "성동삼성쉐르빌"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10020365": {
   "kaptCode": "A10020365",
@@ -5683,7 +5987,19 @@
   "parking": 280,
   "parkingChecked": true,
   "far": 241.3,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 248,
+  "hoCnt": 248,
+  "bld": {
+   "src": "recap",
+   "hhld": 248,
+   "park": 280,
+   "n": 1,
+   "names": [
+    "왕십리대성유니드아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13305003": {
   "kaptCode": "A13305003",
@@ -5702,7 +6018,19 @@
   "parking": 305,
   "parkingChecked": true,
   "far": 285.9,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 498,
+  "hoCnt": 286,
+  "bld": {
+   "src": "recap",
+   "hhld": 286,
+   "park": 305,
+   "n": 1,
+   "names": [
+    "청계미소지움"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13305005": {
   "kaptCode": "A13305005",
@@ -5797,7 +6125,19 @@
   "parking": 456,
   "parkingChecked": true,
   "far": 280.2,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 450,
+  "hoCnt": 367,
+  "bld": {
+   "src": "recap",
+   "hhld": 390,
+   "park": 470,
+   "n": 1,
+   "names": [
+    "왕십리금호어울림아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13381608": {
   "kaptCode": "A13381608",
@@ -5835,7 +6175,9 @@
   "parking": 141,
   "parkingChecked": true,
   "far": 373.4,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 227,
+  "hoCnt": 133
  },
  "A13381701": {
   "kaptCode": "A13381701",
@@ -6120,7 +6462,19 @@
   "parking": 2615,
   "parkingChecked": true,
   "far": 294.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 2693,
+  "hoCnt": 2123,
+  "bld": {
+   "src": "recap",
+   "hhld": 2303,
+   "park": 2615,
+   "n": 1,
+   "names": [
+    "행당 한진타운"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13377901": {
   "kaptCode": "A13377901",
@@ -6291,7 +6645,19 @@
   "parking": 422,
   "parkingChecked": true,
   "far": 295.2,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 446,
+  "hoCnt": 380,
+  "bld": {
+   "src": "recap",
+   "hhld": 375,
+   "park": 417,
+   "n": 1,
+   "names": [
+    "서울숲리버그린동아아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13385303": {
   "kaptCode": "A13385303",
@@ -6348,7 +6714,19 @@
   "parking": 202,
   "parkingChecked": true,
   "far": 243.8,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 192,
+  "hoCnt": 169,
+  "bld": {
+   "src": "recap",
+   "hhld": 169,
+   "park": 200,
+   "n": 1,
+   "names": [
+    "신금호두산위브"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13309102": {
   "kaptCode": "A13309102",
@@ -6405,7 +6783,19 @@
   "parking": 2371,
   "parkingChecked": true,
   "far": 219.1,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 2205,
+  "hoCnt": 1707,
+  "bld": {
+   "src": "recap",
+   "hhld": 1807,
+   "park": 2371,
+   "n": 1,
+   "names": [
+    "벽산아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10027602": {
   "kaptCode": "A10027602",
@@ -6500,7 +6890,19 @@
   "parking": 386,
   "parkingChecked": true,
   "far": 243.9,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 352,
+  "hoCnt": 323,
+  "bld": {
+   "src": "recap",
+   "hhld": 323,
+   "park": 386,
+   "n": 1,
+   "names": [
+    "금호동한신휴플러스아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13379001": {
   "kaptCode": "A13379001",
@@ -6538,7 +6940,19 @@
   "parking": 363,
   "parkingChecked": true,
   "far": 192.8,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 379,
+  "hoCnt": 336,
+  "bld": {
+   "src": "recap",
+   "hhld": 336,
+   "park": 363,
+   "n": 1,
+   "names": [
+    "금호1차푸르지오아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13380703": {
   "kaptCode": "A13380703",
@@ -6576,7 +6990,9 @@
   "parking": 114,
   "parkingChecked": true,
   "far": 232.3,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 138,
+  "hoCnt": 108
  },
  "A10023252": {
   "kaptCode": "A10023252",
@@ -7507,7 +7923,19 @@
   "parking": 146,
   "parkingChecked": true,
   "far": 247.0,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 292,
+  "hoCnt": 146,
+  "bld": {
+   "src": "recap",
+   "hhld": 146,
+   "park": 146,
+   "n": 1,
+   "names": [
+    "신성 노바빌 아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10025101": {
   "kaptCode": "A10025101",
@@ -7678,7 +8106,19 @@
   "kind": "아파트",
   "addr": "서울특별시 성동구 송정동 104 서울숲아이파크",
   "far": 209.7,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 270,
+  "hoCnt": 241,
+  "bld": {
+   "src": "recap",
+   "hhld": 241,
+   "park": 286,
+   "n": 1,
+   "names": [
+    "서울숲아이파크"
+   ]
+  },
+  "verifyChecked": true
  },
  "A13383702": {
   "kaptCode": "A13383702",
@@ -7697,7 +8137,19 @@
   "parking": 453,
   "parkingChecked": true,
   "far": 349.1,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 479,
+  "hoCnt": 447,
+  "bld": {
+   "src": "recap",
+   "hhld": 447,
+   "park": 449,
+   "n": 1,
+   "names": [
+    "송정동 건영아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A10020466": {
   "kaptCode": "A10020466",
@@ -7773,7 +8225,11 @@
   "parking": 509,
   "parkingChecked": true,
   "far": null,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 370,
+  "hoCnt": 370,
+  "bld": null,
+  "verifyChecked": true
  },
  "A10022416": {
   "kaptCode": "A10022416",
@@ -7868,7 +8324,19 @@
   "parking": 152,
   "parkingChecked": true,
   "far": 357.6,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 268,
+  "hoCnt": 175,
+  "bld": {
+   "src": "title",
+   "hhld": 175,
+   "park": 259,
+   "n": 1,
+   "names": [
+    "삼익주상복합아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15605002": {
   "kaptCode": "A15605002",
@@ -7925,7 +8393,19 @@
   "parking": 2123,
   "parkingChecked": true,
   "far": 324.3,
-  "farChecked": true
+  "farChecked": true,
+  "kaptdaCnt": 2220,
+  "hoCnt": 1696,
+  "bld": {
+   "src": "recap",
+   "hhld": 1696,
+   "park": 2462,
+   "n": 1,
+   "names": [
+    "신동아리버파크"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15676701": {
   "kaptCode": "A15676701",
@@ -20199,7 +20679,9 @@
   "parking": 0,
   "parkingChecked": true,
   "kaptdaCnt": 86,
-  "hoCnt": 86
+  "hoCnt": 86,
+  "far": 924.0,
+  "farChecked": true
  },
  "A10021098": {
   "kaptCode": "A10021098",
@@ -20294,7 +20776,17 @@
   "parkingChecked": true,
   "kaptdaCnt": 142,
   "hoCnt": 110,
-  "verifyChecked": true
+  "verifyChecked": true,
+  "households": 142,
+  "builder": "세종건설",
+  "developer": "세종건설",
+  "useDate": "20030517",
+  "dongCount": "3",
+  "kind": "아파트",
+  "addr": "서울특별시 양천구 목동 722-5 목동세종그랑시아 아파트",
+  "infoDate": "2027-01-01",
+  "far": 323.3,
+  "farChecked": true
  },
  "A10024699": {
   "kaptCode": "A10024699",
@@ -20342,7 +20834,9 @@
     "금호아파트"
    ]
   },
-  "verifyChecked": true
+  "verifyChecked": true,
+  "far": 261.7,
+  "farChecked": true
  },
  "A10025127": {
   "kaptCode": "A10025127",
@@ -20404,7 +20898,9 @@
   "parking": 89,
   "parkingChecked": true,
   "kaptdaCnt": 76,
-  "hoCnt": 76
+  "hoCnt": 76,
+  "far": 296.4,
+  "farChecked": true
  },
  "A10026023": {
   "kaptCode": "A10026023",
@@ -20433,7 +20929,9 @@
     "목동롯데캐슬마에스트로"
    ]
   },
-  "verifyChecked": true
+  "verifyChecked": true,
+  "far": 217.1,
+  "farChecked": true
  },
  "A10027303": {
   "kaptCode": "A10027303",
@@ -20462,7 +20960,9 @@
     "목동효성아파트"
    ]
   },
-  "verifyChecked": true
+  "verifyChecked": true,
+  "far": 298.7,
+  "farChecked": true
  },
  "A10027849": {
   "kaptCode": "A10027849",
@@ -20500,7 +21000,19 @@
   "parking": 89,
   "parkingChecked": true,
   "kaptdaCnt": 76,
-  "hoCnt": 76
+  "hoCnt": 76,
+  "bld": {
+   "src": "title",
+   "hhld": 76,
+   "park": 267,
+   "n": 3,
+   "names": [
+    "동구햇살아파트",
+    "동구햇살아파트",
+    "동구햇살아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15805002": {
   "kaptCode": "A15805002",
@@ -20559,7 +21071,19 @@
   "parking": 202,
   "parkingChecked": true,
   "kaptdaCnt": 186,
-  "hoCnt": 154
+  "hoCnt": 154,
+  "far": 336.3,
+  "farChecked": true,
+  "bld": {
+   "src": "title",
+   "hhld": 154,
+   "park": 201,
+   "n": 1,
+   "names": [
+    "대원칸타빌1차아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15805102": {
   "kaptCode": "A15805102",
@@ -20719,7 +21243,9 @@
     "목동신시가지아파트"
    ]
   },
-  "verifyChecked": true
+  "verifyChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15805202": {
   "kaptCode": "A15805202",
@@ -20788,7 +21314,9 @@
   "addr": "서울특별시 양천구 목동 908-34 목동부영그린타운3차",
   "infoDate": "2027-01-01",
   "parking": 437,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 887.2,
+  "farChecked": true
  },
  "A15805302": {
   "kaptCode": "A15805302",
@@ -20941,7 +21469,9 @@
   "addr": "서울특별시 양천구 목동 904 목동4단지",
   "infoDate": "2027-01-01",
   "parking": 1820,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15805504": {
   "kaptCode": "A15805504",
@@ -21029,7 +21559,9 @@
   "addr": "서울특별시 양천구 목동 901 목동1단지",
   "infoDate": "2027-01-01",
   "parking": 1104,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": null,
+  "farChecked": true
  },
  "A15875102": {
   "kaptCode": "A15875102",
@@ -21061,7 +21593,9 @@
   "dongCount": "15",
   "kind": "아파트",
   "addr": "서울특별시 양천구 목동 911 목동신시가지 6단지아파트",
-  "infoDate": "2027-01-01"
+  "infoDate": "2027-01-01",
+  "parking": 839,
+  "parkingChecked": true
  },
  "A15880204": {
   "kaptCode": "A15880204",
@@ -21112,7 +21646,9 @@
   "dongCount": "2",
   "kind": "아파트",
   "addr": "서울특별시 양천구 목동 752-1 목동극동늘푸른",
-  "infoDate": "2027-01-01"
+  "infoDate": "2027-01-01",
+  "parking": 207,
+  "parkingChecked": true
  },
  "A15881701": {
   "kaptCode": "A15881701",
@@ -21129,7 +21665,21 @@
   "addr": "서울특별시 양천구 목동 753-1 목동금강에스쁘아",
   "infoDate": "2027-01-01",
   "far": 352.0,
-  "farChecked": true
+  "farChecked": true,
+  "parking": 160,
+  "parkingChecked": true,
+  "kaptdaCnt": 272,
+  "hoCnt": 153,
+  "bld": {
+   "src": "title",
+   "hhld": 153,
+   "park": 157,
+   "n": 1,
+   "names": [
+    "목동 금강에스쁘아아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15881702": {
   "kaptCode": "A15881702",
@@ -21138,7 +21688,29 @@
   "dong": "목동",
   "bjdCode": "1147010200",
   "parking": 176,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "households": 187,
+  "builder": "성원산업개발(주)",
+  "developer": "수정.삼성 연립 재건축 주택 조합",
+  "useDate": "20000629",
+  "dongCount": "2",
+  "kind": "아파트",
+  "addr": "서울특별시 양천구 목동 763-1 목동성원",
+  "infoDate": "2027-01-01",
+  "far": 335.1,
+  "farChecked": true,
+  "kaptdaCnt": 187,
+  "hoCnt": 155,
+  "bld": {
+   "src": "recap",
+   "hhld": 155,
+   "park": 182,
+   "n": 1,
+   "names": [
+    "목동성원아파트"
+   ]
+  },
+  "verifyChecked": true
  },
  "A15882006": {
   "kaptCode": "A15882006",
@@ -21191,7 +21763,9 @@
   "addr": "서울특별시 양천구 목동 933 목동삼익",
   "infoDate": "2027-01-01",
   "parking": 264,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 383.4,
+  "farChecked": true
  },
  "A15882103": {
   "kaptCode": "A15882103",
@@ -21244,6 +21818,8 @@
   "addr": "서울특별시 양천구 목동 934 목동금호1차",
   "infoDate": "2027-01-01",
   "parking": 239,
-  "parkingChecked": true
+  "parkingChecked": true,
+  "far": 349.0,
+  "farChecked": true
  }
 }
