@@ -138,7 +138,7 @@ def main():
     #    기본(세대수·시공사·유형·주소), 상세(주차대수), 건축물대장(용적률)
     def needs(r):
         return [k for k, done in (("basis", "kind" in r), ("detail", "parkingChecked" in r),
-                                  ("far", "farChecked" in r)) if not done]
+                                  ("far", "farChecked" in r), ("verify", "verifyChecked" in r)) if not done]
 
     todo = [c for c, r in db.items() if needs(r)]
     print(f"추가 정보가 필요한 단지 {len(todo)}개", flush=True)
@@ -166,6 +166,14 @@ def main():
                     if it is not None:
                         rec["parking"] = to_int(it.get("kaptdPcnt")) + to_int(it.get("kaptdPcntu"))
                         rec["parkingChecked"] = True
+                elif part == "verify":
+                    # 세대수 검증용: K-apt 의 세대수(kaptdaCnt)·호수(hoCnt)를 따로, 건축물대장 총괄표제부의 세대수·주차수도 받아 둔다
+                    it = call_cached("basis", BASIS_EPS, key, {"kaptCode": code, "_type": "json"})
+                    if it:
+                        rec["kaptdaCnt"], rec["hoCnt"] = to_int(it.get("kaptdaCnt")), to_int(it.get("hoCnt"))
+                    if rec.get("addr") and rec.get("bjdCode"):
+                        rec["bld"] = fetch_recap(key, rec)
+                    rec["verifyChecked"] = True
                 elif part == "far" and rec.get("addr") and rec.get("bjdCode"):
                     rec["far"] = fetch_far(key, rec)
                     rec["farChecked"] = True
@@ -225,6 +233,29 @@ def parse_bun_ji(addr, dong):
     if not m:
         return None
     return ("1" if m.group(1) else "0", f"{int(m.group(2)):04d}", f"{int(m.group(3) or 0):04d}")
+
+def fetch_recap(key, rec):
+    """건축물대장 총괄표제부(없으면 표제부)의 세대수·주차수 요약"""
+    parsed = parse_bun_ji(rec["addr"], rec.get("dong"))
+    if not parsed:
+        return None
+    plat, bun, ji = parsed
+    params = {"sigunguCd": rec["bjdCode"][:5], "bjdongCd": rec["bjdCode"][5:10], "platGbCd": plat,
+              "bun": bun, "ji": ji, "numOfRows": 100, "pageNo": 1, "_type": "json"}
+    for name, eps in (("recap", RECAP_EPS), ("title", TITLE_EPS)):
+        it = call_cached(name, eps, key, params)
+        if it is None:
+            continue
+        items, _ = get(WORKING[name], key, params)
+        park = lambda x: sum(to_int(x.get(k)) for k in ("indrAutoUtcnt", "oudrAutoUtcnt", "indrMechUtcnt", "oudrMechUtcnt"))  # noqa: E731
+        rows = [{"hhld": to_int(x.get("hhldCnt")), "ho": to_int(x.get("hoCnt")), "park": to_int(x.get("totPkngCnt")) or park(x),
+                 "name": (x.get("bldNm") or "")[:40]} for x in items]
+        rows = [r for r in rows if r["hhld"] or r["park"]]
+        if rows:
+            return {"src": name, "hhld": sum(r["hhld"] for r in rows), "park": sum(r["park"] for r in rows), "n": len(rows),
+                    "names": [r["name"] for r in rows][:5]}
+    return None
+
 
 def fetch_far(key, rec):
     parsed = parse_bun_ji(rec["addr"], rec.get("dong"))

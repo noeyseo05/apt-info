@@ -118,18 +118,44 @@ def core(name, dong):
     return n
 
 
-def match_complex(gu, dong, apt_name, build_year, idx, overrides):
+def addr_jibun(addr, dong):
+    """'서울특별시 강서구 염창동 277-24 e편한세상 염창' -> ('277', '24')"""
+    tail = addr.split(dong, 1)[1] if dong and addr and dong in addr else ""
+    m = re.match(r"\s*(산\s*)?(\d+)(?:-(\d+))?", tail)
+    return (m.group(2), m.group(3) or "0") if m else None
+
+
+def match_complex(gu, dong, apt_name, build_year, idx, overrides, jibun=None):
     key = f"{gu}|{dong}|{apt_name}"
     if key in overrides:
         return overrides[key]
     if apt_name in overrides:
         return overrides[apt_name]
     n, k = norm(apt_name), core(apt_name, dong)
+    tj = None
+    if jibun:
+        m = re.match(r"(\d+)(?:-(\d+))?", str(jibun))
+        tj = (m.group(1), m.group(2) or "0") if m else None
+    pool = [c for c in idx.get((gu, dong), []) if c.get("name")]
+    # 0) 같은 지번에 있는 단지 정보가 있으면 그것을 쓴다 (실거래는 분양 세대라 임대 단지는 뺀다)
+    if tj:
+        same = [c for c in pool if addr_jibun(c.get("addr"), dong) == tj and "임대" not in c["name"]]
+        if not same:
+            same = [c for c in pool if (aj := addr_jibun(c.get("addr"), dong)) and aj[0] == tj[0] and "임대" not in c["name"]]
+        if len(same) == 1:
+            y = (same[0].get("useDate") or "")[:4]
+            if not (y.isdigit() and build_year and abs(int(y) - build_year) > 3):
+                return same[0]
     best, best_score = None, 0.0
     # 1) 같은 동 안에서 이름 유사도로 찾기
-    for c in idx.get((gu, dong), []):
+    for c in pool:
         cn, ck = norm(c.get("name")), core(c.get("name"), dong)
         if not cn:
+            continue
+        aj = addr_jibun(c.get("addr"), dong)
+        y0 = (c.get("useDate") or "")[:4]
+        # 지번도 준공 연도도 다르면 이름만 비슷한 다른 단지로 본다
+        if tj and aj and aj[0] != tj[0] and y0.isdigit() and build_year and abs(int(y0) - build_year) > 1:
             continue
         if cn == n or (ck and ck == k):
             sc = 1.0
@@ -140,6 +166,8 @@ def match_complex(gu, dong, apt_name, build_year, idx, overrides):
         y = (c.get("useDate") or "")[:4]
         if y.isdigit() and build_year:
             sc += 0.1 if abs(int(y) - build_year) <= 1 else -0.1
+        if "임대" in c["name"]:
+            sc -= 0.3
         if sc > best_score:
             best, best_score = c, sc
     if best_score >= 0.75:
@@ -216,7 +244,7 @@ def build_watch(all_trades, areas, cfg, cidx, overrides):
         age = this_year_of(today_d) - last["buildYear"] if last["buildYear"] else 99
         if not last["buildYear"] or last["buildYear"] < f["min_build_year"]:
             continue
-        cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
+        cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides, last.get("jibun"))
         households = cx.get("households") if cx else None
         if households is not None and households < f["min_households"]:
             continue
@@ -508,7 +536,8 @@ def main():
     has_info = any(c.get("households") for c in complexes.values())
     cidx = build_complex_index(complexes)
     overrides = load_json(ROOT / "config" / "complex_overrides.json", {})
-    overrides = {k: complexes.get(v) for k, v in overrides.items() if not k.startswith("_") and complexes.get(v)}
+    overrides = {k: (None if v == "NONE" else complexes.get(v)) for k, v in overrides.items()
+                 if not k.startswith("_") and (v == "NONE" or complexes.get(v))}
     builders_cfg = load_json(ROOT / "config" / "builders.json")
 
     geo = load_json(ROOT / "data" / "geo_osm.json", {})
@@ -543,7 +572,7 @@ def main():
             why[gid] = f"{f['min_build_year']}년 이전 준공 ({last['buildYear']}년)" if last["buildYear"] else "준공 연도 정보 없음"
             continue
 
-        cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides)
+        cx = match_complex(last["gu"], last["umdNm"], last["aptNm"], last["buildYear"], cidx, overrides, last.get("jibun"))
         households = cx.get("households") if cx else None
         builder = cx.get("builder") if cx else None
         if has_info and not cx:
