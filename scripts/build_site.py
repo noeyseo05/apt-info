@@ -501,6 +501,10 @@ def main():
         groups[(cid, int(t["area"]))].append(t)  # 59.18/59.99 같은 59타입은 한 평형으로
 
     complexes = load_json(ROOT / "data" / "complexes.json", {})
+    # K-apt 값이 틀린 단지는 config/complex_fixes.json 으로 바로잡는다
+    for code, fix in load_json(ROOT / "config" / "complex_fixes.json", {}).items():
+        if not code.startswith("_") and code in complexes:
+            complexes[code] = {**complexes[code], **{k: v for k, v in fix.items() if not k.startswith("_") and k != "name"}}
     has_info = any(c.get("households") for c in complexes.values())
     cidx = build_complex_index(complexes)
     overrides = load_json(ROOT / "config" / "complex_overrides.json", {})
