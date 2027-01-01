@@ -529,6 +529,15 @@ def main():
         groups[(cid, int(t["area"]))].append(t)  # 59.18/59.99 같은 59타입은 한 평형으로
 
     complexes = load_json(ROOT / "data" / "complexes.json", {})
+    # K-apt 세대수(kaptdaCnt)가 부풀려진 단지가 많다(임대분 중복 등). K-apt 호수(hoCnt)와
+    # 건축물대장 세대수가 서로 10% 안으로 맞는데 kaptdaCnt만 10% 넘게 어긋나면 호수를 쓴다.
+    n_cross = 0
+    for c in complexes.values():
+        h, ho, bh = c.get("households"), c.get("hoCnt"), (c.get("bld") or {}).get("hhld")
+        if h and ho and bh and abs(ho - bh) <= 0.1 * ho and abs(h - ho) > 0.1 * ho:
+            c["households"] = ho; c["householdsSrc"] = "hoCnt+건축물대장"; n_cross += 1
+    if n_cross:
+        print(f"세대수 교차검증으로 바로잡은 단지 {n_cross}곳", file=sys.stderr)
     # K-apt 값이 틀린 단지는 config/complex_fixes.json 으로 바로잡는다
     for code, fix in load_json(ROOT / "config" / "complex_fixes.json", {}).items():
         if not code.startswith("_") and code in complexes:
